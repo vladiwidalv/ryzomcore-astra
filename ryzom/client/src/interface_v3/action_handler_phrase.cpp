@@ -388,7 +388,7 @@ REGISTER_ACTION_HANDLER( CHandlerPhraseValidateBrick, "phrase_validate_brick" );
 CHandlerPhraseValidateBrick::TType	CHandlerPhraseValidateBrick::BrickType;
 uint						CHandlerPhraseValidateBrick::Index;
 uint						CHandlerPhraseValidateBrick::ParamIndex;
-CDBGroupBuildPhrase			*CHandlerPhraseValidateBrick::BuildPhraseGroup = nullptr;
+CDBGroupBuildPhrase			*CHandlerPhraseValidateBrick::BuildPhraseGroup = NULL;
 
 
 // ***************************************************************************

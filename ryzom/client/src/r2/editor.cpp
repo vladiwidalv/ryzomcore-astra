@@ -533,7 +533,7 @@ void CEditor::requestSetLocalNode(const std::string& instanceId, const std::stri
 	//H_AUTO(R2_CEditor_requestSetLocalNode)
 	CHECK_EDITOR
 
-	CObject* obj = nullptr;
+	CObject* obj = NULL;
 	{
 
 		CObject *src = _DMC->find(instanceId);
@@ -3182,7 +3182,7 @@ void CEditor::addSelectingDecal(const NLMISC::CVector &pos, float scale)
 {
 	//H_AUTO(R2_CEditor_addSelectingDecal)
 	CHECK_EDITOR
-	CSelectingDecal *decal = nullptr;
+	CSelectingDecal *decal = NULL;
 	// see if there's an unused decal in the list
 	for(uint k = 0; k < _SelectingDecals.size(); ++k)
 	{
@@ -5063,8 +5063,8 @@ CEntityCL *CEditor::createEntity(uint slot, const NLMISC::CSheetId &sheetId, con
 	entity->setPermanentStatutIcon(permanentStatutIcon);
 
 	// TMP TMP : code taken from /entity command
-	sint64       *prop = nullptr;
-	CCDBNodeLeaf *node = nullptr;
+	sint64       *prop = NULL;
+	CCDBNodeLeaf *node = NULL;
 	// Set The property 'CLFECOMMON::PROPERTY_POSITION'.
 	node = NLGUI::CDBManager::getInstance()->getDbProp("SERVER:Entities:E" + NLMISC::toString("%d", slot)+":P" + NLMISC::toString("%d", CLFECOMMON::PROPERTY_POSX), false);
 	if(node)
@@ -5142,7 +5142,7 @@ CEntityCL *CEditor::createEntity(uint slot, const NLMISC::CSheetId &sheetId, con
 	SPropVisualB visualB;
 	visualB.PropertySubData.LTrail = 1;
 	// fill infos for look
-	sint64       *propB = nullptr;
+	sint64       *propB = NULL;
 	propB = (sint64 *)&visualB;
 	// Set the database.
 	NLGUI::CDBManager::getInstance()->getDbProp("SERVER:Entities:E"+toString("%d", slot)+":P"+toString("%d", CLFECOMMON::PROPERTY_VPB))->setValue64(*propB);
@@ -5253,7 +5253,7 @@ void CEditor::onErase(CObject *root, bool &foundInBase, std::string &nameInParen
 		}
 	}
 	//
-	CObject *parent = nullptr;
+	CObject *parent = NULL;
 	//
 	if (inst)
 	{
@@ -6291,7 +6291,7 @@ CInstance *CEditor::getInstanceUnderPos(float x, float y, float distSelection, b
 	intersectedObjects.clear();
 
 
-	ISelectableObject *precSelectableObject = nullptr;
+	ISelectableObject *precSelectableObject = NULL;
 
 	validObjects.push_back(&SelectableUser); // add fake object for test with user entity
 	for(TInstanceMap::iterator it = _Instances.begin(); it != _Instances.end(); ++it)
@@ -6312,7 +6312,7 @@ CInstance *CEditor::getInstanceUnderPos(float x, float y, float distSelection, b
 	CTool::TRayIntersectionType rayInterType = CTool::computeLandscapeRayIntersection(worldViewRay, sceneInter);
 
 	CSortSelectableObject	selectObj;
-	ISelectableObject *borderSelected = nullptr;
+	ISelectableObject *borderSelected = NULL;
 	for(uint k = 0; k < validObjects.size(); ++k)
 	{
 		ISelectableObject *object = validObjects[k];
@@ -6404,7 +6404,7 @@ CInstance *CEditor::getInstanceUnderPos(float x, float y, float distSelection, b
 	projectedObjects.clear();*/
 
 	// **** get best entity according to distance face-camera or box-ray if no face intersection
-	ISelectableObject	*objectSelected = nullptr;
+	ISelectableObject	*objectSelected = NULL;
 	float		bestDistBox= FLT_MAX;
 	float		bestDistZ= FLT_MAX;
 	for(i=0;i<intersectedObjects.size();i++)
@@ -7265,7 +7265,7 @@ class CAHCreateEntity : public IActionHandler
 		}
 		getEditor().setCurrentTool(nullptr); // remove current to avoid to have ghost removed by that tool if it was a "CToolCreateEntity" too.
 		uint ghostSlot = 1; // TMP TMP
-		CEntityCL * entity = nullptr;
+		CEntityCL * entity = NULL;
 		if (!(entity=CEditor::createEntity(ghostSlot, sheetId, CVector::Null, 0.f)))
 		{
 			return;
@@ -7315,7 +7315,7 @@ class CAHCreateEntity : public IActionHandler
 				SPropVisualA vA;
 				SPropVisualB vB;
 				SPropVisualC vC;
-				sint64     *prop = nullptr;
+				sint64     *prop = NULL;
 
 				//vA.PropertySubData.Sex = (uint) visualProps["Sex"];
 				const CEntitySheet *entitySheet = SheetMngr.get((CSheetId)sheetId.asInt());
@@ -7579,7 +7579,7 @@ class CAHOpenScenarioControl : public IActionHandler
 		bool showHide = (getParam(sParams, "showHide")=="1");
 
 		CInterfaceManager *pIM = CInterfaceManager::getInstance();
-		CInterfaceGroup* wnd = nullptr;
+		CInterfaceGroup* wnd = NULL;
 
 		if(!R2::getEditor().isInitialized())
 			wnd = dynamic_cast<CInterfaceGroup*>(CWidgetManager::getInstance()->getElementFromId("ui:interface:ring_scenario_loading_window"));
@@ -7992,7 +7992,7 @@ NLMISC_COMMAND(saveScenarioRtData, "save scenario RtData to file", "<filename>")
 		if( description )
 		{
 			R2::CObject *name = description->findAttr("Name");
-			R2::CObject *title = nullptr;
+			R2::CObject *title = NULL;
 			if (name)
 			{
 				title = name;

@@ -111,7 +111,7 @@ inline IServiceSingleton::IServiceSingleton()
 
 inline CSingletonRegistry* CSingletonRegistry::getInstance()
 {
-	static CSingletonRegistry* instance = nullptr;
+	static CSingletonRegistry* instance = NULL;
 	if (instance == nullptr)
 	{
 		instance=new CSingletonRegistry;

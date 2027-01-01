@@ -135,7 +135,7 @@ public:
 	// store the unique active transport (only one transport of this type can be activated at a time)
 	static CGatewayFEClientTransport *&OpenTransport()
 	{
-		static CGatewayFEClientTransport *openTransport = nullptr;
+		static CGatewayFEClientTransport *openTransport = NULL;
 
 		return openTransport;
 	}

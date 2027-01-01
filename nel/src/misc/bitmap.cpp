@@ -556,7 +556,7 @@ bool	CBitmap::isGrayscale() const
 	uint32 *data = (uint32*)_Data[0].getPtr();
 	uint32 *endData = (uint32*)((uint8*)data + size);
 
-	NLMISC::CRGBA *color = nullptr;
+	NLMISC::CRGBA *color = NULL;
 
 	// check if all alphas have the same value
 	while(data < endData)
@@ -3923,7 +3923,7 @@ void	CBitmap::loadSize(NLMISC::IStream &f, uint32 &retWidth, uint32 &retHeight)
 		const uint32 fileSize = (uint32)f.getPos();
 		CJPGSizeReader reader(f, fileSize, 2);
 		bool found = false;
-		const char *error = nullptr;
+		const char *error = NULL;
 		uint32 strayBytes = 0;
 
 		while (!found && !error)

@@ -694,7 +694,7 @@ bool CAssimpBackend::nodeWriteTarget(const CDocument &document, TSceneNodeId nod
 				std::map<std::string, std::string>::const_iterator other = m_SidecarNodeNames.find(lower);
 				// another node whose name differs only by letter case, of which the sidecar has an entry once the document is
 				// saved: one it has and keeps, or one that the properties the document gives the node make
-				const SNodeStore *twin = nullptr;
+				const SNodeStore *twin = NULL;
 				// (the entry of the other name is one the save drops)
 				bool entryDropped = false;
 				for (size_t i = 0; i < m_NodeStores.size() && !twin && !store.Name.empty(); ++i)
@@ -1291,7 +1291,7 @@ bool CAssimpBackend::sidecarValuesKept(const std::string &before, const std::str
 		{
 			const NLGLTF::CJsonValue *entry = value.at(i);
 			const std::string name = entry->isObject() ? entry->getString("name", std::string()) : std::string();
-			const NLGLTF::CJsonValue *match = nullptr;
+			const NLGLTF::CJsonValue *match = NULL;
 			if (name.empty())
 				match = unnamed < nameless.size() ? nameless[unnamed++] : nullptr;
 			else if (named.count(name))

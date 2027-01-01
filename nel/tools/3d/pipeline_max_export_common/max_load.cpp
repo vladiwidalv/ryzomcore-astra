@@ -127,7 +127,7 @@ bool loadMaxFile(const std::string &path, SLoadedMax &lm, bool loadConfig)
 		delete dll;
 		return false;
 	}
-	CConfig *config = nullptr;
+	CConfig *config = NULL;
 	{
 		// The Config stream: the time the file was saved at, which every reader of the scene asks it for, and with
 		// loadConfig the definitions of the scripted classes

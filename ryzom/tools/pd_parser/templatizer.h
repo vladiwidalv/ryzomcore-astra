@@ -120,7 +120,7 @@ public:
 		if (child.empty())
 			return this;
 
-		CTemplatizerEnv*	env = nullptr;
+		CTemplatizerEnv*	env = NULL;
 
 		if (child == ".")
 		{
@@ -257,8 +257,8 @@ public:
 	/// Get Value Node
 	virtual ITemplatizerBloc*	getValueNode(const std::string& name)
 	{
-		ITemplatizerBloc*	node = nullptr;
-		CTemplatizerEnv*	env = nullptr;
+		ITemplatizerBloc*	node = NULL;
+		CTemplatizerEnv*	env = NULL;
 		return getValueNodeAndEnv(name, node, env) ? node : nullptr;
 	}
 
@@ -1223,8 +1223,8 @@ public:
 
 	virtual std::string	eval(CTemplatizerEnv* env) NL_OVERRIDE
 	{
-		ITemplatizerBloc*	func = nullptr;
-		CTemplatizerEnv*	fenv = nullptr;
+		ITemplatizerBloc*	func = NULL;
+		CTemplatizerEnv*	fenv = NULL;
 		if (!env->getValueNodeAndEnv(Name, func, fenv))
 		{
 			nlwarning("Unknown user function '%s'", Name.c_str());

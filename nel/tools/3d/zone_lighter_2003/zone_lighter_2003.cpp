@@ -513,7 +513,7 @@ void RenderTriangle (const CZoneLighter2003::CTriangle &triangle, const CZoneLig
 		// Texture informations
 		uint width = 0;
 		uint height = 0;
-		const NLMISC::CObjectVector<uint8> *pixels = nullptr; // era: std::vector; CBitmap pixels container modernized
+		const NLMISC::CObjectVector<uint8> *pixels = NULL; // era: std::vector; CBitmap pixels container modernized
 		if (needUV)
 		{
 			// Get pixels

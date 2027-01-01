@@ -200,9 +200,9 @@ void setLoginFinished( bool f );
 // Edit actions
 CActionsManager EditActions;
 
-CInterfaceManager * CInterfaceManager::_Instance = nullptr;
+CInterfaceManager * CInterfaceManager::_Instance = NULL;
 
-CChatDisplayer * ChatDisplayer = nullptr;
+CChatDisplayer * ChatDisplayer = NULL;
 
 
 void initActions();
@@ -2343,7 +2343,7 @@ void CInterfaceManager::drawViews(NL3D::UCamera camera)
 		if (!_CurrentPlayerCharacLeaf[i])
 			_CurrentPlayerCharacLeaf[i] = NLGUI::CDBManager::getInstance()->getDbProp(toString("SERVER:CHARACTER_INFO:CHARACTERISTICS%d:VALUE", i), false);
 
-		NLMISC::CCDBNodeLeaf *node = nullptr;
+		NLMISC::CCDBNodeLeaf *node = NULL;
 
 		if (_CurrentPlayerCharacLeaf[i])
 			node = &*_CurrentPlayerCharacLeaf[i];
@@ -3411,7 +3411,7 @@ void CInterfaceManager::initEmotes()
 
 	betaTester = pSM->isTitleUnblocked(CHARACTER_TITLE::FBT);
 	string	previousMind;
-	CGroupSubMenu *pFirstMenu = nullptr;
+	CGroupSubMenu *pFirstMenu = NULL;
 	m_Emotes.clear();
 
 	for (list<CEmoteEntry>::const_iterator it = entries.begin(); it != entries.end(); it++)
@@ -4362,7 +4362,7 @@ TTokenResult evalToken(const string &token_whole, CTokenValue &value)
 		}
 	}
 
-	CEntityCL *pTokenSubjectEntity = nullptr;
+	CEntityCL *pTokenSubjectEntity = NULL;
 
 	if (token_subject == "me")
 	{

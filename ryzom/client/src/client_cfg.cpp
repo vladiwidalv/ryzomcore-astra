@@ -794,7 +794,7 @@ void CClientConfig::setValuesOnFileChange()
 //---------------------------------------------------
 void CClientConfig::setValues()
 {
-	CConfigFile::CVar *varPtr = nullptr;
+	CConfigFile::CVar *varPtr = NULL;
 	static bool	firstTimeSetValues= true;
 
 	//////////////////////
@@ -2257,7 +2257,7 @@ void CClientConfig::release ()
 		// Save values
 		try
 		{
-			CConfigFile::CVar *varPtr = nullptr;
+			CConfigFile::CVar *varPtr = NULL;
 
 			// The driver is gone already when the client quits from the character selection: releaseOutGame() did this
 			writeWindowPos();

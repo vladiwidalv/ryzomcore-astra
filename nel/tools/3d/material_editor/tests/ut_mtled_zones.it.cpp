@@ -389,7 +389,7 @@ TEST(CUTMtledZones, theLigoCellsAreDrawnPickedAndHiddenWithEachDriver)
 			EXPECT_EQ(9u, core.helpersDrawn().Helpers);
 			EXPECT_EQ(9u, core.helpersDrawn().Icons) << "the cell no brick stands on has its number";
 			EXPECT_FALSE(eight == nine) << "its cell is red now";
-			const SViewHelper *unbound = nullptr;
+			const SViewHelper *unbound = NULL;
 			for (const SViewHelper &h : core.helpers().helpers())
 			{
 				if (h.ViewNode < UnboundLigoViewNodeBase)

@@ -203,7 +203,7 @@ bool CCharScanScriptFile::addInputFiles(const std::string& rawArgs)
 
 CCharScanScriptCommandRegistry* CCharScanScriptCommandRegistry::getInstance()
 {
-	static CCharScanScriptCommandRegistry* ptr = nullptr;
+	static CCharScanScriptCommandRegistry* ptr = NULL;
 	if (ptr == nullptr)
 		ptr= new CCharScanScriptCommandRegistry;
 	return ptr;

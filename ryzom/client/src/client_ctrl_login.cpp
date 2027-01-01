@@ -349,7 +349,7 @@ void methodQuit(CCtrlCall &call)
 	// what the quit button of the screen shown runs: the login screens have their own, as their loop does not read the
 	// game's exit flags; the character selection and creation screens quit_ryzom; the game the quit now of its quit
 	// dialog. Another phase (a connection, a loading) has no quit button.
-	const char *handler = nullptr;
+	const char *handler = NULL;
 	CInterfaceGroup *outgame = CWidgetManager::getInstance()->getMasterGroupFromId("ui:outgame");
 	if (getPhase() == "login")
 		handler = "login_quit";

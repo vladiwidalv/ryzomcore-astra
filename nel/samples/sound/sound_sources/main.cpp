@@ -42,7 +42,7 @@ using namespace NLSOUND;
 #endif // NL_SOUND_DATA
 
 // Pointer to the audio mixer object
-UAudioMixer	*AudioMixer = nullptr;
+UAudioMixer	*AudioMixer = NULL;
 
 
 /*

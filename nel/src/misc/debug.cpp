@@ -162,11 +162,11 @@ CImposterLog	AssertLog(&INelContext::getAssertLog);
 
 
 // ***************************************************************************
-CMemDisplayer *DefaultMemDisplayer = nullptr;
-CMsgBoxDisplayer *DefaultMsgBoxDisplayer = nullptr;
+CMemDisplayer *DefaultMemDisplayer = NULL;
+CMsgBoxDisplayer *DefaultMsgBoxDisplayer = NULL;
 
-static CStdDisplayer *sd = nullptr;
-static CFileDisplayer *fd = nullptr;
+static CStdDisplayer *sd = NULL;
+static CFileDisplayer *fd = NULL;
 
 #if !DEFAULT_DISPLAYER
 // Without the default displayers a failed assert or a fatal error still says why, on the standard error output
@@ -185,7 +185,7 @@ protected:
 		fflush(stderr);
 	}
 };
-static CStdErrDisplayer *ed = nullptr;
+static CStdErrDisplayer *ed = NULL;
 #endif // !DEFAULT_DISPLAYER
 
 static TCrashCallback CrashCallback = nullptr;
@@ -1110,7 +1110,7 @@ static bool s_CrashToolResolved = false;
 // the end of the log file that goes into the report
 static const off_t s_CrashLogTailSize = 64 * 1024;
 // the stack the handler runs on, kept for the life of the process
-static void *s_CrashSignalStack = nullptr;
+static void *s_CrashSignalStack = NULL;
 // the seconds the report may take
 static const unsigned int s_CrashReportTimeout = 30;
 
@@ -1893,7 +1893,7 @@ void beep( uint freq, uint duration )
 
 NLMISC_SAFE_SINGLETON_IMPL(CInstanceCounterManager);
 
-CInstanceCounterLocalManager *CInstanceCounterLocalManager::_Instance = nullptr;
+CInstanceCounterLocalManager *CInstanceCounterLocalManager::_Instance = NULL;
 
 TInstanceCounterData::TInstanceCounterData(const char *className)
 :	_InstanceCounter(0),

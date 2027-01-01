@@ -43,7 +43,7 @@ using ::testing::StrEq;
 class CUTGeorgesFormParents : public testing::Test
 {
 protected:
-	NLGEORGES::UFormLoader *m_Loader = nullptr;
+	NLGEORGES::UFormLoader *m_Loader = NULL;
 	std::vector<string> m_Files;
 
 	void SetUp() override

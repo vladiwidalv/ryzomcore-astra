@@ -674,7 +674,7 @@ IShape *specialShapeFromExtras(const CJsonValue &extras, const std::string &shap
                                std::string *err)
 {
 	CJsonChecks checks;
-	IShape *shape = nullptr;
+	IShape *shape = NULL;
 	if (shapeClass == "water")
 		shape = waterFromExtras(extras, checks);
 	else if (shapeClass == "remanence")

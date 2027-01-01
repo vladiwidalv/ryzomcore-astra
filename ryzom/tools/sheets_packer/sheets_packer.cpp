@@ -60,7 +60,7 @@ int main(int argc, char **argv)
 
 	if (!args.parse(argc, argv)) return 1;
 
-	CFileDisplayer  *fd = nullptr;
+	CFileDisplayer  *fd = NULL;
 
 	/////////////////////////////////
 	// Initialize the application. //

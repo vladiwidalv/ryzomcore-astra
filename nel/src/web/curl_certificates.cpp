@@ -157,7 +157,7 @@ namespace NLWEB
 #endif
 
 			std::string name;
-			unsigned char *tmp = nullptr;
+			unsigned char *tmp = NULL;
 
 			// construct a multiline string with name
 			for (int j = 0, jlen = X509_NAME_entry_count(subject); j < jlen; ++j)

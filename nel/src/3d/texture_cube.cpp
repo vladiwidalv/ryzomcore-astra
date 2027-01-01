@@ -68,7 +68,7 @@ static uint32 givenMipMapCount(const ITexture &face)
 void CTextureCube::doGenerate(bool /* async */)
 {
 	uint i;
-	ITexture *pRefTex = nullptr;
+	ITexture *pRefTex = NULL;
 
 	for( i = 0; i < 6; ++i )
 		if( _Textures[i] != nullptr)

@@ -183,7 +183,7 @@ namespace NLNET
 
 	CStdinMonitorSingleton* CStdinMonitorSingleton::getInstance()
 	{
-		static CStdinMonitorSingleton* instance = nullptr;
+		static CStdinMonitorSingleton* instance = NULL;
 		if (instance == nullptr)
 			instance= new CStdinMonitorSingleton;
 		return instance;

@@ -355,7 +355,7 @@ TEST_F(CUTSoundAudioDecoderMp3, readErrorAtOpenGivesNoDecoder)
 		CUTFailingStream stream;
 		fillStream(stream, file);
 		stream.BytesLeft = 0;
-		CAudioDecoderMP3 *decoder = nullptr;
+		CAudioDecoderMP3 *decoder = NULL;
 		ASSERT_NO_THROW(decoder = new CAudioDecoderMP3(&stream, false));
 		EXPECT_FALSE(decoder->isFormatSupported());
 		EXPECT_GT(stream.FailedReads, 0u);

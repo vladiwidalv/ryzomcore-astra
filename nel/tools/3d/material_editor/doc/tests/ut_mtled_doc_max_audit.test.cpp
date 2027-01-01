@@ -774,7 +774,7 @@ void recordLoaded(CDocument *doc)
 				notWritable.add(use + "\t" + toUtf8(why));
 			for (uint s = 0; s < NumTextureSlots; ++s)
 			{
-				const char *k = nullptr;
+				const char *k = NULL;
 				switch (n->params().Slots[s].Kind)
 				{
 				case TexMapBitmap: k = "bitmap"; break;
@@ -1573,7 +1573,7 @@ public:
 	}
 
 private:
-	FILE *m_File = nullptr;
+	FILE *m_File = NULL;
 };
 
 /// The .max files of the graphics folder the options select, relative to it, sorted
@@ -1862,7 +1862,7 @@ TEST(CUTMtledDocMaxAudit, DISABLED_MaxLoadAuditFile)
 		record("end", std::vector<std::string>(1, NLMISC::toString((sint64)clock.elapsed())));
 		return;
 	}
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	QString error;
 	try
 	{

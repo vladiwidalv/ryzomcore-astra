@@ -219,7 +219,7 @@ void readStringArray(const std::string &filename, NLGEORGES::UFormLoader *formLo
 			// Get the root.
 			const UFormElm& rootElmt = form->getRootNode();
 			// Get animations.
-			const UFormElm *elmt = nullptr;
+			const UFormElm *elmt = NULL;
 			if(rootElmt.getNodeByName(&elmt, "array") == false)
 				nlwarning("readStringArray: the node 'array' is not referenced.");
 			// If the array is not empty (in fact exist).

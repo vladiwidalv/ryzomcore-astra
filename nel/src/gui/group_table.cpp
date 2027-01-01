@@ -527,7 +527,7 @@ namespace NLGUI
 			if (Background)
 			{
 				uint8 CurrentAlpha = 255;
-				CGroupTable *table = nullptr;
+				CGroupTable *table = NULL;
 				if (getParent ())
 				{
 					table = static_cast<CGroupTable*> (getParent ());

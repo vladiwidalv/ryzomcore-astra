@@ -1,0 +1,14 @@
+# Ryzom Core Astra: Windows client cross build with Visual Studio 2008 under Wine,
+# the recipe of .github/workflows/vs2008.yml (job ryzom-client).
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
+RUN dpkg --add-architecture i386 && apt-get update && apt-get install -y --no-install-recommends \
+      wine wine32:i386 wine64 p7zip-full ninja-build cmake python3 curl ca-certificates git file xvfb \
+ && rm -rf /var/lib/apt/lists/*
+ARG RC_UID=1000
+RUN (getent passwd ${RC_UID} && userdel -r $(getent passwd ${RC_UID} | cut -d: -f1) || true) \
+ && useradd -m -u ${RC_UID} -s /bin/bash ryzom
+USER ryzom
+ENV WINEDEBUG=-all
+WORKDIR /opt/wine
+CMD ["sleep", "infinity"]

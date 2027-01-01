@@ -328,7 +328,7 @@ void CTextureGrouped::serial(NLMISC::IStream &f)
 			throw NLMISC::EStream(f, NLMISC::toString("an animated texture of %u textures, which the stream does not hold", nbTex));
 
 		/// cerate a vector of textures
-		ITexture *ptTex = nullptr;
+		ITexture *ptTex = NULL;
 		texList.reserve(nbTex);
 		for (uint k = 0; k < nbTex; ++k)
 		{

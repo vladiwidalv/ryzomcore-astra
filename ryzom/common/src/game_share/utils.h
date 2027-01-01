@@ -477,7 +477,7 @@ inline void CCallStackSingleton::display(NLMISC::CLog *log)
 
 inline ICallStackEntry*& CCallStackSingleton::topStackEntry()
 {
-	static ICallStackEntry* stackEntry = nullptr;
+	static ICallStackEntry* stackEntry = NULL;
 	return stackEntry;
 }
 

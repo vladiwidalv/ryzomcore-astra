@@ -403,7 +403,7 @@ int main(int argc, char **argv)
 	AllMaps.resize( mapSize );
 	for(sint i = 0; i < mapSize; ++i )
 	{
-		NLMISC::CBitmap *pBtmp = nullptr;
+		NLMISC::CBitmap *pBtmp = NULL;
 
 		try
 		{

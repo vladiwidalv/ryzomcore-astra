@@ -28,7 +28,7 @@ using namespace NLGEORGES;
 void CPactSheet::build(const NLGEORGES::UFormElm &root)
 {
 	Type = PACT;
-	const UFormElm *arrayDeathImpact = nullptr;
+	const UFormElm *arrayDeathImpact = NULL;
 	if( root.getNodeByName( &arrayDeathImpact, "death_impact" ) )
 	{
 		if( arrayDeathImpact )

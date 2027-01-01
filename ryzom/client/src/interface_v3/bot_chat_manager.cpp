@@ -34,7 +34,7 @@ using namespace std;
 using namespace NLMISC;
 using namespace NLNET;
 
-CBotChatManager *CBotChatManager::_Instance = nullptr;
+CBotChatManager *CBotChatManager::_Instance = NULL;
 
 
 // ********************************************************************************************

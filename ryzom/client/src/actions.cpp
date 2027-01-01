@@ -438,7 +438,7 @@ void CActionsManager::updateKeyButton (NLMISC::TKeyButton newButtons)
 		NLMISC::TKey key = iteWatchedAction->first;
 
 		// Best matching action
-		CAction		*bestMatching = nullptr;
+		CAction		*bestMatching = NULL;
 		sint		bestMatchingNote = -1;
 
 		// For each action with the same key, search the best combo

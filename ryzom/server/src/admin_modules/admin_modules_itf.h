@@ -1812,7 +1812,7 @@ namespace ADMIN
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CAdminServiceSkel::TInterceptor *interceptor = nullptr;
+				CAdminServiceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -1968,7 +1968,7 @@ namespace ADMIN
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CAdminExecutorServiceSkel::TInterceptor *interceptor = nullptr;
+				CAdminExecutorServiceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -2171,7 +2171,7 @@ namespace ADMIN
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CAdminExecutorServiceClientSkel::TInterceptor *interceptor = nullptr;
+				CAdminExecutorServiceClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

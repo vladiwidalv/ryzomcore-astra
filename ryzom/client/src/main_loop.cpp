@@ -589,7 +589,7 @@ void clearBuffers()
 
 void renderScene(bool forceFullDetail, bool bloom)
 {
-	CTextureUser *effectRenderTarget = nullptr;
+	CTextureUser *effectRenderTarget = NULL;
 	// no effect render target is made for a window without area: the bloom has no picture to work on then
 	bool defaultRenderTarget = false;
 	if (bloom && Driver->supportBloomEffect())
@@ -1613,7 +1613,7 @@ bool mainLoop()
 		// Set the right camera cluster.
 		if(GR)
 		{
-			UInstanceGroup *pPlayerClusterSystem = nullptr;
+			UInstanceGroup *pPlayerClusterSystem = NULL;
 
 			// Normal Mode
 			if(UserControls.mode() != CUserControls::ThirdMode)
@@ -1695,7 +1695,7 @@ bool mainLoop()
 		}
 
 		uint i = 0;
-		CTextureUser *effectRenderTarget = nullptr;
+		CTextureUser *effectRenderTarget = NULL;
 		bool haveEffects = Render && Driver->getPolygonMode() == UDriver::Filled
 			&& Driver->supportBloomEffect()
 			&& (ClientCfg.Bloom || FXAA);

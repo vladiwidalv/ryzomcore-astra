@@ -258,7 +258,7 @@ CEntityCL *findEntity(CCtrlCall &call, uint &slot)
 		call.fail("dataset is the id world.entities gives an entity: a whole number");
 		return nullptr;
 	}
-	CEntityCL *e = nullptr;
+	CEntityCL *e = NULL;
 	if (!datasetArg.isNull())
 	{
 		uint32 dataset = (uint32)datasetArg.getInt(0);
@@ -1240,7 +1240,7 @@ public:
 	 */
 	const CPathObstacle *blockingObstacle(const CVectorD &a, const CVectorD &b) const
 	{
-		const CPathObstacle *first = nullptr;
+		const CPathObstacle *first = NULL;
 		double firstT = 1.0;
 		for (uint i = 0; i < m_Obstacles.size(); ++i)
 		{
@@ -2247,7 +2247,7 @@ CJsonValue pathJson(const CPathPlan &plan, uint replans, uint obstacleReplans, u
 
 class CMoveData;
 /// The go_to under way: one at a time, as the character has one move
-CMoveData *s_Move = nullptr;
+CMoveData *s_Move = NULL;
 
 /// A move under way: to an entity through the client's move, or to a point by turning and walking
 class CMoveData : public ICtrlCallData
@@ -2506,7 +2506,7 @@ bool straightReaches(CEntityCL *e, double slack)
 void replanMove(CMoveData &data, TTime now)
 {
 	CPathPoint target(data.Point, data.HasZ);
-	const NLPACS::UMovePrimitive *ignore = nullptr;
+	const NLPACS::UMovePrimitive *ignore = NULL;
 	if (data.ToEntity)
 	{
 		CEntityCL *e = moveEntity(data);
@@ -2929,7 +2929,7 @@ void methodGoTo(CCtrlCall &call)
 	bool toPoint = !args.get("x").isNull() || !args.get("y").isNull();
 	double x = 0, y = 0, z = 0;
 	uint slot = 0;
-	CEntityCL *target = nullptr;
+	CEntityCL *target = NULL;
 	if (toPoint)
 	{
 		if (!readPoint(call, args, x, y) || !readNumber(call, args, "z", s_MaxCoordinate, z))
@@ -3266,7 +3266,7 @@ CJsonValue cameraJson();
 
 class CTurnData;
 /// The turn under way: one at a time, as the character and the camera have one heading each
-CTurnData *s_Turn = nullptr;
+CTurnData *s_Turn = NULL;
 
 /// A turn of the character and the camera spread over a time, as a player's mouse makes it, eased in and out: from
 /// where they were when the call came to where it asks (world.face, camera.set); the call answers at its end

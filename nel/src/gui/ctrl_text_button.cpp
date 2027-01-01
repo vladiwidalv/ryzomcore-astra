@@ -769,7 +769,7 @@ namespace NLGUI
 	// ***************************************************************************
 	void CCtrlTextButton::draw ()
 	{
-		CViewRenderer::CTextureId *pTxId = nullptr;
+		CViewRenderer::CTextureId *pTxId = NULL;
 		CRGBA  color;
 
 		CViewRenderer &rVR = *CViewRenderer::getInstance();

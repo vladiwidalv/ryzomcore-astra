@@ -37,7 +37,7 @@
 ////////////////////
 // STATIC MEMBERS //
 ////////////////////
-CVisualSlotManager	*CVisualSlotManager::_Instance = nullptr;
+CVisualSlotManager	*CVisualSlotManager::_Instance = NULL;
 
 
 ////////////////////

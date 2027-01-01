@@ -102,7 +102,7 @@ bool splineUnderEditMesh(const std::string &file, const std::string &nodeName, S
 		return false;
 	}
 	CSceneClassContainer *ssc = lm->Scene->container();
-	CNodeImpl *node = nullptr;
+	CNodeImpl *node = NULL;
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end() && !node; ++it)
 	{
 		CNodeImpl *n = dynamic_cast<CNodeImpl *>(it->second);
@@ -115,7 +115,7 @@ bool splineUnderEditMesh(const std::string &file, const std::string &nodeName, S
 		return false;
 	}
 	// the modifiers from the top; the last Edit Mesh met is the lowest
-	CStorageContainer *lowestEditMesh = nullptr;
+	CStorageContainer *lowestEditMesh = NULL;
 	CSceneClass *obj = dynamic_cast<CSceneClass *>(node->getReference(1));
 	while (CDerivedObject *derived = dynamic_cast<CDerivedObject *>(obj))
 	{
@@ -436,7 +436,7 @@ TEST(CUTMaxCollisionMesh, ASplineEvaluatesToTheVisibleEdgesOfTheMeshTheProgramMa
 	DBPATH::setDefaultRoot(graphicsFolder());
 	PMAXLOAD::SLoadedMax *lm = PMAXLOAD::loadMaxFileCached(graphicsFolder() + "landscape/ligo/desert/max/zonematerial-desert-nb01.max");
 	ASSERT_TRUE(lm && lm->Scene);
-	CNodeImpl *node = nullptr;
+	CNodeImpl *node = NULL;
 	CSceneClassContainer *ssc = lm->Scene->container();
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end() && !node; ++it)
 	{
@@ -872,7 +872,7 @@ TEST(CUTMaxCollisionMesh, ABoxEvaluatesToTheVisibleEdgesOfTheMeshTheProgramMakes
 {
 	PMAXLOAD::SLoadedMax *lm = PMAXLOAD::loadMaxFileCached(PIPELINE_MAX_TEST_SCENE);
 	ASSERT_TRUE(lm && lm->Scene);
-	CNodeImpl *box = nullptr, *mesh = nullptr;
+	CNodeImpl *box = nullptr, *mesh = NULL;
 	CSceneClassContainer *ssc = lm->Scene->container();
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end(); ++it)
 	{
@@ -1094,7 +1094,7 @@ TEST(CUTMaxCollisionMesh, TheCollisionExportEvaluatesANodeAsTheShapeExportDoes)
 {
 	PMAXLOAD::SLoadedMax lm;
 	ASSERT_TRUE(PMAXLOAD::loadMaxFile(PIPELINE_MAX_TEST_SCENE, lm));
-	CNodeImpl *node = nullptr;
+	CNodeImpl *node = NULL;
 	CSceneClassContainer *ssc = lm.Scene->container();
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end() && !node; ++it)
 	{
@@ -1122,7 +1122,7 @@ TEST(CUTMaxCollisionMesh, TheCollisionExportEvaluatesANodeAsTheShapeExportDoes)
 	EXPECT_NE(std::string::npos, output.find("skin modifier")) << output;
 	EXPECT_NE(std::string::npos, output.find("deforms the mesh by the pose of the scene")) << output;
 	EXPECT_EQ(std::string::npos, output.find("unhandled modifier")) << output;
-	const std::vector<uint8> *bytes = nullptr;
+	const std::vector<uint8> *bytes = NULL;
 	for (size_t i = 0; i < files.size(); ++i)
 		if (files[i].first == "skin_group")
 			bytes = &files[i].second;
@@ -1149,8 +1149,8 @@ TEST(CUTMaxCollisionMesh, TheCapSegmentsAndTheSliceOfACylinderAreEvaluated)
 		GTEST_SKIP() << "NEL_GRAPHICS_DIR is not set";
 	PMAXLOAD::SLoadedMax lm;
 	ASSERT_TRUE(PMAXLOAD::loadMaxFile(graphicsFolder() + "landscape/ligo/jungle/max/zonematerial-foret-18_village_a.max", lm));
-	INode *cylinderNode = nullptr;
-	CParamBlock *block = nullptr;
+	INode *cylinderNode = NULL;
+	CParamBlock *block = NULL;
 	CSceneClassContainer *ssc = lm.Scene->container();
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end() && !cylinderNode; ++it)
 	{
@@ -1206,7 +1206,7 @@ TEST(CUTMaxCollisionMesh, APrimitiveWhoseBlockDoesNotGiveAParameterIsNotBuilt)
 		GTEST_SKIP() << "NEL_GRAPHICS_DIR is not set";
 	PMAXLOAD::SLoadedMax *lm = PMAXLOAD::loadMaxFileCached(graphicsFolder() + "stuff/fyros/agents/actors/female/animation/anims/fy_hof_dam_elec_end.max");
 	ASSERT_TRUE(lm && lm->Scene);
-	CNodeImpl *node = nullptr;
+	CNodeImpl *node = NULL;
 	CSceneClassContainer *ssc = lm->Scene->container();
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end() && !node; ++it)
 	{

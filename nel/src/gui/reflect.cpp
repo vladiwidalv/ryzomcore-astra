@@ -28,7 +28,7 @@
 namespace NLGUI
 {
 	// Yoyo: Act like a singleton, else registerClass may crash.
-	CReflectSystem::TClassMap *CReflectSystem::_ClassMap = nullptr;
+	CReflectSystem::TClassMap *CReflectSystem::_ClassMap = NULL;
 
 	// hack to register the root class at startup
 	static const struct CRootReflectableClassRegister

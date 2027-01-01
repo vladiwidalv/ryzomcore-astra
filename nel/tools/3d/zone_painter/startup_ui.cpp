@@ -81,7 +81,7 @@ namespace ZPUI {
 // Session state (definitions; declarations live in startup_ui_internal.h). Both TUs share this.
 
 SStartupSession s_Sess;
-SSessionBoardBridge *s_SessionBridge = nullptr;
+SSessionBoardBridge *s_SessionBridge = NULL;
 
 CInterfaceGroup *findGroup(const char *id)
 {
@@ -158,7 +158,7 @@ CInterfaceGroup *spawnRow(const char *templateName, const char *parentListId,
 		return nullptr;
 	}
 	IParser *parser = CWidgetManager::getInstance()->getParser();
-	CInterfaceGroup *row = nullptr;
+	CInterfaceGroup *row = NULL;
 	if (!params.empty())
 		row = parser->createGroupInstance(templateName, list->getId(), &params[0], (uint)params.size());
 	else
@@ -286,7 +286,7 @@ CInterfaceGroup *spawnUnder(CInterfaceGroup *parent, const char *templateName,
 	if (!parent)
 		return nullptr;
 	IParser *parser = CWidgetManager::getInstance()->getParser();
-	CInterfaceGroup *g = nullptr;
+	CInterfaceGroup *g = NULL;
 	if (!params.empty())
 		g = parser->createGroupInstance(templateName, parent->getId(), &params[0], (uint)params.size());
 	else
@@ -1065,7 +1065,7 @@ static void populateZoneList()
 	// group reflows its items from its own width inside updateCoords (the Ryzom client
 	// inventory mechanism), so resizes re-wrap with no repopulation and no width watch.
 	const int kCardW = 178, kCardH = 106;
-	CInterfaceGroup *flowSec = nullptr;
+	CInterfaceGroup *flowSec = NULL;
 	uint flowSecCount = 0;
 
 	std::string lastGroup;

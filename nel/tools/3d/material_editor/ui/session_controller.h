@@ -395,7 +395,7 @@ private:
 	CMainWindow *m_Window;
 	IDocumentSession *m_Session;
 	CEditorSettings *m_Settings;
-	IProjectResolver *m_Projects = nullptr;
+	IProjectResolver *m_Projects = NULL;
 	CSampleCache *m_Samples;
 	CMultiSubPanel *m_MultiSub;
 	CSceneBinding *m_Scene;

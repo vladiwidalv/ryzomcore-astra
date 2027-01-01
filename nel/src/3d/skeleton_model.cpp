@@ -387,7 +387,7 @@ void		CSkeletonModel::updateBoneToCompute()
 				bc.Father= &Bones[fatherId];
 			// MustInterpolate??
 			bc.MustInterpolate= false;
-			const CSkeletonShape::CLod	*lodNext = nullptr;
+			const CSkeletonShape::CLod	*lodNext = NULL;
 			// if a lod exist after current lod, and if lod interpolation enabled
 			if( _CurLod < skeShape->getNumLods()-1 && _LodInterpMultiplier>0 )
 			{
@@ -524,7 +524,7 @@ bool CSkeletonModel::forceComputeBone(uint boneId)
 			while (currBoneIndex != -1);
 			const CMatrix &modelWorldMatrix = it->Transform->getWorldMatrix();
 			// recompute bones
-			CBone *fatherBone = nullptr;
+			CBone *fatherBone = NULL;
 			while (numBones--)
 			{
 				OrderedBone[numBones]->compute(fatherBone, modelWorldMatrix, nullptr);
@@ -781,7 +781,7 @@ void	CSkeletonModel::traverseAnimDetail()
 	//===============
 
 	float	lodBoneInterp;
-	const CSkeletonShape::CLod	*lodNext = nullptr;
+	const CSkeletonShape::CLod	*lodNext = NULL;
 	// if a lod exist after current lod, and if lod interpolation enabled
 	if( _CurLod < skeShape->getNumLods()-1 && _LodInterpMultiplier>0 && _IsEnableLOD)
 	{
@@ -969,7 +969,7 @@ void		CSkeletonModel::computeLodTexture()
 
 					// if the material stage 0 is not textured, or has not a valid async id, build the bitmap with a color.
 					sint			asyncTextId= mbi->getAsyncTextureId(i,0);
-					const CBitmap	*coarseBitmap = nullptr;
+					const CBitmap	*coarseBitmap = NULL;
 					if(asyncTextId!=-1)
 					{
 						// get it from async manager
@@ -1556,7 +1556,7 @@ void			CSkeletonModel::renderSkinList(NLMISC::CObjectVector<CTransform*, false> 
 			drv->bindUniformBuffer(UBBindingSkeleton, boneUB);
 
 			// Render each GPU skin, switching VP as needed
-			CVertexProgram *activeVP = nullptr;
+			CVertexProgram *activeVP = NULL;
 			for (uint i = 0; i < gpuSkins.size(); i++)
 			{
 				CVertexProgram *vp = gpuSkins[i]->getGPUSkinVP();

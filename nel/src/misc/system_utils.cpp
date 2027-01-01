@@ -131,7 +131,7 @@ struct CEndSessionState
 };
 
 // The state as this copy of the file found it (the signal handlers use it, where nothing may be looked up)
-static CEndSessionState *s_EndSessionState = nullptr;
+static CEndSessionState *s_EndSessionState = NULL;
 
 // The state of the process. It is made at the first use and stays for as long as the process: the other copies of
 // this file keep its address. It is always the one of the NeL context, also for an application that has made no

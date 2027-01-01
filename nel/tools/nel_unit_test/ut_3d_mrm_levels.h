@@ -253,7 +253,7 @@ struct CMRMTestLevels
 		(void)f.serialVersion(5);
 		std::vector<std::string> bones = Bones;
 		f.serialCont(bones);
-		NL3D::IMeshVertexProgram *program = nullptr;
+		NL3D::IMeshVertexProgram *program = NULL;
 		f.serialPolyPtr(program);
 		NL3D::CMeshMorpher morpher;
 		f.serial(morpher);

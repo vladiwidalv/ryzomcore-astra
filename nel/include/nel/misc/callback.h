@@ -160,10 +160,10 @@ public: \
 		 \
 	} \
 	 \
-	CCallback(TCallbackFunction *callbackFunction) : m_CallbackBase(new CCallbackFunction(callbackFunction)) \
+	CCallback(TCallbackFunction *callbackFunction) : m_CallbackBase(callbackFunction ? new CCallbackFunction(callbackFunction) : NULL) \
 	{ \
-		nlassert(m_CallbackBase); \
-		m_CallbackBase->refAdd(); \
+		if (m_CallbackBase) \
+			m_CallbackBase->refAdd(); \
 	} \
 	 \
 	template<typename TClass> \

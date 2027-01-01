@@ -159,7 +159,7 @@ void setValues()
 {
 	nlinfo ("reloading the config file!");
 
-	CConfigFile::CVar *varPtr = nullptr;
+	CConfigFile::CVar *varPtr = NULL;
 
 	//////////
 	// MISC //

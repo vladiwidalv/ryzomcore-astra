@@ -525,7 +525,7 @@ template<class T>	CQuadGrid<T> &CQuadGrid<T>::operator=(const CQuadGrid<T> &o)
 			nlassert(srcNode);
 
 			// get the dest node created for this src node
-			CNode	*dstNode = nullptr;
+			CNode	*dstNode = NULL;
 			typename std::map<const CNode*, CNode *>::iterator	it= srcNodeToDestNode.find(srcNode);
 			if(it!=srcNodeToDestNode.end())
 			{
@@ -647,7 +647,7 @@ template<class T>	typename CQuadGrid<T>::CIterator	CQuadGrid<T>::erase(typename 
 	// Then delete it..., and update selection linked list.
 	//=====================================================
 	// remove it from _SelectedList or _UnSelectedList
-	CBaseNode	*next = nullptr;
+	CBaseNode	*next = NULL;
 	next= ptr->Next;
 	if(next)
 		next->Prev=ptr->Prev;

@@ -173,7 +173,7 @@ void		CMeshMultiLodInstance::traverseLoadBalancing()
 		Lod1=0xffffffff;
 
 		// The next slot
-		CMeshMultiLod::CMeshSlot	*nextSlot = nullptr;
+		CMeshMultiLod::CMeshSlot	*nextSlot = NULL;
 
 		// Next slot exist ?
 		if (Lod0!=meshCount-1)

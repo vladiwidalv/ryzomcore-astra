@@ -264,8 +264,8 @@ TEST_F(CUTMiscStreamTest, aPointerReadIsOfTheClassItsReaderTakes)
 		s.serialPolyPtr(stone);
 		s.serialPolyPtr(stone);
 		toReading(s);
-		CUTStreamFruit *readFruit = nullptr, *readOther = nullptr;
-		CUTStreamStone *readStone = nullptr;
+		CUTStreamFruit *readFruit = nullptr, *readOther = NULL;
+		CUTStreamStone *readStone = NULL;
 		s.serialPolyPtr(readFruit);
 		s.serialPolyPtr(readStone);
 		std::string error;
@@ -287,7 +287,7 @@ TEST_F(CUTMiscStreamTest, aPointerReadIsOfTheClassItsReaderTakes)
 		NLMISC::CMemStream s(false);
 		s.serialPolyPtr(anything);
 		toReading(s);
-		CUTStreamFruit *read = nullptr;
+		CUTStreamFruit *read = NULL;
 		std::string error;
 		try
 		{
@@ -309,9 +309,9 @@ TEST_F(CUTMiscStreamTest, aPointerReadIsOfTheClassItsReaderTakes)
 		s.serialPtr(name);
 		s.serialPolyPtr(stone);
 		toReading(s);
-		CUTStreamCount *readCount = nullptr, *other = nullptr, *third = nullptr;
-		CUTStreamName *readName = nullptr;
-		CUTStreamStone *readStone = nullptr;
+		CUTStreamCount *readCount = nullptr, *other = nullptr, *third = NULL;
+		CUTStreamName *readName = NULL;
+		CUTStreamStone *readStone = NULL;
 		s.serialPtr(readCount);
 		s.serialPtr(readName);
 		s.serialPolyPtr(readStone);
@@ -346,8 +346,8 @@ TEST_F(CUTMiscStreamTest, aPointerReadOnceIsNamedAgainAsAnObjectOfAClassItIs)
 	s.serialPtr(second);
 	const uint32 written = s.length();
 	toReading(s);
-	CUTStreamApple *readApple = nullptr, *readSecondAgain = nullptr;
-	CUTStreamFruit *readFruit = nullptr, *readSecond = nullptr;
+	CUTStreamApple *readApple = nullptr, *readSecondAgain = NULL;
+	CUTStreamFruit *readFruit = nullptr, *readSecond = NULL;
 	s.serialPtr(readApple);
 	s.serialPolyPtr(readFruit);
 	s.serialPolyPtr(readSecond);
@@ -380,7 +380,7 @@ TEST_F(CUTMiscStreamTest, anObjectItsReaderAloneHoldsIsReadOnce)
 	ASSERT_EQ(plain.length(), held.length());
 	EXPECT_EQ(0, memcmp(plain.buffer(), held.buffer(), plain.length()));
 	toReading(held);
-	CUTStreamFruit *first = nullptr, *second = nullptr;
+	CUTStreamFruit *first = nullptr, *second = NULL;
 	held.serialHeldPolyPtr(first);
 	ASSERT_TRUE(first);
 	EXPECT_EQ(5, first->Value);

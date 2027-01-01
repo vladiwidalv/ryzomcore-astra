@@ -122,7 +122,7 @@ namespace BS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CBackupServiceSkel::TInterceptor *interceptor = nullptr;
+				CBackupServiceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -244,7 +244,7 @@ namespace BS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CBackupServiceClientSkel::TInterceptor *interceptor = nullptr;
+				CBackupServiceClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

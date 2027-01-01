@@ -815,7 +815,7 @@ void CWaterShape::serial(NLMISC::IStream &f)
 	// serial heightMap identifier
 	f.serial(_WaterPoolID);
 	//serial maps
-	ITexture *map = nullptr;
+	ITexture *map = NULL;
 	if (f.isReading())
 	{
 		f.serialPolyPtr(map); _EnvMap[0] = map;

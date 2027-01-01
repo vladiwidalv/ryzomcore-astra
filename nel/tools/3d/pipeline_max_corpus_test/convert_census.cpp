@@ -274,7 +274,7 @@ int convertCensus(const std::string &maxFile, CStorageOleIn &in, CSceneClassRegi
 					}
 					++count;
 					CConfigScriptEntry *entry = dynamic_cast<CConfigScriptEntry *>(et->second);
-					const CConfigScriptHeader *header = nullptr;
+					const CConfigScriptHeader *header = NULL;
 					for (CStorageContainer::TStorageObjectConstIt ht = entry->chunks().begin(); entry && ht != entry->chunks().end(); ++ht)
 						if (ht->first == 0x0050) header = dynamic_cast<const CConfigScriptHeader *>(ht->second);
 					if (!header || header->ClassID != s_NelMtl || header->SuperClassID != s_MaterialSuperClass) continue;
@@ -556,7 +556,7 @@ int convertCensus(const std::string &maxFile, CStorageOleIn &in, CSceneClassRegi
 			for (uint s = 0; s < sizeof(slots) / sizeof(slots[0]); ++s)
 			{
 				bool enabled = false;
-				CSceneClass *texmap = nullptr;
+				CSceneClass *texmap = NULL;
 				const bool has = CStdMat2::mapOf(dynamic_cast<CStdMat2 *>(objects[i]), slots[s].Map, enabled, texmap) && texmap;
 				maps += std::string(" ") + slots[s].Name + "=" + (!has ? "none" : (enabled ? "on" : "off"));
 			}

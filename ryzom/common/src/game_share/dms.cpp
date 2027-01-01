@@ -72,7 +72,7 @@ extern	CVariable<uint32> TimeBeforeAutoCloseAnimationSessionWithNoPlayer;
 
 
 
-CDynamicMapService* CDynamicMapService::_Instance=nullptr;
+CDynamicMapService* CDynamicMapService::_Instance=NULL;
 
 CDynamicMapService::CDynamicMapService(	NLMISC::CConfigFile& confFile, NLNET::IModuleSocket * clientGateway)
 :_ConfigFile(confFile)

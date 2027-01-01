@@ -125,7 +125,7 @@ int main(int argc, char* argv[])
 	registerSerial3d();
 	CScene::registerBasics();
 
-	IShape *shapeMesh = nullptr;
+	IShape *shapeMesh = NULL;
 
 	CIFile ifile;
 

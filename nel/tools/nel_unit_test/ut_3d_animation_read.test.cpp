@@ -102,7 +102,7 @@ TEST(CUTAnimationRead, AnAnimationReadsBackAsItWasWritten)
 	written.addTrack("scale", vectorTrack(5.f));
 	NLMISC::CMemStream out(false);
 	written.serial(out);
-	NL3D::CAnimation *read = nullptr;
+	NL3D::CAnimation *read = NULL;
 	const std::string error = readAnimation(std::vector<uint8>(out.buffer(), out.buffer() + out.length()), read);
 	EXPECT_TRUE(error.empty()) << error;
 	std::set<std::string> names;
@@ -147,7 +147,7 @@ TEST(CUTAnimationRead, TracksThatDoNotMatchTheirNamesAreAStreamError)
 	delete scale;
 	for (const SCase &c : cases)
 	{
-		NL3D::CAnimation *read = nullptr;
+		NL3D::CAnimation *read = NULL;
 		const std::string error = readAnimation(c.Bytes, read);
 		EXPECT_NE(error.find(c.Error), std::string::npos) << c.Name << ": " << (error.empty() ? std::string("read") : error);
 		// (an animation read without the error may hold an object twice, or one that is no track: it is left)

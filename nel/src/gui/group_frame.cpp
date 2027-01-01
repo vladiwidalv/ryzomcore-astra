@@ -269,7 +269,7 @@ namespace NLGUI
 	{
 		CViewRenderer &rVR = *(CViewRenderer::getInstance());
 
-		CInterfaceOptions *pIO = nullptr;
+		CInterfaceOptions *pIO = NULL;
 		pIO = CWidgetManager::getInstance()->getOptions( _Options );
 
 		if( pIO != nullptr)

@@ -460,7 +460,7 @@ NL3D::CParticleSystem *instanciateParticleSystem(NL3D::CParticleSystemShape &sha
 	// load (NeL's particle readers throw a stream error for bytes that do not hold what they expect, and bound what they allocate
 	// by what the stream holds); what it made of the system is left allocated, as instanciatePS leaves it: the destructors of the
 	// particle classes check what their objects hold of each other, which a damaged stream breaks.
-	NL3D::CParticleSystem *system = nullptr;
+	NL3D::CParticleSystem *system = NULL;
 	try
 	{
 		NLMISC::CMemStream written(false);

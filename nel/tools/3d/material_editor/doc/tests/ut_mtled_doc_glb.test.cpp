@@ -784,7 +784,7 @@ TEST_F(CUTMtledDocGlb, TheKeysOfAPlacementOfAConverterFileAreSaidForItsRoute)
 	if (samples.empty())
 		GTEST_SKIP() << "NEL_GLTF_SAMPLE_DIR is not set (the glTF files of the .max converter)";
 	CSession session;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId material = NoNode;
 	uint slot = 0;
 	for (size_t f = 0; f < samples.size() && f < 60 && material == NoNode; ++f)

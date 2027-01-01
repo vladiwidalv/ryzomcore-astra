@@ -662,7 +662,7 @@ void CTextureFar::rebuildPatch (const CVector2s texturePos, const CPatchIdent &p
 
 							// Source pointer
 							const CRGBA*	pSrcDiffusePixels=pTile->getPixels (CTileFarBank::diffuse, orderX);
-							const CRGBA*	pSrcAdditivePixels = nullptr;
+							const CRGBA*	pSrcAdditivePixels = NULL;
 
 							// Additive ?
 							if (pTile->isFill (CTileFarBank::additive))

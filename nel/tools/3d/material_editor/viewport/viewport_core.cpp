@@ -192,7 +192,7 @@ bool CViewportCore::init(TViewportDriver driverType, nlWindow window, uint32 wid
 	release();
 	NL3D::init3d();
 
-	NL3D::UDriver *driver = nullptr;
+	NL3D::UDriver *driver = NULL;
 	try
 	{
 		driver = NL3D::UDriver::createDriver(0, nelDriver(driverType));
@@ -2040,7 +2040,7 @@ void CViewportCore::makeTileStandIns(const std::vector<NL3D::CPatchInfo> &patche
 		const std::string file = bank.getAbsPath() + relative;
 		if (!m_TileStandInFiles.insert(file).second)
 			return;
-		NL3D::ITexture *texture = nullptr;
+		NL3D::ITexture *texture = NULL;
 		if (additive)
 		{
 			// an additive tile adds nothing: the ground without the light of its textures

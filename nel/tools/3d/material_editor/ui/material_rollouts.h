@@ -200,8 +200,8 @@ private:
 	{
 		NLMTL::CParamKey Key;
 		TBindingKind Kind = BindCheck;
-		QWidget *Widget = nullptr;
-		QWidget *Caption = nullptr;
+		QWidget *Widget = NULL;
+		QWidget *Caption = NULL;
 		/// shown = stored * Factor (percent, degrees)
 		double Factor = 1.0;
 		/// A float parameter on an integer spinner.
@@ -225,9 +225,9 @@ private:
 
 	struct SRolloutPanel
 	{
-		NLMTLUI::CRollout *Rollout = nullptr;
-		QWidget *Panel = nullptr;
-		NLMTLUI::CRolloutLayout *Layout = nullptr;
+		NLMTLUI::CRollout *Rollout = NULL;
+		QWidget *Panel = NULL;
+		NLMTLUI::CRolloutLayout *Layout = NULL;
 	};
 
 	void buildRollouts(NLMTLUI::CRolloutStack *stack, double scale);
@@ -275,7 +275,7 @@ private:
 	QString resolvedFile(const std::string &authored, QString *error) const;
 
 	QPointer<IMaterialEditTarget> m_Target;
-	ITextureChooser *m_Chooser = nullptr;
+	ITextureChooser *m_Chooser = NULL;
 	TTextureNote m_TextureNote;
 	SRolloutPanel m_Rollouts[RolloutCount];
 	QVector<SBinding> m_Bindings;
@@ -284,13 +284,13 @@ private:
 	QHash<NLMTL::CParamKey, int> m_StandardByKey;
 	bool m_BuildingStandardMaps = false;
 	QPushButton *m_AlphaPresets[3] = { nullptr, nullptr, nullptr };
-	QPushButton *m_StagePreset = nullptr;
-	QWidget *m_VertexProgram = nullptr;
+	QPushButton *m_StagePreset = NULL;
+	QWidget *m_VertexProgram = NULL;
 	NLMTLUI::CMapButton *m_MapButtons[NLMTL::NumTextureSlots];
 	QWidget *m_Placements[NLMTL::NumTextureSlots];
 	bool m_PlacementOpen[NLMTL::NumTextureSlots];
 	int m_MultiSlot = -1;
-	QWidget *m_MultiCaption = nullptr;
+	QWidget *m_MultiCaption = NULL;
 	QLineEdit *m_MultiFields[NLMTL::NumMultiBitmapFiles];
 	QPushButton *m_MultiGet[NLMTL::NumMultiBitmapFiles];
 	QPushButton *m_MultiView[NLMTL::NumMultiBitmapFiles];
@@ -299,8 +299,8 @@ private:
 	bool m_StandardOnly = false;
 	SRolloutPanel m_StandardMaps;
 	QCheckBox *m_StandardChecks[StandardMapCount] = { nullptr, nullptr, nullptr };
-	NLMTLUI::CMapButton *m_StandardDiffuse = nullptr;
-	QWidget *m_StandardPlacement = nullptr;
+	NLMTLUI::CMapButton *m_StandardDiffuse = NULL;
+	QWidget *m_StandardPlacement = NULL;
 	NLMTLUI::CElidedLabel *m_StandardHolds[StandardMapCount] = { nullptr, nullptr, nullptr };
 	/// The title of the NeL Basic Parameters as the script has it
 	QString m_BasicTitle;

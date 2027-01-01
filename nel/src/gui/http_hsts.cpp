@@ -28,7 +28,7 @@ using namespace NLMISC;
 #endif
 
 namespace NLGUI {
-	CStrictTransportSecurity* CStrictTransportSecurity::instance = nullptr;
+	CStrictTransportSecurity* CStrictTransportSecurity::instance = NULL;
 	CStrictTransportSecurity* CStrictTransportSecurity::getInstance()
 	{
 		if (!instance)

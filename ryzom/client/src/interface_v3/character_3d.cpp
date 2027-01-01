@@ -347,7 +347,7 @@ void SCharacter3DSetup::setupCharacterSummaryFromSERVERDB (CCharacterSummary &cs
 		":P"+NLMISC::toString(CLFECOMMON::PROPERTY_VPC));
 
 	cs.People = EGSPD::CPeople::Fyros;
-	CPlayerCL *pp = nullptr;
+	CPlayerCL *pp = NULL;
 
 	if ((pp=dynamic_cast<CPlayerCL*>(EntitiesMngr.entity(entityID))) == nullptr)
 	{
@@ -1017,7 +1017,7 @@ void CCharacter3D::setup (const SCharacter3DSetup &c3ds)
 // ------------------------------------------------------------------------------------------------
 void CCharacter3D::setAnim (uint animID)
 {
-	CCharacterCL * character = nullptr;
+	CCharacterCL * character = NULL;
 
 	if(!_CopyAnim)
 	{

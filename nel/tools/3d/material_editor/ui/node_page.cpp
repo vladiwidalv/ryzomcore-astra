@@ -127,9 +127,9 @@ struct CNodePage::SRow
 	};
 	TNodeProp Prop = NodePropCount;
 	TKind Kind = Check;
-	QWidget *Widget = nullptr;
+	QWidget *Widget = NULL;
 	/// What shows a value that is not stored in italics and opens the menu with Reset
-	QWidget *Caption = nullptr;
+	QWidget *Caption = NULL;
 	bool Integer = false;
 	quint64 Gesture = 0;
 	/// The text a text control was given: a text that is still this one is no edit
@@ -582,7 +582,7 @@ void CNodePage::addRow(CRolloutLayout *layout, TNodeProp prop)
 	}
 	case PropInt:
 	case PropFloat: {
-		CSpinner *spinner = nullptr;
+		CSpinner *spinner = NULL;
 		if (isWindLevel(prop))
 		{
 			// the three levels of a value in one row, under the name of the value

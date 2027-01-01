@@ -906,7 +906,7 @@ void CGroupInSceneBubbleManager::dynChatOpen (uint32 nBotUID, uint32 nBotName, c
 	}
 
 	// If the bubble doesn't exist -> create
-	CGroupInSceneBubble *bubble = nullptr;
+	CGroupInSceneBubble *bubble = NULL;
 	string id;
 	if (pos == _DynBubbles.size())
 	{
@@ -1029,7 +1029,7 @@ void CGroupInSceneBubbleManager::webIgChatOpen (uint32 nBotUID, string text, con
 	}
 
 	// If the bubble doesn't exist -> create
-	CGroupInSceneBubble *bubble = nullptr;
+	CGroupInSceneBubble *bubble = NULL;
 	string id;
 	if (pos == _DynBubbles.size())
 	{
@@ -1541,7 +1541,7 @@ class CHandlerBubbleNext : public IActionHandler
 		// Find the bubble containing the caller
 		if (pCaller == nullptr) return;
 		CInterfaceGroup *pParent = pCaller->getParent();
-		CGroupInSceneBubble *pBubble = nullptr;
+		CGroupInSceneBubble *pBubble = NULL;
 		while (pParent != nullptr)
 		{
 			pBubble = dynamic_cast<CGroupInSceneBubble*>(pParent);
@@ -1575,7 +1575,7 @@ class CHandlerBubbleSkip : public IActionHandler
 		// Find the bubble containing the caller
 		if (pCaller == nullptr) return;
 		CInterfaceGroup *pParent = pCaller->getParent();
-		CGroupInSceneBubble *pBubble = nullptr;
+		CGroupInSceneBubble *pBubble = NULL;
 		while (pParent != nullptr)
 		{
 			pBubble = dynamic_cast<CGroupInSceneBubble*>(pParent);

@@ -52,8 +52,8 @@ namespace NLGUI
 	/////////////
 
 	sint32         CGroupEditBox::_SelectCursorPos = 0;
-	CGroupEditBox *CGroupEditBox::_MenuFather = nullptr;
-	CGroupEditBox::IComboKeyHandler* CGroupEditBox::comboKeyHandler = nullptr;
+	CGroupEditBox *CGroupEditBox::_MenuFather = NULL;
+	CGroupEditBox::IComboKeyHandler* CGroupEditBox::comboKeyHandler = NULL;
 
 	// For now, just trim unsupported codepoints to make emoji fallback to text form
 	static u32char supportedCodepoint(u32char c)

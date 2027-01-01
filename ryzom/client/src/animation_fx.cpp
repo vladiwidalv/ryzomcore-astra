@@ -70,7 +70,7 @@ void CAnimationFX::buildTrack(NL3D::UAnimationSet *as)
 	if (Sheet->TrajectoryAnim.empty()) return;
 	std::string animName = NLMISC::toLowerAscii(Sheet->TrajectoryAnim);
 	uint id = as->getAnimationIdByName(animName);
-	NL3D::UAnimation *anim = nullptr;
+	NL3D::UAnimation *anim = NULL;
 	if (id != NL3D::UAnimationSet::NotFound)
 	{
 		anim = as->getAnimation(id);

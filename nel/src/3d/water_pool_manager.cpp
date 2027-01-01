@@ -236,7 +236,7 @@ void CWaterPoolManager::serial(NLMISC::IStream &f)
 		f.xmlPush("PoolDesc");
 		if (f.isReading())
 		{
-			CWaterHeightMap *whm = nullptr;
+			CWaterHeightMap *whm = NULL;
 			uint32 id;
 			f.xmlSerial(id, "POOL_ID");
 			f.serialPtr(whm);

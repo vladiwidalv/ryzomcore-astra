@@ -36,7 +36,7 @@ using namespace std;
 
 // ***************************************************************************
 
-CEncyclopediaManager *CEncyclopediaManager::_Instance = nullptr;
+CEncyclopediaManager *CEncyclopediaManager::_Instance = NULL;
 
 // ***************************************************************************
 void CEncyclopediaManager::releaseInstance()
@@ -290,7 +290,7 @@ void CEncyclopediaManager::rebuildAlbumList()
 void CEncyclopediaManager::rebuildAlbumPage(uint32 albumName)
 {
 	uint32 i;
-	CEncyMsgAlbum *pAlbum = nullptr;
+	CEncyMsgAlbum *pAlbum = NULL;
 	// Select the right album
 	for (i = 0; i < _Albums.size(); ++i)
 	{
@@ -337,7 +337,7 @@ void CEncyclopediaManager::rebuildAlbumPage(uint32 albumName)
 void CEncyclopediaManager::rebuildThemaPage(uint32 themaName)
 {
 	uint32 i;
-	CEncyMsgThema *pThema = nullptr;
+	CEncyMsgThema *pThema = NULL;
 	// Select the right album
 	for (i = 0; i < _Albums.size(); ++i)
 	{

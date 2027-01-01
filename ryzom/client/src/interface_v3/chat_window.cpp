@@ -55,7 +55,7 @@ using namespace std;
 // STATIC //
 ////////////
 
-CChatWindow *CChatWindow::_ChatWindowLaunchingCommand = nullptr;
+CChatWindow *CChatWindow::_ChatWindowLaunchingCommand = NULL;
 
 
 ////////////
@@ -96,7 +96,7 @@ bool CChatWindow::create(const CChatWindowDesc &desc, const std::string &chatId)
 	CInterfaceManager *im = CInterfaceManager::getInstance();
 
 	// get the father container
-	CGroupContainer *fatherContainer = nullptr;
+	CGroupContainer *fatherContainer = NULL;
 	if (!desc.FatherContainer.empty())
 	{
 		if (desc.FatherContainer != "ui:interface" )
@@ -1218,7 +1218,7 @@ CChatWindow *CChatWindowManager::getChatWindowFromCaller(CCtrlBase *caller)
 {
 	// retrieve pointer on the CChatWindow instance associated with the ui
 	// find first enclosing group container
-	CGroupContainer *father = nullptr;
+	CGroupContainer *father = NULL;
 	while (caller)
 	{
 		father = dynamic_cast<CGroupContainer *>(caller);

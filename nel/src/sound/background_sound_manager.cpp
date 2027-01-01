@@ -887,7 +887,7 @@ void CBackgroundSoundManager::updateBackgroundStatus()
 	if (mixer->useReverb())
 	{
 		H_AUTO(NLSOUND_EvaluateEnvFx)
-		NL3D::CCluster *rootCluster = nullptr;
+		NL3D::CCluster *rootCluster = NULL;
 		if (mixer->getClusteredSound())
 			rootCluster = mixer->getClusteredSound()->getRootCluster();
 
@@ -1009,7 +1009,7 @@ void CBackgroundSoundManager::updateBackgroundStatus()
 
 	H_BEFORE(NLSOUND_UpdateSoundLayer)
 	// retreive the root cluster...
-	NL3D::CCluster *rootCluster = nullptr;
+	NL3D::CCluster *rootCluster = NULL;
 	if (mixer->getClusteredSound() != nullptr)
 		rootCluster = mixer->getClusteredSound()->getRootCluster();
 

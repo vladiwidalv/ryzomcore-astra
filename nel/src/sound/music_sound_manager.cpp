@@ -80,7 +80,7 @@ void		CMusicSoundManager::update()
 
 	// **** Search a music to replace the currently played one
 	CMusicSound		*bestSound= _CurrentMusicPlaying;
-	CMusicSource	*bestSource = nullptr;
+	CMusicSource	*bestSource = NULL;
 	std::set<CMusicSource*>::iterator	it= _Sources.begin();
 	// for all possibles music sources
 	for(;it!=_Sources.end();it++)

@@ -280,7 +280,7 @@ void		TDataSetSheet::readGeorges( const NLMISC::CSmartPtr<NLGEORGES::UForm> &for
 
 			for ( sint p=0; p!=NbProperties; ++p )
 			{
-				const UFormElm *property = nullptr;
+				const UFormElm *property = NULL;
 				if ( arrayProperties->getArrayNode( &property, p ) && property )
 				{
 					// Name of the property

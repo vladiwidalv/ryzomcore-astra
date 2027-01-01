@@ -106,7 +106,7 @@ bool CDisplayerVisual::getDisplayFlag(TDisplayFlags flag) const
 CDisplayerVisual *CDisplayerVisual::getParent()
 {
 	if (_LastParentOk) return _LastParent;
-	CDisplayerVisual *result = nullptr;
+	CDisplayerVisual *result = NULL;
 	//H_AUTO(R2_CDisplayerVisual_getParent)
 	CInstance *inst = getDisplayedInstance();
 	nlassert(inst);

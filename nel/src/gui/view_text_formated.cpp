@@ -33,7 +33,7 @@ NLMISC_REGISTER_OBJECT(CViewBase, CViewTextFormated, std::string, "text_formated
 namespace NLGUI
 {
 
-	CViewTextFormated::IViewTextFormatter *CViewTextFormated::textFormatter = nullptr;
+	CViewTextFormated::IViewTextFormatter *CViewTextFormated::textFormatter = NULL;
 
 	std::string CViewTextFormated::getProperty(const std::string &name) const
     {

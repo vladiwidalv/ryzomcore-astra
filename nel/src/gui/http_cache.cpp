@@ -32,7 +32,7 @@ using namespace NLMISC;
 
 namespace NLGUI
 {
-	CHttpCache* CHttpCache::instance = nullptr;
+	CHttpCache* CHttpCache::instance = NULL;
 
 	CHttpCache* CHttpCache::getInstance()
 	{

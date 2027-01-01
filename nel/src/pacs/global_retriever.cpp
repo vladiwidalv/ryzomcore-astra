@@ -354,7 +354,7 @@ void	NLPACS::CGlobalRetriever::getBorders(const CAABBox &sbox, std::vector<std::
 		}
 		// Bind edges for exterior mesh
 		const CExteriorMesh &em = retriever.getExteriorMesh();
-		const CExteriorMesh::CEdge *previousEdge = nullptr;
+		const CExteriorMesh::CEdge *previousEdge = NULL;
 		for(uint k = 0; k < em.getEdges().size(); ++k)
 		{
 			if (previousEdge)

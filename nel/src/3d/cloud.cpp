@@ -429,7 +429,7 @@ void CCloud::disp ()
 	qc.V1 = CVector(w/800.0f,		0.0f/600.0f,	0.0f);
 	qc.V2 = CVector(w/800.0f,		h/600.0f,		0.0f);
 	qc.V3 = CVector(0.0f/800.0f,	h/600.0f,		0.0f);
-	static CMaterial *dispMat = nullptr; // STATIC GPU RESOURCE: Blocks multiple driver instances
+	static CMaterial *dispMat = NULL; // STATIC GPU RESOURCE: Blocks multiple driver instances
 	if (dispMat == nullptr)
 	{
 		dispMat = new CMaterial;
@@ -814,7 +814,7 @@ void CCloud::dispBill (CCamera *pCam)
 	// Debug
 	if (_CloudScape->isDebugQuadEnabled())
 	{
-		static CMaterial *mTmp = nullptr; // STATIC GPU RESOURCE: Blocks multiple driver instances
+		static CMaterial *mTmp = NULL; // STATIC GPU RESOURCE: Blocks multiple driver instances
 		if (mTmp == nullptr)
 		{
 			mTmp = new CMaterial();

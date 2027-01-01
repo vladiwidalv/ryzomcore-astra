@@ -48,7 +48,7 @@ struct CPendingUser
 
 static list<CPendingUser> PendingUsers;
 
-static CCallbackServer *Server = nullptr;
+static CCallbackServer *Server = NULL;
 static string ListenAddr;
 static CInetHost ListenHost;
 

@@ -644,7 +644,7 @@ void methodKey(CCtrlCall &call)
 		r.set("keyboard_focus", focus->getId());
 	CCombo combo;
 	combo.init(key, keyButtons(modifiersDown(CModifiers(), held)));
-	IInputCheck *check = nullptr;
+	IInputCheck *check = NULL;
 	// while an edit box has the focus, the actions of the edit key set come first (CInputHandlerManager)
 	const CActionsManager *sets[2] = { focus != nullptr ? &EditActions : nullptr, &Actions };
 	r.set("game_action", CJsonValue());
@@ -868,7 +868,7 @@ bool postMouse(const std::string &action, double px, double py, const std::strin
 	if (action != "up")
 		s_Open.Presses = true;
 
-	CEvent *main = nullptr;
+	CEvent *main = NULL;
 	if (action == "move" || action == "move_held")
 	{
 		addInput(new CEventMouseMove(x, y, action == "move_held" ? (TMouseButton)(moveButtons | button) : moveButtons, nullptr));

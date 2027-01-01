@@ -518,7 +518,7 @@ void			CInstanceGroupUser::displayDebugClusters(UDriver *drv, UTextContext *txtC
 {
 	if(!drv)
 		return;
-	CTextContext	*pTxtCtx = nullptr;
+	CTextContext	*pTxtCtx = NULL;
 	if(txtCtx)
 		pTxtCtx= &((CTextContextUser*)txtCtx)->getTextContext();
 	_InstanceGroup.displayDebugClusters(((CDriverUser*)drv)->getDriver(), pTxtCtx);

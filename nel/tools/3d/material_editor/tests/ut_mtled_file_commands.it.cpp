@@ -157,7 +157,7 @@ TEST_F(CFileCommandsTest, theCommandsSayWhyTheyAreDisabled)
 		EXPECT_NE(-1, a->statusTip().indexOf("no scene is open")) << a->statusTip().toStdString();
 	}
 	// in the File menu, after Save and Revert
-	QMenu *file = nullptr;
+	QMenu *file = NULL;
 	for (QAction *a : m_Fixture.window()->menuBar()->actions())
 	{
 		if (a->menu() && a->text() == "&File")

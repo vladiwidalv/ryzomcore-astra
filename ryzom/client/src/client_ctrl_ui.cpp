@@ -896,7 +896,7 @@ CJsonValue listRows(const IListSheetBase *list, const CUiScale &scale, const std
 		// is the slot's own, not its place among the rows)
 		const std::string &id = sheet->getId();
 		const std::string::size_type at = id.rfind(":sheet");
-		CViewText *text = nullptr;
+		CViewText *text = NULL;
 		if (dynamic_cast<const CDBGroupListSheetText *>(list) != nullptr && at != std::string::npos)
 			text = dynamic_cast<CViewText *>(findElement(id.substr(0, at) + ":text" + id.substr(at + 6)));
 		if (text != nullptr && text->getActive())
@@ -1678,7 +1678,7 @@ bool reachElement(CCtrlCall &call, const std::string &idArg, const std::string &
 		return false;
 	}
 	double px, py;
-	const CInterfaceGroup *clippedBy = nullptr;
+	const CInterfaceGroup *clippedBy = NULL;
 	if (!scale.centre(e, px, py, &clippedBy))
 	{
 		call.fail(clippedAway(id, clippedBy));
@@ -1981,7 +1981,7 @@ void methodClick(CCtrlCall &call)
 		}
 	}
 	// a line of the menu that takes all input must close it or open its submenu: a menu left open keeps the input
-	IInputCheck *check = nullptr;
+	IInputCheck *check = NULL;
 	CGroupMenu *menu = sub != nullptr ? menuOf(sub) : nullptr;
 	if (menu != nullptr && button == "left" && CWidgetManager::getInstance()->getModalWindow() == menu)
 		check = new CMenuLineCheck(id, menu, line >= 0 ? sub->getSubMenu((uint)line) : nullptr);
@@ -2151,7 +2151,7 @@ void methodScrollTo(CCtrlCall &call)
 	r.set("id", id);
 	r.set("rect", scale.rect(e));
 	sint32 ux, uy;
-	const CInterfaceGroup *clippedBy = nullptr;
+	const CInterfaceGroup *clippedBy = NULL;
 	const bool visible = scale.hasArea() && scale.centreUi(e, ux, uy, &clippedBy);
 	r.set("visible", visible);
 	if (visible)
@@ -2305,7 +2305,7 @@ void methodDrag(CCtrlCall &call)
 		return;
 	double tx, ty;
 	CUiScale scale;
-	CInterfaceElement *toElement = nullptr;
+	CInterfaceElement *toElement = NULL;
 	if (call.getArgs().get("to").isString())
 	{
 		if (!call.getArgs().get("x").isNull() || !call.getArgs().get("y").isNull())
@@ -2326,7 +2326,7 @@ void methodDrag(CCtrlCall &call)
 			call.fail(notShown(e));
 			return;
 		}
-		const CInterfaceGroup *clippedBy = nullptr;
+		const CInterfaceGroup *clippedBy = NULL;
 		if (!scale.centre(e, tx, ty, &clippedBy))
 		{
 			call.fail(clippedAway(to, clippedBy));
@@ -2917,7 +2917,7 @@ void trackWindows()
 	std::string overCentre;
 	uint overCentreCount = 0;
 	// the window of the items to take, when it is open and over the centre is not where it is named
-	CInterfaceGroup *itemsToTake = nullptr;
+	CInterfaceGroup *itemsToTake = NULL;
 	uint32 uiWidth = 0, uiHeight = 0;
 	CViewRenderer::getInstance()->getScreenSize(uiWidth, uiHeight);
 	const sint32 centreX = (sint32)uiWidth / 2, centreY = (sint32)uiHeight / 2;

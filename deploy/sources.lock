@@ -1,0 +1,14 @@
+# Ryzom Core Astra: pinned sources of the cloud pilot (quick start root layout)
+# dir          repository                                          branch    revision
+code           https://github.com/vladiwidalv/ryzomcore-astra.git  core4     b2fe4ede38f0cab58461a7193783acf767035ced
+leveldesign    https://github.com/ryzom/ryzomcore_leveldesign.git  core4     566be3273a50921ad19994a5aa07af720598ad64
+patchman       https://github.com/ryzom/ryzomcore_patchman.git     core4     377b9fdee7f84fc9fa181521c7d0d24edc454f1c
+sound          https://github.com/ryzom/ryzomcore_sound.git        develop   d7cc145cf4f649203feca9d3e2017b9ccfb6b6f6
+graphics       https://github.com/ryzom/ryzomcore_graphics.git     develop   b328278943bd254cf909b2a7ea7bdf2d9ff40c92
+
+# Base package: pipeline/export, pub/assets and the Git LFS store of graphics (22 GiB of the 23 GiB of LFS objects)
+package        https://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre3.7z   9116801114 bytes
+package-sha256 50707869d44fbd4847e7bd837c1507e05374c9e680c4fcdc3c38d0b2a755fd90
+
+# Toolchain (deploy/docker/Dockerfile.build)
+image          ubuntu:24.04, GCC 13.3, CMake 3.31.11, libmsquic 2.6.3, ryzom/luabind af52fcf7cc903437d739ee2c9bee92e6025b4908, Rust stable

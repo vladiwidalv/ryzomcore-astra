@@ -62,7 +62,7 @@ CEmotListSheet::CEmotListSheet()
 //-----------------------------------------------
 void CEmotListSheet::build(const NLGEORGES::UFormElm &item)
 {
-	const UFormElm *list = nullptr;
+	const UFormElm *list = NULL;
 	item.getNodeByName(&list, "emot_list");
 	if(list)
 	{

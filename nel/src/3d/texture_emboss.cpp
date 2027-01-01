@@ -51,7 +51,7 @@ void CTextureEmboss::serial(NLMISC::IStream &f)
 {
 	f.serialVersion(0);
 	ITexture::serial(f);
-	ITexture *tex = nullptr;
+	ITexture *tex = NULL;
 	if (f.isReading())
 	{
 		f.serialPolyPtr(tex);

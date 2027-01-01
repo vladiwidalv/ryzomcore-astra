@@ -992,7 +992,7 @@ TEST(RtScenarioCheck, AnActOfEntitiesThatUseAllTheEditorShows)
 	const uint32 entities = limits.MaxBotsPerAct;
 	const uint32 actionsPerEntity = CRtScenarioLimits::ActivityActionsPerEntity + CRtScenarioLimits::DialogActionsPerEntity;
 
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts, 2);
 	CObject *act = getAct(acts, 1);
 	CObject *states = act->getAttr("AiStates");
@@ -1048,7 +1048,7 @@ TEST(RtScenarioCheck, AnActAtItsLimitsAndOneOver)
 {
 	// an act with exactly as many states, groups, user triggers and events as an act can have
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts, 2);
 	CObject *act = getAct(acts, 1);
 	CObject *states = act->getAttr("AiStates");
@@ -1108,7 +1108,7 @@ TEST(RtScenarioCheck, AnActAtItsLimitsAndOneOver)
 	// The actions of an act and the texts of a scenario, with the limits of a quota of 20, so that a
 	// tree that has as many is a small one: 52760 actions and 43120 texts.
 	limits.setBotQuota(20);
-	CObject *acts2 = nullptr;
+	CObject *acts2 = NULL;
 	CObject::TSmartPtr tree2 = newScenario(acts2, 2);
 	CObjectTable *actions = addTable(tree2, "Actions");
 	CObjectTable *action = addAction(actions, "RtNpcEventHandlerAction_1");
@@ -1145,7 +1145,7 @@ TEST(RtScenarioCheck, AnActAtItsLimitsAndOneOver)
 TEST(RtScenarioCheckTime, AsManyValuesAsATreeCanHave)
 {
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts);
 	CObjectTable *unread = addTable(tree, "Unread");
 	for (uint32 i = 0; i < limits.MaxNodes - 200; ++i)
@@ -1161,7 +1161,7 @@ TEST(RtScenarioCheckTime, AsManyValuesAsATreeCanHave)
 TEST(RtScenarioCheckTime, AsManyTablesWithAnIdAsATreeCanHave)
 {
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts);
 	CObjectTable *unread = addTable(tree, "Unread");
 	for (uint32 i = 0; i < (limits.MaxNodes - 200) / 2; ++i)
@@ -1176,7 +1176,7 @@ TEST(RtScenarioCheckTime, IdsThatAreChosen)
 	// the ordinary form whose hash has the bits 12 to 19 clear all came to the same places, and a
 	// tree of them took as long as the square of their number. 100000 of them are actions here, each
 	// named by an event, with 200000 other ids around them.
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts, 2);
 	CObjectTable *actions = addTable(tree, "Actions");
 	CObjectTable *actionIds = addTable(addTable(getAct(acts, 1)->getAttr("Events"), ""), "ActionsId");
@@ -1224,7 +1224,7 @@ TEST(RtScenarioCheckTime, AsManyStatesAndGroupsAsATreeCanHave)
 	// every act with as many groups as it can have, each in a state, and as many more states as
 	// the tree has room for: a state that names no group is three values
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts);
 	CObjectTable *groups = addTable(tree, "Groups");
 	uint32 perAct = (limits.MaxNodes - 400) / limits.MaxActs / 3 - limits.MaxGroupsPerAct * 4 / 3 - 1;
@@ -1255,7 +1255,7 @@ TEST(RtScenarioCheckTime, AsManyBotsUserTriggersAndEventsAsTheActsCanHave)
 	// events: an event that holds nothing is two nodes of what is made, which has room for no more
 	// in 11 acts.
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts);
 	uint32 id = 0;
 	for (uint32 a = 0; a < limits.MaxActs; ++a)
@@ -1299,7 +1299,7 @@ TEST(RtScenarioCheckTime, AsManyActionsAsATreeCanHave)
 	// every act with an event that starts 31001 actions: an action below another one is three
 	// values, and the tree has room for no more
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts);
 	CObjectTable *actions = addTable(tree, "Actions");
 	for (uint32 a = 0; a < limits.MaxActs; ++a)
@@ -1317,7 +1317,7 @@ TEST(RtScenarioCheckTime, AsManyTextsAsATreeCanHave)
 {
 	// a text is three values
 	CRtScenarioLimits limits;
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts);
 	CObjectTable *texts = addTable(addTable(tree, "Texts"), "Texts");
 	for (uint32 i = 0; i < (limits.MaxNodes - 400) / 3; ++i)
@@ -1333,7 +1333,7 @@ TEST(RtScenarioCheckTime, TablesWithManyAttributes)
 {
 	// a group, an npc and an action with 300000 attributes each in front of the ones that are read:
 	// each is gone through a few times
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts, 2);
 	CObject *act = getAct(acts, 1);
 	const uint32 width = 300000;
@@ -1363,7 +1363,7 @@ TEST(RtScenarioCheckTime, AnIdThatIsNamedManyTimes)
 	const uint32 width = 20000;
 	const uint32 times = 20000;
 	{
-		CObject *acts = nullptr;
+		CObject *acts = NULL;
 		CObject::TSmartPtr tree = newScenario(acts, 2);
 		CObjectTable *group = addWideTable(tree, "RtNpcGrp_1", width);
 		addTable(group, "Children");
@@ -1373,7 +1373,7 @@ TEST(RtScenarioCheckTime, AnIdThatIsNamedManyTimes)
 		expectCheckedInTime("a group of 20000 attributes named 20000 times", tree, RtScenarioInvalid);
 	}
 	{
-		CObject *acts = nullptr;
+		CObject *acts = NULL;
 		CObject::TSmartPtr tree = newScenario(acts, 2);
 		CObjectTable *npc = addWideTable(tree, "RtNpc_1", width);
 		npc->add("Name", std::string("npc"));
@@ -1391,7 +1391,7 @@ TEST(RtScenarioCheckTime, AnIdThatIsNamedManyTimes)
 	}
 	{
 		// by one event, and by as many events
-		CObject *acts = nullptr;
+		CObject *acts = NULL;
 		CObject::TSmartPtr tree = newScenario(acts, 2);
 		CObjectTable *action = addWideTable(tree, "RtNpcEventHandlerAction_1", width);
 		action->add("Action", std::string("code"));
@@ -1412,7 +1412,7 @@ TEST(RtScenarioCheckTime, AnIdThatIsNamedManyTimes)
 TEST(RtScenarioCheckTime, NestedActions)
 {
 	// 600 events that each start a chain of 120 actions, one below the other
-	CObject *acts = nullptr;
+	CObject *acts = NULL;
 	CObject::TSmartPtr tree = newScenario(acts, 2);
 	CObject *events = getAct(acts, 1)->getAttr("Events");
 	CObjectTable *actions = addTable(tree, "Actions");

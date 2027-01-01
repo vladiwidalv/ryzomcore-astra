@@ -37,7 +37,7 @@ NLMISC_REGISTER_OBJECT(CViewBase, CViewTextID, std::string, "text_id");
 namespace NLGUI
 {
 
-	CViewTextID::IViewTextProvider* CViewTextID::textProvider = nullptr;
+	CViewTextID::IViewTextProvider* CViewTextID::textProvider = NULL;
 
 	// ***************************************************************************
 	CViewTextID::CViewTextID(const std::string& id,const std::string &/* idDBPath */, sint FontSize /*=12*/,NLMISC::CRGBA Color /*=NLMISC::CRGBA(255,255,255)*/,bool Shadow /*=false*/)

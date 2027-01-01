@@ -46,7 +46,7 @@ namespace {
 // registry is filled under the lock and published only when every class is in it. The mutex is a
 // namespace-scope object, constructed before main, so it exists before any thread asks.
 NLMISC::CMutex s_RegistryMutex;
-CSceneClassRegistry *s_Registry = nullptr;
+CSceneClassRegistry *s_Registry = NULL;
 
 } /* anonymous namespace */
 

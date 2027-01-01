@@ -201,7 +201,7 @@ private:
 /// The file of the library of a driver, where NeL loads it from; empty when it is nowhere
 std::string findDriverLibrary(TDriver3D driver)
 {
-	const char *name = nullptr;
+	const char *name = NULL;
 	// clang-format off
 	switch (driver)
 	{
@@ -741,7 +741,7 @@ int runDriverProbe(const std::string &driverName)
 	else if (fault == "crash")
 	{
 		nlinfo("The probe crashes, as the test asks (%s)", s_FaultVariable);
-		volatile int *nowhere = nullptr;
+		volatile int *nowhere = NULL;
 		*nowhere = 1;
 	}
 	else if (fault == "exit")
@@ -761,7 +761,7 @@ int runDriverProbe(const std::string &driverName)
 	}
 #endif
 
-	NL3D::IDriver *driver = nullptr;
+	NL3D::IDriver *driver = NULL;
 	std::string failure;
 	if (driverId == Driver3DOther || driverId == Driver3DAuto)
 	{
@@ -1801,7 +1801,7 @@ void buildGameVideoDevice(const CHardware::CSystemInfo &system, const std::vecto
 {
 	device = CGameVideoDevice();
 
-	const CDriverProbeResult *direct3D = nullptr;
+	const CDriverProbeResult *direct3D = NULL;
 	for (size_t i = 0; i < results.size(); ++i)
 	{
 		if (results[i].first == Driver3DDirect3D)

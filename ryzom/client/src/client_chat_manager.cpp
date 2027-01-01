@@ -1184,7 +1184,7 @@ class CHandlerTell : public IActionHandler
 			return;
 
 		// Get the chat window (if any)
-		CChatWindow *cw = nullptr;
+		CChatWindow *cw = NULL;
 		CGroupEditBox *eb = pCaller?dynamic_cast<CGroupEditBox *>(pCaller) : nullptr;
 		if (eb)
 			cw = getChatWndMgr().getChatWindowFromCaller(eb);

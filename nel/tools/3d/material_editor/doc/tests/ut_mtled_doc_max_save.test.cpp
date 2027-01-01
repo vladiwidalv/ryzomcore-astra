@@ -1310,7 +1310,7 @@ TEST_F(CUTMtledDocMaxSave, ACopyInADelegateAnotherMaterialHoldsIsNotWritten)
 		ASSERT_TRUE(materialWithACopy(d, doc, id, index));
 		// another NeL material takes this material's delegate
 		PIPELINE::MAX::BUILTIN::CNelMaterial *mtl = dynamic_cast<PIPELINE::MAX::BUILTIN::CNelMaterial *>(d.scene()->container()->getByStorageIndex(index));
-		PIPELINE::MAX::BUILTIN::CNelMaterial *other = nullptr;
+		PIPELINE::MAX::BUILTIN::CNelMaterial *other = NULL;
 		const std::vector<TNodeId> ids = doc->nodeIds();
 		for (size_t i = 0; i < ids.size() && !other; ++i)
 		{
@@ -1636,7 +1636,7 @@ TEST_F(CUTMtledDocMaxSave, StandardMaterialEditedInPlace)
 	CSession session;
 	ASSERT_TRUE(init(session));
 	std::string copy;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId id = NoNode;
 	for (size_t f = 0; f < sizeof(files) / sizeof(files[0]) && id == NoNode; ++f)
 	{
@@ -1930,7 +1930,7 @@ void expectPlacedUVs(const std::map<std::string, std::vector<float>> &was, const
 /// channel; empty for a shape of another class
 std::vector<float> shapeUVs(NL3D::IShape *shape)
 {
-	const NL3D::CVertexBuffer *vb = nullptr;
+	const NL3D::CVertexBuffer *vb = NULL;
 	if (NL3D::CMesh *m = dynamic_cast<NL3D::CMesh *>(shape))
 		vb = &m->getVertexBuffer();
 	else if (NL3D::CMeshMRM *m = dynamic_cast<NL3D::CMeshMRM *>(shape))
@@ -1978,7 +1978,7 @@ TEST_F(CUTMtledDocMaxSave, StandardMapsEditedInPlace)
 	CSession session;
 	ASSERT_TRUE(init(session));
 	std::string copy;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId id = NoNode;
 	QString error;
 	for (size_t f = 0; f < sizeof(files) / sizeof(files[0]) && id == NoNode; ++f)
@@ -2084,7 +2084,7 @@ TEST_F(CUTMtledDocMaxSave, StandardMapsEditedInPlace)
 		EXPECT_EQ(before.Slots[1].Enabled, stored.Slots[1].Enabled);
 		// the map slots hold the maps they held
 		bool enabledNow = false, enabledThen = false;
-		PIPELINE::MAX::CSceneClass *now = nullptr, *then = nullptr;
+		PIPELINE::MAX::CSceneClass *now = nullptr, *then = NULL;
 		PIPELINE::MAX::CMaxDocument first;
 		ASSERT_TRUE(first.loadImage(copy, original, err, true)) << err;
 		const PIPELINE::MAX::BUILTIN::CStdMat2 *was = dynamic_cast<const PIPELINE::MAX::BUILTIN::CStdMat2 *>(first.scene()->container()->getByStorageIndex(index));
@@ -2121,7 +2121,7 @@ TEST_F(CUTMtledDocMaxSave, StandardOpacityMapSwitchedInPlace)
 	CSession session;
 	ASSERT_TRUE(init(session));
 	std::string copy;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId id = NoNode;
 	QString error;
 	for (size_t f = 0; f < sizeof(files) / sizeof(files[0]) && id == NoNode; ++f)
@@ -2681,13 +2681,13 @@ TEST_F(CUTMtledDocMaxSave, StandardDiffuseSharedWithTheOpacityMap)
 		std::string err;
 		ASSERT_TRUE(file.load(copy, err)) << err;
 		PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
-		PIPELINE::MAX::BUILTIN::CStdMat2 *standard = nullptr;
-		PIPELINE::MAX::CSceneClass *diffuse = nullptr;
+		PIPELINE::MAX::BUILTIN::CStdMat2 *standard = NULL;
+		PIPELINE::MAX::CSceneClass *diffuse = NULL;
 		for (uint32 i = 0; i < container->storageObjectCount() && !standard; ++i)
 		{
 			PIPELINE::MAX::BUILTIN::CStdMat2 *s = dynamic_cast<PIPELINE::MAX::BUILTIN::CStdMat2 *>(container->getByStorageIndex(i));
 			bool on = false;
-			PIPELINE::MAX::CSceneClass *opacity = nullptr;
+			PIPELINE::MAX::CSceneClass *opacity = NULL;
 			if (!s || !PIPELINE::MAX::BUILTIN::CStdMat2::mapOf(s, PIPELINE::MAX::BUILTIN::CStdMat2::MapDiffuse, on, diffuse) || !diffuse
 			    || !dynamic_cast<PIPELINE::MAX::BUILTIN::CBitmapTex *>(diffuse) || !PIPELINE::MAX::BUILTIN::CStdMat2::mapOf(s, PIPELINE::MAX::BUILTIN::CStdMat2::MapOpacity, on, opacity)
 			    || !opacity || opacity == diffuse)
@@ -4590,7 +4590,7 @@ TEST_F(CUTMtledDocMaxSave, DISABLED_CorpusStandardMapsScan)
 			for (uint m = 0; m < 2; ++m)
 			{
 				bool on = false;
-				PIPELINE::MAX::CSceneClass *shown = nullptr;
+				PIPELINE::MAX::CSceneClass *shown = NULL;
 				if (!PIPELINE::MAX::BUILTIN::CStdMat2::mapOf(del, maps[m], on, shown)) shown = nullptr;
 				const uint as = shownAs(shown, slot1);
 				++nelShown[m][as];
@@ -4612,8 +4612,8 @@ TEST_F(CUTMtledDocMaxSave, DISABLED_CorpusStandardMapsScan)
 			for (uint slot = 0; slot < PIPELINE::MAX::BUILTIN::CStdMat2::mapCountOf(standard); ++slot)
 			{
 				bool enabled = false, bit = false;
-				PIPELINE::MAX::CSceneClass *texmap = nullptr;
-				PIPELINE::MAX::BUILTIN::CReferenceMaker *reference = nullptr;
+				PIPELINE::MAX::CSceneClass *texmap = NULL;
+				PIPELINE::MAX::BUILTIN::CReferenceMaker *reference = NULL;
 				if (!standard->mapState(slot, enabled, texmap, reference, bit))
 				{
 					++slotsNotRead;
@@ -4627,13 +4627,13 @@ TEST_F(CUTMtledDocMaxSave, DISABLED_CorpusStandardMapsScan)
 			if (nelSide) continue;
 			++standards;
 			bool diffuseOn = false;
-			PIPELINE::MAX::CSceneClass *diffuse = nullptr;
+			PIPELINE::MAX::CSceneClass *diffuse = NULL;
 			if (PIPELINE::MAX::BUILTIN::CStdMat2::mapOf(standard, PIPELINE::MAX::BUILTIN::CStdMat2::MapDiffuse, diffuseOn, diffuse) && diffuse)
 			{
 				for (uint slot = 0; slot < PIPELINE::MAX::BUILTIN::CStdMat2::mapCountOf(standard); ++slot)
 				{
 					bool on = false;
-					PIPELINE::MAX::CSceneClass *shown = nullptr;
+					PIPELINE::MAX::CSceneClass *shown = NULL;
 					if (slot == PIPELINE::MAX::BUILTIN::CStdMat2::MapDiffuse || !PIPELINE::MAX::BUILTIN::CStdMat2::mapOf(standard, slot, on, shown)) continue;
 					if (slot == PIPELINE::MAX::BUILTIN::CStdMat2::MapAmbient)
 					{
@@ -5708,7 +5708,7 @@ TEST_F(CUTMtledDocMaxSave, AStandardMaterialIsMadeANelMaterial)
 	CSession session;
 	ASSERT_TRUE(init(session));
 	std::string copy;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId id = NoNode;
 	std::vector<int> shapes;
 	for (size_t f = 0; f < sizeof(files) / sizeof(files[0]) && id == NoNode; ++f)
@@ -6071,7 +6071,7 @@ TEST_F(CUTMtledDocMaxSave, ConversionsAreMadeInTheirOrderAndTakenBackOneByOne)
 	CSession session;
 	ASSERT_TRUE(init(session));
 	std::string copy;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId first = NoNode, second = NoNode;
 	// (both opaque and without a Specular map, so that the export makes of them what it made before, but for the name of
 	// the second argument of the first stage of one that has a texture)
@@ -6246,7 +6246,7 @@ TEST_F(CUTMtledDocMaxSave, AParseThatTakesAConversionOtherwiseRefusesIt)
 	CSession session;
 	ASSERT_TRUE(init(session));
 	std::string copy;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	TNodeId id = NoNode;
 	std::vector<int> shapes;
 	for (size_t f = 0; f < sizeof(files) / sizeof(files[0]) && id == NoNode; ++f)
@@ -6439,7 +6439,7 @@ TEST_F(CUTMtledDocMaxSave, AMaterialPutOnOrTakenOffNodesInTheSessionIsConvertedA
 	QString error;
 	// taken off the one node that holds it
 	TNodeId id = NoNode;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	for (size_t f = 0; f < sizeof(s_ConvertFiles) / sizeof(s_ConvertFiles[0]) && id == NoNode; ++f)
 	{
 		doc = openCopy(session, s_ConvertFiles[f], copy);
@@ -6522,7 +6522,7 @@ TEST_F(CUTMtledDocMaxSave, AnOpaqueMaterialOfAnotherOpacityTypeTakesItsBlendFunc
 	{
 		CSession session;
 		ASSERT_TRUE(init(session));
-		CDocument *doc = nullptr;
+		CDocument *doc = NULL;
 		TNodeId id = NoNode;
 		std::vector<int> shapes;
 		std::string copy;
@@ -6601,7 +6601,7 @@ TEST_F(CUTMtledDocMaxSave, AConversionWhoseObjectsCannotBeTakenOutStopsTheEditsO
 	ASSERT_TRUE(init(session));
 	std::string copy;
 	TNodeId id = NoNode;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	for (size_t f = 0; f < sizeof(s_ConvertFiles) / sizeof(s_ConvertFiles[0]) && id == NoNode; ++f)
 	{
 		doc = openCopy(session, s_ConvertFiles[f], copy);
@@ -6660,7 +6660,7 @@ TEST_F(CUTMtledDocMaxSave, ARedoTheFileDoesNotTakeIsKeptWithItsReason)
 	ASSERT_TRUE(init(session));
 	std::string copy;
 	TNodeId id = NoNode;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	for (size_t f = 0; f < sizeof(s_ConvertFiles) / sizeof(s_ConvertFiles[0]) && id == NoNode; ++f)
 	{
 		doc = openCopy(session, s_ConvertFiles[f], copy);
@@ -6736,7 +6736,7 @@ TEST_F(CUTMtledDocMaxSave, TheRefusalsOfTheConversionSayWhyAndTheWay)
 			std::string err;
 			ASSERT_TRUE(d.load(copy, err, true)) << err;
 			CSceneClassContainer *c = d.scene()->container();
-			CReferenceMaker *shader = nullptr;
+			CReferenceMaker *shader = NULL;
 			std::set<CSceneClass *> delegates;
 			for (uint32 i = 0; i < c->storageObjectCount(); ++i)
 				if (CNelMaterial *nel = dynamic_cast<CNelMaterial *>(c->getByStorageIndex(i)))
@@ -6841,7 +6841,7 @@ TEST_F(CUTMtledDocMaxSave, TheRefusalsOfTheConversionSayWhyAndTheWay)
 		// refused by the file as loaded after the plan said it is taken: nothing of the document changes
 		std::string copy;
 		TNodeId id = NoNode;
-		CDocument *doc = nullptr;
+		CDocument *doc = NULL;
 		for (size_t f = 0; f < sizeof(s_ConvertFiles) / sizeof(s_ConvertFiles[0]) && id == NoNode; ++f)
 		{
 			doc = openCopy(session, s_ConvertFiles[f], copy);
@@ -6891,7 +6891,7 @@ TEST_F(CUTMtledDocMaxSave, AMaterialASampleSlotShowsIsConvertedAndTheSlotKeepsTh
 	std::string copy;
 	uint32 standardIndex = 0;
 	TNodeId id = NoNode;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	for (size_t f = 0; f < sizeof(s_ConvertFiles) / sizeof(s_ConvertFiles[0]) && id == NoNode; ++f)
 	{
 		doc = openCopy(session, s_ConvertFiles[f], copy);
@@ -6971,7 +6971,7 @@ TEST_F(CUTMtledDocMaxSave, TheFirstTextureOfAConvertedMaterialIsEdited)
 	ASSERT_TRUE(init(session));
 	std::string copy;
 	TNodeId id = NoNode;
-	CDocument *doc = nullptr;
+	CDocument *doc = NULL;
 	for (size_t f = 0; f < sizeof(s_ConvertFiles) / sizeof(s_ConvertFiles[0]) && id == NoNode; ++f)
 	{
 		doc = openCopy(session, s_ConvertFiles[f], copy);
@@ -7026,7 +7026,7 @@ TEST_F(CUTMtledDocMaxSave, TheFirstTextureOfAConvertedMaterialIsEdited)
 		EXPECT_EQ(authored.Authored, path);
 		// the same object is the Diffuse map of the Standard material under it
 		bool enabled = false;
-		CSceneClass *diffuse = nullptr;
+		CSceneClass *diffuse = NULL;
 		ASSERT_TRUE(CStdMat2::mapOf(nel->standardDelegate(), CStdMat2::MapDiffuse, enabled, diffuse));
 		EXPECT_EQ(diffuse, tex);
 	}

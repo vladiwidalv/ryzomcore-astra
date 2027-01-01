@@ -1132,7 +1132,7 @@ std::vector<SLightmapLayerState> CLightmapPreview::layersOf(const SDoc &doc) con
 
 std::vector<SLightmapLayerState> CLightmapPreview::layers() const
 {
-	const SDoc *doc = nullptr;
+	const SDoc *doc = NULL;
 	for (const std::unique_ptr<SDoc> &candidate : m_Docs)
 	{
 		if (candidate->Document && candidate->Document == m_Shown)
@@ -1161,7 +1161,7 @@ bool CLightmapPreview::setLayer(const std::string &id, const bool *enabled, cons
 		return false;
 	}
 	const std::vector<SLightmapLayerState> layers = layersOf(*doc);
-	const SLightmapLayerState *layer = nullptr;
+	const SLightmapLayerState *layer = NULL;
 	QStringList known;
 	for (const SLightmapLayerState &candidate : layers)
 	{
@@ -1209,14 +1209,14 @@ bool CLightmapPreview::setLayer(const std::string &id, const bool *enabled, cons
 SLightmapLightUse CLightmapPreview::lightUse(const SLight &light) const
 {
 	SLightmapLightUse use;
-	const SDoc *doc = nullptr;
+	const SDoc *doc = NULL;
 	for (const std::unique_ptr<SDoc> &candidate : m_Docs)
 	{
 		if (candidate->Document && candidate->Document == m_Shown)
 			doc = candidate.get();
 	}
 	const std::vector<SLightmapLayerState> layers = doc ? layersOf(*doc) : std::vector<SLightmapLayerState>();
-	const SLightmapLayerState *layer = nullptr;
+	const SLightmapLayerState *layer = NULL;
 	for (const SLightmapLayerState &candidate : layers)
 	{
 		if (std::find(candidate.LightIds.begin(), candidate.LightIds.end(), light.Id) != candidate.LightIds.end())
@@ -1368,7 +1368,7 @@ QString CLightmapPreview::limits() const
 std::vector<SLightmapReceiverState> CLightmapPreview::receivers() const
 {
 	std::vector<SLightmapReceiverState> states;
-	const SDoc *doc = nullptr;
+	const SDoc *doc = NULL;
 	for (const std::unique_ptr<SDoc> &candidate : m_Docs)
 	{
 		if (candidate->Document && candidate->Document == m_Shown)

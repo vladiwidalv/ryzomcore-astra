@@ -350,7 +350,7 @@ TEST_F(CUTMtledDocAssimp, UnnamedAndDuplicateNames)
 	CDocument *doc = open(session);
 	ASSERT_TRUE(doc && doc->isLoaded());
 	ASSERT_EQ(4u, usedMaterials(doc));
-	const CMaterialNode *unnamed = nullptr;
+	const CMaterialNode *unnamed = NULL;
 	for (size_t i = 0; i < doc->topLevel().size(); ++i)
 		if (doc->node(doc->topLevel()[i])->binding() == BindingUnnamed)
 			unnamed = doc->node(doc->topLevel()[i]);
@@ -453,8 +453,8 @@ TEST_F(CUTMtledDocAssimp, ANodeThatGivesNoShapeSaysWhy)
 	CSession session;
 	CDocument *doc = open(session);
 	ASSERT_TRUE(doc && doc->isLoaded()) << doc->lastMessage().toStdString();
-	const SSceneNode *built = nullptr;
-	const SSceneNode *refused = nullptr;
+	const SSceneNode *built = NULL;
+	const SSceneNode *refused = NULL;
 	for (const TSceneNodeId id : doc->sceneNodeIds())
 	{
 		const SSceneNode *s = doc->sceneNode(id);
@@ -837,7 +837,7 @@ TEST_F(CUTMtledDocAssimp, ASaveKeepsWhatTheEditorDoesNotOwn)
 	before.get("asset")->get("extras")->write(a);
 	after.get("asset")->get("extras")->write(b);
 	EXPECT_EQ(a, b);
-	const NLGLTF::CJsonValue *entry = nullptr;
+	const NLGLTF::CJsonValue *entry = NULL;
 	for (size_t i = 0; i < after.get("materials")->size(); ++i)
 		if (after.get("materials")->at(i)->getString("name", "") == "Wood")
 			entry = after.get("materials")->at(i);

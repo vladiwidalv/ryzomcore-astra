@@ -396,8 +396,8 @@ static bool decodeScriptEntry(const IStorageObject *so, SScriptClassDef &def, st
 		err = "ConfigScript entry: not a container";
 		return false;
 	}
-	const CConfigScriptHeader *header = nullptr;
-	const IStorageObject *meta = nullptr;
+	const CConfigScriptHeader *header = NULL;
+	const IStorageObject *meta = NULL;
 	for (CStorageContainer::TStorageObjectConstIt it = entry->chunks().begin(); it != entry->chunks().end(); ++it)
 	{
 		if (it->first == 0x0050) header = dynamic_cast<const CConfigScriptHeader *>(it->second);

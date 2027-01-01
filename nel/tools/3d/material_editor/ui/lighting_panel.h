@@ -187,27 +187,27 @@ private:
 	struct SRow
 	{
 		std::string Id;
-		QCheckBox *Check = nullptr;
+		QCheckBox *Check = NULL;
 		NLMTLUI::CColorSwatch *Swatches[3] = { nullptr, nullptr, nullptr };
-		QToolButton *Menu = nullptr;
-		QLabel *Role = nullptr;
-		QLabel *Lightmaps = nullptr;
-		QLabel *Details = nullptr;
-		NLMTLUI::CSpinner *Azimuth = nullptr;
-		NLMTLUI::CSpinner *Elevation = nullptr;
+		QToolButton *Menu = NULL;
+		QLabel *Role = NULL;
+		QLabel *Lightmaps = NULL;
+		QLabel *Details = NULL;
+		NLMTLUI::CSpinner *Azimuth = NULL;
+		NLMTLUI::CSpinner *Elevation = NULL;
 		NLMTLUI::CSpinner *Radius[2] = { nullptr, nullptr };
 	};
 	struct SSet
 	{
-		CLightSetCheckBox *Check = nullptr;
-		NLMTLUI::CWrapRowsLayout *Grid = nullptr;
+		CLightSetCheckBox *Check = NULL;
+		NLMTLUI::CWrapRowsLayout *Grid = NULL;
 	};
 	struct SLayerRow
 	{
 		std::string Id;
-		QCheckBox *Check = nullptr;
-		NLMTLUI::CColorSwatch *Swatch = nullptr;
-		QLabel *Details = nullptr;
+		QCheckBox *Check = NULL;
+		NLMTLUI::CColorSwatch *Swatch = NULL;
+		QLabel *Details = NULL;
 	};
 
 	QWidget *makeLightingRollout();
@@ -236,23 +236,23 @@ private:
 
 	CLightingController *m_Controller;
 	QPointer<QWidget> m_ColourParent;
-	NLMTLUI::CRolloutStack *m_Stack = nullptr;
+	NLMTLUI::CRolloutStack *m_Stack = NULL;
 	NLMTLUI::CRollout *m_Rollouts[RolloutCount] = {};
-	CInfoSplit *m_Split = nullptr;
-	CNoteList *m_Notes = nullptr;
+	CInfoSplit *m_Split = NULL;
+	CNoteList *m_Notes = NULL;
 	TProblemLevel m_NoticeLevel = ProblemInformation;
-	QComboBox *m_Preset = nullptr;
-	QAbstractButton *m_Reset = nullptr;
-	NLMTLUI::CColorSwatch *m_Ambient = nullptr;
-	NLMTLUI::CSpinner *m_PerModel = nullptr;
+	QComboBox *m_Preset = NULL;
+	QAbstractButton *m_Reset = NULL;
+	NLMTLUI::CColorSwatch *m_Ambient = NULL;
+	NLMTLUI::CSpinner *m_PerModel = NULL;
 	/// The ambient and the lights per model: side by side, or one under the other.
-	NLMTLUI::CWrapRowsLayout *m_Globals = nullptr;
+	NLMTLUI::CWrapRowsLayout *m_Globals = NULL;
 	SSet m_Sets[LightSetCount];
-	QLabel *m_FileMessage = nullptr;
-	QLabel *m_Summary = nullptr;
-	QCheckBox *m_Lightmaps = nullptr;
-	QComboBox *m_LightmapSettings = nullptr;
-	NLMTLUI::CWrapRowsLayout *m_LayersGrid = nullptr;
+	QLabel *m_FileMessage = NULL;
+	QLabel *m_Summary = NULL;
+	QCheckBox *m_Lightmaps = NULL;
+	QComboBox *m_LightmapSettings = NULL;
+	NLMTLUI::CWrapRowsLayout *m_LayersGrid = NULL;
 	std::vector<SLayerRow> m_LayerRows;
 	/// The ids of the layers the rows were made for.
 	std::vector<std::string> m_LayerIds;

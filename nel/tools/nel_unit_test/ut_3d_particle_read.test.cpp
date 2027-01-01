@@ -143,7 +143,7 @@ NL3D::CParticleSystem *testSystem(NL3D::CPSLocated *&first)
 /// The bytes of the test's system; with extraCollisions more zones counted on its first located than collide with it
 std::string systemBytes(uint extraCollisions = 0)
 {
-	NL3D::CPSLocated *first = nullptr;
+	NL3D::CPSLocated *first = NULL;
 	NL3D::CParticleSystem *system = testSystem(first);
 	for (uint k = 0; k < extraCollisions; ++k)
 		first->queryCollisionInfo();
@@ -328,7 +328,7 @@ NL3D::CParticleSystem *readSystem(const std::string &bytes)
 {
 	NLMISC::CMemStream s(true);
 	s.fill((const uint8 *)bytes.data(), (uint32)bytes.size());
-	NL3D::CParticleSystem *system = nullptr;
+	NL3D::CParticleSystem *system = NULL;
 	s.serialPtr(system);
 	return system;
 }
@@ -367,11 +367,11 @@ NL3D::CPSLocatedBindable *editorCopy(NL3D::CPSLocatedBindable *in, std::string &
 		ms.fill(&datas[0], (uint32)datas.size());
 		if (!source)
 		{
-			NL3D::CPSLocatedBindable *copy = nullptr;
+			NL3D::CPSLocatedBindable *copy = NULL;
 			ms.serialPolyPtr(copy);
 			return copy;
 		}
-		NL3D::CParticleSystem *system = nullptr;
+		NL3D::CParticleSystem *system = NULL;
 		ms.serialPtr(system);
 		std::unique_ptr<NL3D::CParticleSystem> copied(system);
 		// (the scene is not written; unbinding a mesh particle takes it)
@@ -691,7 +691,7 @@ TEST(CUTParticleRead, AnIntegrationOfNoStepIsAStreamError)
 {
 	const float threshold = 0.0123f;
 	const uint32 most = 7;
-	NL3D::CPSLocated *first = nullptr;
+	NL3D::CPSLocated *first = NULL;
 	NL3D::CParticleSystem *system = testSystem(first);
 	system->enableAccurateIntegration(true);
 	system->setAccurateIntegrationParams(threshold, most, false, false);
@@ -1078,11 +1078,11 @@ NL3D::CParticleSystemProcess *editorLocatedCopy(NL3D::CParticleSystemProcess *in
 		ms.fill(&datas[0], (uint32)datas.size());
 		if (!source)
 		{
-			NL3D::CParticleSystemProcess *copy = nullptr;
+			NL3D::CParticleSystemProcess *copy = NULL;
 			ms.serialPolyPtr(copy);
 			return copy;
 		}
-		NL3D::CParticleSystem *system = nullptr;
+		NL3D::CParticleSystem *system = NULL;
 		ms.serialPtr(system);
 		std::unique_ptr<NL3D::CParticleSystem> copied(system);
 		copied->setScene(source->getScene());
@@ -1511,7 +1511,7 @@ TEST(CUTParticleRead, ALocatedWithParametricMotionIsPastedAsTheParticleEditorsDo
 // and the model of an instance draws none, as a system that is gone
 TEST(CUTParticleRead, AShapeWhoseSystemDoesNotReadGivesNoneAndSaysItOnce)
 {
-	NL3D::CPSLocated *first = nullptr;
+	NL3D::CPSLocated *first = NULL;
 	NL3D::CParticleSystem *source = testSystem(first);
 	NL3D::CParticleSystemShape *built = new NL3D::CParticleSystemShape;
 	built->buildFromPS(*source);

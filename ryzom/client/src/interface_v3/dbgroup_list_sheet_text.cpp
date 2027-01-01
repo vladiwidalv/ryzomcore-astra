@@ -698,7 +698,7 @@ bool CDBGroupListSheetText::handleEvent (const NLGUI::CEventDescriptor &event)
 			CInterfaceManager *pIM = CInterfaceManager::getInstance();
 			if ((CWidgetManager::getInstance()->getCapturePointerLeft() != nullptr) && (CWidgetManager::getInstance()->getCapturePointerLeft()->getParent() == _List))
 			{
-				CDBCtrlSheet *pDraggedSheet = nullptr;
+				CDBCtrlSheet *pDraggedSheet = NULL;
 				CCtrlButton *pCB = dynamic_cast<CCtrlButton*>(CWidgetManager::getInstance()->getCapturePointerLeft());
 				if (pCB != nullptr)
 				{

@@ -994,7 +994,7 @@ namespace LGS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CLoggerServiceSkel::TInterceptor *interceptor = nullptr;
+				CLoggerServiceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

@@ -571,10 +571,10 @@ static int exportMain(int argc, char **argv)
 	//                            but wrong per-bone InvBindPos); default is to refuse with an error so
 	//                            silent-broken outputs don't slip into the corpus.
 	int argi = 1;
-	const char *gltfOut = nullptr;
-	const char *maxscriptOut = nullptr;
-	const char *manifestOut = nullptr;
-	const char *rigDumpOut = nullptr;
+	const char *gltfOut = NULL;
+	const char *maxscriptOut = NULL;
+	const char *manifestOut = NULL;
+	const char *rigDumpOut = NULL;
 	bool allowBipedDegraded = false;
 	bool frameGiven = false;
 	uint32 givenFrame = 0;

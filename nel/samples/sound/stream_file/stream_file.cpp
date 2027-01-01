@@ -53,10 +53,10 @@ using namespace NLSOUND;
 
 namespace NLSAMPLE {
 
-static UAudioMixer *s_AudioMixer = nullptr;
-static USource *s_Source = nullptr;
-static CStreamFileSource *s_StreamFileSource = nullptr;
-static UGroupController *s_GroupController = nullptr;
+static UAudioMixer *s_AudioMixer = NULL;
+static USource *s_Source = NULL;
+static CStreamFileSource *s_StreamFileSource = NULL;
+static UGroupController *s_GroupController = NULL;
 
 static void initSample()
 {

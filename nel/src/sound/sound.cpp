@@ -43,7 +43,7 @@ namespace NLSOUND {
 
 CSound *CSound::createSound(const std::string &filename, NLGEORGES::UFormElm& formRoot)
 {
-	CSound *ret = nullptr;
+	CSound *ret = NULL;
 	string	soundType;
 
 	NLGEORGES::UFormElm *psoundType;

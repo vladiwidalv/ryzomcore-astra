@@ -685,7 +685,7 @@ TEST(CUTMtlTextureSelectDialog, theFolderTreeAsksTheSystemNoTypeOfAnEntry)
 	const QString a = makeFolder(dir, QStringLiteral("a"), QStringList() << QStringLiteral("a1.png"));
 	CThumbnailCache cache(dir.file(QStringLiteral("cache")));
 	CTextureSelectDialog dialog(&cache);
-	QFileSystemModel *model = nullptr;
+	QFileSystemModel *model = NULL;
 	for (QTreeView *tree : dialog.findChildren<QTreeView *>())
 		if (!model)
 			model = qobject_cast<QFileSystemModel *>(tree->model());

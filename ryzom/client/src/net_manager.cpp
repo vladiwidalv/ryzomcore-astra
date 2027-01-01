@@ -4004,7 +4004,7 @@ bool CNetManager::update()
 		CInterfaceManager *im = CInterfaceManager::getInstance();
 		if (im)
 		{
-			CCDBNodeLeaf *node = nullptr;
+			CCDBNodeLeaf *node = NULL;
 
 			if (!m_PingLeaf)
 				m_PingLeaf = NLGUI::CDBManager::getInstance()->getDbProp("UI:VARIABLES:PING", false);

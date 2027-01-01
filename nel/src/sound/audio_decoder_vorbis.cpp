@@ -295,7 +295,7 @@ uint32 CAudioDecoderVorbis::getNextBytes(uint8 *buffer, uint32 minimum, uint32 m
 		if (m_Channels > 2)
 		{
 			// more than 2 channels are read as floats and mixed down to stereo of 16 bits, 4 bytes per sample
-			float **pcm = nullptr;
+			float **pcm = NULL;
 			if (maximum - bytes_read < 4)
 			{
 				// No room for a sample. ov_read below fails with OV_EINVAL for that, which ends the stream: the same

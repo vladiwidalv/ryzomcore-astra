@@ -85,10 +85,10 @@ const CObject *CPropertyAccessor::getPropertyValue(const CObject* componentParam
 	//H_AUTO(R2_CPropertyAccessor_getPropertyValue)
 	const CObject* component = componentParam;
 	nlassert(component);
-	const CObject* toRet = nullptr;
-	const CObject* base = nullptr;
-	const CObject* propClass = nullptr;
-	const CObject* baseElement = nullptr;
+	const CObject* toRet = NULL;
+	const CObject* base = NULL;
+	const CObject* propClass = NULL;
+	const CObject* baseElement = NULL;
 	toRet = component->getAttr(attrName);
 
 

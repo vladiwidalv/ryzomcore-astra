@@ -590,7 +590,7 @@ bool CBigFile::BNP::unpack(const std::string &sDestDir, TUnpackProgressCallback 
 		total += SFiles[i].Size;
 	}
 
-	FILE *out = nullptr;
+	FILE *out = NULL;
 
 	for (uint32 i = 0; i < SFiles.size(); ++i)
 	{
@@ -781,13 +781,13 @@ FILE* CBigFile::getFile (const std::string &sFileName, uint32 &rFileSize,
 	uint32 threadFileId = 0;
 	bool cacheFileOnOpen = false, alwaysOpened = false;
 	uint32 bigFileOffset = 0, fileSize = 0;
-	CHandleFile *handle = nullptr;
+	CHandleFile *handle = NULL;
 	// the name of the big file, when this thread has to open it
 	string bigFileName;
 	{
 		CAutoReadLock lock(m_BNPsLock);
-		BNP		*bnp = nullptr;
-		BNPFile	*bnpFile = nullptr;
+		BNP		*bnp = NULL;
+		BNPFile	*bnpFile = NULL;
 		found = getFileInternal(sFileName, bnp, bnpFile);
 		entryValid = bnp != nullptr && bnpFile != nullptr;
 		if (found && entryValid)
@@ -837,8 +837,8 @@ bool CBigFile::getFileInfo (const std::string &sFileName, uint32 &rFileSize, uin
 	bool entryValid = false;
 	{
 		CAutoReadLock lock(m_BNPsLock);
-		BNP		*bnp = nullptr;
-		BNPFile	*bnpFile = nullptr;
+		BNP		*bnp = NULL;
+		BNPFile	*bnpFile = NULL;
 		found = getFileInternal(sFileName, bnp, bnpFile);
 		entryValid = bnp != nullptr && bnpFile != nullptr;
 		if (found && entryValid)

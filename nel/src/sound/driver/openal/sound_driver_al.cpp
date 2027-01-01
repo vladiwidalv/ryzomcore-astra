@@ -531,8 +531,8 @@ ISource *CSoundDriverAL::createSource()
 /// Create a reverb effect
 IReverbEffect *CSoundDriverAL::createReverbEffect()
 {
-	IReverbEffect *ieffect = nullptr;
-	CEffectAL *effectal = nullptr;
+	IReverbEffect *ieffect = NULL;
+	CEffectAL *effectal = NULL;
 	
 	ALuint slot = AL_NONE;
 	alClearError();

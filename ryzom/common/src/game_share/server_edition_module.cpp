@@ -867,7 +867,7 @@ CEditionSession::~CEditionSession()
 	for (;first != last ; ++first)
 	{
 		delete *first;
-		*first = nullptr;
+		*first = NULL;
 	}
 	_CurrentChars.clear();
 }
@@ -2590,7 +2590,7 @@ void CServerEditionModule::onUserComponentUploaded(NLNET::IModuleProxy *senderMo
 	}
 	CScenario* scenario = session->getScenario();
 
-	CUserComponentRefCounter* refCounter = nullptr;
+	CUserComponentRefCounter* refCounter = NULL;
 	TUserComponentRefCounter::const_iterator found = _UserComponentRefCounter.find(component->Md5);
 	if (found == _UserComponentRefCounter.end())
 	{
@@ -3955,7 +3955,7 @@ void CServerEditionModule::teleportOneCharacterToAnother(NLNET::IModuleProxy *se
 bool CServerEditionModule::teleportOneCharacterToAnotherImpl(TSessionId sessionId, TCharId source, TCharId dest, std::string&msg)
 {
 	CEditionSession * session = getSession(sessionId);
-	CScenario* scenario = nullptr;
+	CScenario* scenario = NULL;
 
 	if (session) { scenario = session->getScenario(); }
 	if (!session || !scenario)
@@ -4182,7 +4182,7 @@ void CServerEditionModule::startScenario(NLNET::IModuleProxy *senderModuleProxy,
 	// check user has the right to start the scenario
 	if (MustVerifyRingAccessWhileLoadingAnimation && ok)
 	{
-		CVerfiyRightRtScenarioError *err = nullptr;
+		CVerfiyRightRtScenarioError *err = NULL;
 		std::string charAccess = _PioneersInfo[charId].RingAccess;
 		if (!CRingAccess::getInstance().verifyRtScenario(rtData, charAccess, err))
 		{

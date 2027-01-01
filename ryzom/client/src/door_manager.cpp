@@ -41,7 +41,7 @@ using namespace NL3D;
 
 CIGDoorAddedCallback		IGDoorCallback;
 
-CDoorManager *CDoorManager::_Instance = nullptr;
+CDoorManager *CDoorManager::_Instance = NULL;
 
 extern CEntityManager		EntitiesMngr;
 
@@ -502,8 +502,8 @@ void CDoorManager::getPACSTriggers()
 				continue;
 
 			// Retrieve the door pointer
-			SDoor *pDoor = nullptr;
-			CEntityCL *pEntity = nullptr;
+			SDoor *pDoor = NULL;
+			CEntityCL *pEntity = NULL;
 
 			uint32 doorId = ((nUserDataDoor >> 16) & 0xffffffff);
 			uint32 entityId = ((nUserDataEntity >> 16) & 0xffffffff);

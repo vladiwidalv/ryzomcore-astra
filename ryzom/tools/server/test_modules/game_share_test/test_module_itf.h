@@ -104,7 +104,7 @@ namespace TST_MOD_ITF
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CTestModuleInterfaceSkel::TInterceptor *interceptor = nullptr;
+				CTestModuleInterfaceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

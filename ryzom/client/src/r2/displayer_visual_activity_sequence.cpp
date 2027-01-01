@@ -92,7 +92,7 @@ CDisplayerVisual *CDisplayerVisualActivitySequence::getParentDV() const
 {
 	//H_AUTO(R2_CDisplayerVisualActivitySequence_getParentDV)
 	CInstance *currParent = getDisplayedInstance()->getParent();
-	CDisplayerVisual *prevDV = nullptr;
+	CDisplayerVisual *prevDV = NULL;
 	while (currParent)
 	{
 		prevDV = currParent->getDisplayerVisual();
@@ -117,7 +117,7 @@ void CDisplayerVisualActivitySequence::update()
 	}
 	// get first world object parent to get start position
 	nlassert(getDisplayedInstance());
-	CInstance *prevZone = nullptr;
+	CInstance *prevZone = NULL;
 	CDisplayerVisual *prevDV = getParentDV();
 	if (!prevDV)
 	{
@@ -135,7 +135,7 @@ void CDisplayerVisualActivitySequence::update()
 		std::string activityStr = getString(activity, "Activity");
 		if (activityStr == "Stand Still" || activityStr == "Inactive") continue;
 		//
-		CInstance *nextZone = nullptr;
+		CInstance *nextZone = NULL;
 		std::string zoneId = getString(activity, "ActivityZoneId");
 		//
 		if (!zoneId.empty())

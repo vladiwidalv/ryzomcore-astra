@@ -504,7 +504,7 @@ void RenderTriangle (const CZoneLighter::CTriangle &triangle, const CZoneLighter
 		// Texture information
 		uint width=0;
 		uint height=0;
-		const CObjectVector<uint8> *pixels = nullptr;
+		const CObjectVector<uint8> *pixels = NULL;
 		if (needUV)
 		{
 			// Get pixels

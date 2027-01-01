@@ -57,7 +57,7 @@ using namespace NLGEORGES;
 /////////////
 // Sheet manager.
 CSheetManager	SheetMngr;
-UFormLoader		*CSheetManager::FormLoader = nullptr;
+UFormLoader		*CSheetManager::FormLoader = NULL;
 //COFile			fItemAssoc;
 //bool			ItemAssocFileOpen = false;
 
@@ -177,7 +177,7 @@ void CSheetManagerEntry::readGeorges (const NLMISC::CSmartPtr<NLGEORGES::UForm> 
 //		if (EntitySheet != NULL)
 //			delete EntitySheet;
 
-		CEntitySheet *sheet = nullptr;
+		CEntitySheet *sheet = NULL;
 
 		std::string extension = NLMISC::CSheetId::fileExtensionFromType(sheetId.getSheetType());
 

@@ -222,7 +222,7 @@ private:
 	QAction *m_Export;
 	QAction *m_ExportLightmaps;
 
-	NLMTLDOC::CToolJob *m_Job = nullptr;
+	NLMTLDOC::CToolJob *m_Job = NULL;
 	TJobKind m_JobKind = JobNone;
 	bool m_ByEndpoint = false;
 	NLMTLDOC::SExportPlan m_Plan;
@@ -246,13 +246,13 @@ private:
 	QString m_OpenedHintPath;
 	QString m_OpenedNotes;
 
-	QWidget *m_Progress = nullptr;
-	QLabel *m_ProgressText = nullptr;
-	QProgressBar *m_ProgressBar = nullptr;
-	QPushButton *m_CancelButton = nullptr;
-	QDialog *m_ResultWindow = nullptr;
-	QPlainTextEdit *m_ResultText = nullptr;
-	QPushButton *m_OpenFolder = nullptr;
+	QWidget *m_Progress = NULL;
+	QLabel *m_ProgressText = NULL;
+	QProgressBar *m_ProgressBar = NULL;
+	QPushButton *m_CancelButton = NULL;
+	QDialog *m_ResultWindow = NULL;
+	QPlainTextEdit *m_ResultText = NULL;
+	QPushButton *m_OpenFolder = NULL;
 
 	TFolderChooser m_FolderChooser;
 	TFileChooser m_FileChooser;

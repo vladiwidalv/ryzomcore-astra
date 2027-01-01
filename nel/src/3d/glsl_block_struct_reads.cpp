@@ -898,7 +898,7 @@ void CRewriter::render(size_t a, size_t b, std::string &out, uint depth)
 				return;
 			}
 			const std::string fieldName = text(pos + 1);
-			const CField *field = nullptr;
+			const CField *field = NULL;
 			for (size_t i = 0; i < def->second.Fields.size(); ++i)
 			{
 				if (def->second.Fields[i].Name == fieldName)

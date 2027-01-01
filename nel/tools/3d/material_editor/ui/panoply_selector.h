@@ -63,8 +63,8 @@ private:
 	void rebuild();
 	void choose(QAction *action);
 
-	CPanoplyView *m_View = nullptr;
-	QMenu *m_Menu = nullptr;
+	CPanoplyView *m_View = NULL;
+	QMenu *m_Menu = NULL;
 	/// The slots the menu was made for ("skin:FY,MA|user:U1,..."), so that it is made again only when they change.
 	QString m_Made;
 };

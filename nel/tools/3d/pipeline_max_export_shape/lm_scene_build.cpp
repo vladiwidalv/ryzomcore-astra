@@ -262,7 +262,7 @@ bool decodeLight(INode &node, CSceneClass *obj, TLightKind kind, SCENELIB::SNode
 	out.TargetMissing = false;
 	if (kind == LightKindTargetSpot || kind == LightKindTargetDir)
 	{
-		INode *target = nullptr;
+		INode *target = NULL;
 		if (CControlLookAt *la = dynamic_cast<CControlLookAt *>(node.getReference(0)))
 			target = dynamic_cast<INode *>(la->targetNode());
 		if (target)

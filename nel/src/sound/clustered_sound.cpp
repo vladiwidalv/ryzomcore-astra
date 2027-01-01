@@ -285,7 +285,7 @@ void CClusteredSound::update(const CVector &listenerPos, const CVector &/* view 
 		if (soundGroup != NO_SOUND_GROUP)
 		{
 			// search an associated sound name
-			CClusterSound *playing = nullptr;
+			CClusterSound *playing = NULL;
 			TClusterSoundCont::iterator it(_Sources.find(soundGroup));
 			if (it != _Sources.end())
 			{

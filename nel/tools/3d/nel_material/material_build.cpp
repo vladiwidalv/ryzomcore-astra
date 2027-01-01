@@ -520,7 +520,7 @@ void placementFactsOfSlot(const CTextureSlot &slot, const std::string &label, bo
 // buildATexture: the texture of a slot, and its UV channel description.
 ITexture *buildSlotTexture(const CTextureSlot &slot, SMaterialDesc &remap, bool forceCubic, const ITextureResolver &resolver, CBuildReport *report)
 {
-	ITexture *pTexture = nullptr;
+	ITexture *pTexture = NULL;
 	if (slot.Kind == TexMapNone)
 		return nullptr;
 	if (slot.Kind == TexMapBitmap || slot.Kind == TexMapMultiBitmap)

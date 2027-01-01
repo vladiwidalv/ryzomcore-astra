@@ -254,7 +254,7 @@ bool canSetNodeMesh(CScene *scene, const CClassDirectory3 *classDirectory, const
 			const CSceneClass *candidate = container->getByStorageIndex(i);
 			if (parts.count(candidate)) continue;
 			const std::vector<SReferrer> &users = uses.referrers(candidate);
-			const CSceneClass *user = nullptr;
+			const CSceneClass *user = NULL;
 			for (size_t u = 0; u < users.size() && !user; ++u)
 				if (parts.count(users[u].Owner)) user = users[u].Owner;
 			if (!user) continue;
@@ -296,7 +296,7 @@ bool setNodeMesh(CScene *scene, const CClassDirectory3 *classDirectory, CNodeImp
 	uint added = 0;
 	std::string failed;
 	std::vector<uint8> content;
-	CReferenceMaker *object = nullptr;
+	CReferenceMaker *object = NULL;
 	if (CSceneClass *controller = container->appendObject(controllerClass, std::vector<uint8>(), failed))
 	{
 		++added;

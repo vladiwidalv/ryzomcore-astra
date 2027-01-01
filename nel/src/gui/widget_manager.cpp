@@ -65,7 +65,7 @@ namespace
 
 namespace NLGUI
 {
-	CWidgetManager* CWidgetManager::instance = nullptr;
+	CWidgetManager* CWidgetManager::instance = NULL;
 	std::string CWidgetManager::_CtrlLaunchingModalId= "ctrl_launch_modal";
 	// ----------------------------------------------------------------------------
 	// SMasterGroup
@@ -1617,7 +1617,7 @@ namespace NLGUI
 
 				// **** Compute parent coordinates
 				CCtrlBase::TToolTipParentType	parentType= newCtrl->getToolTipParent();
-				CInterfaceGroup	*win = nullptr;
+				CInterfaceGroup	*win = NULL;
 				// adjust to the mouse by default
 				sint32		xParent= getPointer()->getX();
 				sint32		yParent= getPointer()->getY();
@@ -1714,7 +1714,7 @@ namespace NLGUI
 	CCtrlBase* CWidgetManager::getNewContextHelpCtrl()
 	{
 		// get the top most ctrl under us
-		CCtrlBase *best = nullptr;
+		CCtrlBase *best = NULL;
 		sint8 bestRenderLayer = -128;
 
 		for (sint i = (sint32)_CtrlsUnderPointer.size()-1; i>=0; i--)
@@ -2491,7 +2491,7 @@ namespace NLGUI
 					notifyElementCaptured(getCaptureKeyboard() );
 					// make sure all parent windows are active
 					CCtrlBase *cb = getCaptureKeyboard();
-					CGroupContainer *lastContainer = nullptr;
+					CGroupContainer *lastContainer = NULL;
 					nlassert(cb);
 					for(;;)
 					{
@@ -2975,7 +2975,7 @@ namespace NLGUI
 	// ------------------------------------------------------------------------------------------------
 	bool CWidgetManager::startDragging()
 	{
-		CInterfaceElement *e = nullptr;
+		CInterfaceElement *e = NULL;
 
 		CInterfaceGroup *g = _CapturedView->getParent();
 		if( g != nullptr)

@@ -446,7 +446,7 @@ static bool buildRigCtx(CScene *scene, const char *path, SRigCtx &ctx)
 	if (!ctx.Sys) { std::cerr << "ERROR: no Biped (0x9155) system object\n"; return false; }
 
 	// the one node named Bip01 at any depth of the scene, as the skeleton and animation exports take it
-	INode *bip01 = nullptr;
+	INode *bip01 = NULL;
 	std::string why;
 	if (findSkeletonRoot(ctx.Ssc, bip01, why) == SkeletonRootSeveral)
 	{

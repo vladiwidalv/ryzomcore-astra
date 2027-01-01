@@ -1203,8 +1203,8 @@ SPanoplySettings readPanoplySettings(const SWorkspace &workspace, const NLPIPELI
 		struct SItem
 		{
 			int Line = 0;
-			const SWorkspaceEntry *Taken = nullptr;
-			const SWorkspaceSkip *Skipped = nullptr;
+			const SWorkspaceEntry *Taken = NULL;
+			const SWorkspaceSkip *Skipped = NULL;
 			const QStringList &parts() const { return Taken ? Taken->Parts : Skipped->Parts; }
 		};
 		std::vector<SItem> items;

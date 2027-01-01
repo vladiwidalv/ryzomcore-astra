@@ -905,10 +905,10 @@ static int exportFile(const std::string &maxPath, const std::string &outPath, bo
 		// result tags the node like the direct route's skip. A Skin or a Physique modifier is
 		// CARRIED (skinning applies onto the mesh build below), on a LOD node as on any node:
 		// PHYSIQUESKIN::hasSkinModifier, the rule of the direct route.
-		const char *skipClass = nullptr;
+		const char *skipClass = NULL;
 		bool hasPhysique = false;
-		NL3D::IShape *specialShape = nullptr;
-		const char *specialClass = nullptr;
+		NL3D::IShape *specialShape = NULL;
+		const char *specialClass = NULL;
 		if (!isSlave && cid.a() == CLASSID_PARTA_NEL_WAVE_MAKER)
 			skipClass = "wavemaker";
 		else if (!isSlave && getScriptAppDataInt(n, NEL3D_APPDATA_USE_REMANENCE, 0))
@@ -1062,7 +1062,7 @@ static int exportFile(const std::string &maxPath, const std::string &outPath, bo
 				// The mesh of the node with the list, the first level, in the basis the plugin makes of its own local
 				// matrix (MESHBUILD::listerBasis)
 				MAXSCENE::SPluginMatrix lodBasis;
-				const MAXSCENE::SPluginMatrix *basis = nullptr;
+				const MAXSCENE::SPluginMatrix *basis = NULL;
 				if (isSlave)
 				{
 					INode *owner = slaveOwner.find(NLMISC::toLowerAscii(name))->second;

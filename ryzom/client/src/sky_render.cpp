@@ -41,7 +41,7 @@ H_AUTO_DECL(RZ_SkyRender)
 using namespace NL3D;
 using namespace NLMISC;
 
-UScene    *SkyScene = nullptr;
+UScene    *SkyScene = NULL;
 UInstance Sky = nullptr;
 UInstance   Sky2ndPass = nullptr;
 NL3D::UInstance SkyFogPart = nullptr;

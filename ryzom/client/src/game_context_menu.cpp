@@ -590,7 +590,7 @@ void CGameContextMenu::updateLines()
 			animalIndex = -1;
 
 		// Disable 'Mount' if server says so
-		CViewTextMenu *pTextMount = nullptr;
+		CViewTextMenu *pTextMount = NULL;
 		if ( propValidation.mountable() )
 			pTextMount = _TextMount;
 		else if (_TextMount)

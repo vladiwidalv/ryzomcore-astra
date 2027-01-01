@@ -415,7 +415,7 @@ void CAnimationStateSheet::build(const NLGEORGES::UFormElm &item)
 		return;
 
 	// Get animations.
-	const UFormElm *elmt = nullptr;
+	const UFormElm *elmt = NULL;
 	if(!item.getNodeByName(&elmt, "animations"))
 		nlwarning("CAnimationState:build: the node 'animations' is not referenced.");
 	// If the array is not empty (in fact exist).
@@ -540,7 +540,7 @@ void CAnimationSetSheet::build(const NLGEORGES::UFormElm &rootElmt)
 			if (VerboseAnimParsing)
 					nlinfo("%2d state '%s' :", i, stateName.c_str());
 
-			const UFormElm *elmt = nullptr;
+			const UFormElm *elmt = NULL;
 			if(rootElmt.getNodeByName(&elmt, stateName))
 			{
 				bool animPresent = false;
@@ -635,7 +635,7 @@ void CAnimationSetListSheet::build(const NLGEORGES::UFormElm &item)
 	NLGEORGES::UFormLoader *formLoader = UFormLoader::createLoader();
 
 	// Get the root.
-	const UFormElm *pAnimsetList = nullptr;
+	const UFormElm *pAnimsetList = NULL;
 	if(item.getNodeByName(&pAnimsetList, "list"))
 	{
 		if(pAnimsetList)

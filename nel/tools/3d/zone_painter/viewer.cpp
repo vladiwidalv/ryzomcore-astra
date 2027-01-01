@@ -703,7 +703,7 @@ int runViewer(std::vector<SPaintZone> &zones, NL3D::CTileBank &bank, ZPPAINT::CP
 
 	NL3D::UDriver *udriver = externalDriver;
 	const bool ownsDriver = (externalDriver == nullptr);
-	NL3D::UScene *uscene = nullptr;
+	NL3D::UScene *uscene = NULL;
 	ZPUI::CEditorUI localEditorUI;
 	ZPUI::CEditorUI *editorUI = externalEditorUI ? externalEditorUI : &localEditorUI;
 	const bool ownsEditorUI = (externalEditorUI == nullptr);

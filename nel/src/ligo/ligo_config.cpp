@@ -558,7 +558,7 @@ const std::vector<std::string> &CLigoConfig::getContextString () const
 
 const CPrimitiveClass *CLigoConfig::getPrimitiveClass (const IPrimitive &primitive) const
 {
-	const CPrimitiveClass *primClass = nullptr;
+	const CPrimitiveClass *primClass = NULL;
 
 	// Get property class
 	string className;

@@ -517,7 +517,7 @@ void methodSelect(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodGet(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -615,7 +615,7 @@ CJsonValue editResult(CEditorCtrl &ctrl, IEditorDocument *document, IMaterialEdi
 
 void methodSet(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -727,7 +727,7 @@ void methodSet(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodPreset(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -799,7 +799,7 @@ void methodPreset(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodShader(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -841,7 +841,7 @@ void methodShader(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodTexture(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -994,7 +994,7 @@ CJsonValue trackJson(CEditorCtrl &ctrl, uint slot, uint coord, const NLMTL::CPar
 
 void methodTracks(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -1016,7 +1016,7 @@ void methodTracks(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodSetTrack(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)
@@ -1080,7 +1080,7 @@ void methodSetTrack(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodConvert(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	TMaterialId id = 0;
 	IMaterialEditTarget *target = callTarget(ctrl, call, document, id);
 	if (!target)

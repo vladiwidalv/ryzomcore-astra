@@ -146,7 +146,7 @@ extern NLMISC::CCmdArgs Args;
 // Variables //
 ///////////////
 
-NLLIGO::CPrimitives *LDPrim = nullptr;
+NLLIGO::CPrimitives *LDPrim = NULL;
 static std::vector<UInstance> ShapeAddedByCommand; // list of shapes added with the 'shape' command
 
 
@@ -5479,7 +5479,7 @@ bool CUserCommand::execute(const std::string &/* rawCommandString */, const std:
 	CInterfaceManager *pIM = CInterfaceManager::getInstance();
 
 	// Find the good keyword table
-	CMode *mode = nullptr;
+	CMode *mode = NULL;
 	if (FixedArgModes.find ((uint)args.size()) != FixedArgModes.end())
 		mode = &(FixedArgModes[(uint)args.size()]);
 	else

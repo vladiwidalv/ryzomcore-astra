@@ -436,7 +436,7 @@ SBipedRig::SBipedRig() : Sys(nullptr)
 std::map<CSceneClass *, SBipedRig> g_bipedRigs;
 // The rig currently being decoded by getBipedLocal (set by walkNode before the call). This keeps
 // the joint-decode helpers below (bipedChunkFloats & co) signature-compatible.
-SBipedRig *g_rig = nullptr;
+SBipedRig *g_rig = NULL;
 
 // Fetch a raw float array from a chunk on the current rig's biped object (orphaned or m_Chunks).
 // Returns NULL if absent or too short. Optionally returns the total float count.

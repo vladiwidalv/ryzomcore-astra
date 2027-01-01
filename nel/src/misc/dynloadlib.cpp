@@ -58,7 +58,7 @@ bool nlFreeLibrary(NL_LIB_HANDLE libHandle)
 
 void *nlGetSymbolAddress(NL_LIB_HANDLE libHandle, const std::string &procName)
 {
-	void *res = nullptr;
+	void *res = NULL;
 #ifdef NL_OS_WINDOWS
 	res = (void *)GetProcAddress(libHandle, procName.c_str());
 #elif defined(NL_OS_UNIX)

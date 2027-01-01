@@ -593,8 +593,8 @@ int mtlCensus(const std::string &maxFile, CStorageOleIn &in, CSceneClassRegistry
 			}
 		}
 	}
-	const SScriptClassDef *nelDef = nullptr;
-	const SScriptClassDef *nelBmDef = nullptr;
+	const SScriptClassDef *nelDef = NULL;
+	const SScriptClassDef *nelBmDef = NULL;
 	for (size_t i = 0; i < defs.size(); ++i)
 	{
 		std::cout << "C script-def sc=" << hex(defs[i].SuperClassId) << " class=" << tok(defs[i].ClassId.toString()) << " blocks=" << defs[i].Blocks.size() << "\n";
@@ -798,7 +798,7 @@ int mtlCensus(const std::string &maxFile, CStorageOleIn &in, CSceneClassRegistry
 		CReferenceMaker *del = dynamic_cast<CReferenceMaker *>(mtl->getReference(0));
 		if (del && dynamic_cast<CSceneClass *>(del)->classDesc()->classId() == s_StdMat2ClassId)
 		{
-			CParamBlock2 *maps = nullptr;
+			CParamBlock2 *maps = NULL;
 			for (uint r = 0; r < del->nbReferences(); ++r)
 			{
 				CParamBlock2 *pb = dynamic_cast<CParamBlock2 *>(del->getReference(r));

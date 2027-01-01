@@ -255,7 +255,7 @@ int main(int argc, char **argv)
 	// Where the client keeps its files is decided by these two rules only: a startup directory that holds
 	// client_default.cfg and can't be written to is an error (CClientConfig::init), not a reason to go elsewhere.
 	// The reason is logged once the log file exists, which is created in the directory chosen here.
-	const char *profileDirectoryReason = nullptr;
+	const char *profileDirectoryReason = NULL;
 	if (Args.haveArg("p"))
 	{
 		profileDirectoryReason = "a profile is given on the command line";

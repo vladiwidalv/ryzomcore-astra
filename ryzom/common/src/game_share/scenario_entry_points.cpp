@@ -44,7 +44,7 @@ using namespace NLMISC;
 
 namespace R2
 {
-CScenarioEntryPoints	*CScenarioEntryPoints::_Instance = nullptr;
+CScenarioEntryPoints	*CScenarioEntryPoints::_Instance = NULL;
 
 CScenarioEntryPoints::CScenarioEntryPoints()
 {

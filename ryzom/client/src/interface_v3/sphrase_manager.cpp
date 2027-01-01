@@ -70,7 +70,7 @@ const	std::string		PhraseMemoryMacroAction= "cast_macro";
 
 
 // ***************************************************************************
-CSPhraseManager		*CSPhraseManager::_Instance = nullptr;
+CSPhraseManager		*CSPhraseManager::_Instance = NULL;
 
 // ***************************************************************************
 SKILLS::ESkills		getRightHandItemSkill();
@@ -1056,7 +1056,7 @@ void CSPhraseManager::buildPhraseDesc(string &text, const CSPhraseCom &phrase, u
 	if(castable)
 	{
 		// **** Get the format from EnergyType
-		CSBrickSheet	*rootBrick = nullptr;
+		CSBrickSheet	*rootBrick = NULL;
 		if(phrase.Bricks.size())
 			rootBrick= pBM->getBrick(phrase.Bricks[0]);
 		if(rootBrick)
@@ -1188,7 +1188,7 @@ void CSPhraseManager::buildPhraseDesc(string &text, const CSPhraseCom &phrase, u
 			getPhraseFocusCost(phrase, totalActionMalus, enCost, enCostMalus);
 
 		sint32 successModifier = 0;
-		CCDBNodeLeaf * nodeSM = nullptr;
+		CCDBNodeLeaf * nodeSM = NULL;
 		if(rootBrick->isCombat())
 		{
 			// if phrase can be used with in melee and range we choose which one to display according to hand weapon family
@@ -2010,7 +2010,7 @@ void	CSPhraseManager::updateExecutionDisplay()
 	CInterfaceElement	*viewCycle= CWidgetManager::getInstance()->getElementFromId(PhraseMemoryViewCycleAction);
 	if(viewCycle)
 	{
-		CInterfaceElement	*ctrl = nullptr;
+		CInterfaceElement	*ctrl = NULL;
 		if(displayCycle)
 			ctrl= CWidgetManager::getInstance()->getElementFromId(PhraseMemoryViewSlotBase + toString(_CurrentExecuteSlotCycle));
 		if(displayCycle && ctrl)
@@ -2029,7 +2029,7 @@ void	CSPhraseManager::updateExecutionDisplay()
 	CInterfaceElement	*viewNext= CWidgetManager::getInstance()->getElementFromId(PhraseMemoryViewNextAction);
 	if(viewNext)
 	{
-		CInterfaceElement	*ctrl = nullptr;
+		CInterfaceElement	*ctrl = NULL;
 		if(displayNext)
 			ctrl= CWidgetManager::getInstance()->getElementFromId(PhraseMemoryViewSlotBase + toString(_CurrentExecuteSlotNext));
 		if(displayNext && ctrl)
@@ -2993,7 +2993,7 @@ void	CSPhraseManager::updateMemoryCtrlState(uint memorySlot, CDBCtrlSheet	*ctrl,
 	bool	newIsMacro= isMemorizedMacro(memoryLine, memorySlot);
 	sint32	macroId= getMemorizedMacro(memoryLine, memorySlot);
 	sint32	phraseId= getMemorizedPhrase(memoryLine, memorySlot);
-	CMemorySlot		*memSlot = nullptr;
+	CMemorySlot		*memSlot = NULL;
 	if(memoryLine<_Memories.size() && memorySlot<PHRASE_MAX_MEMORY_SLOT)
 		memSlot= &_Memories[memoryLine].Slot[memorySlot];
 

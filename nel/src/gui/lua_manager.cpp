@@ -32,8 +32,8 @@ namespace NLGUI
 	bool CLuaManager::debugLua = false;
 	bool CLuaManager::developmentLibraries = false;
 	bool CLuaManager::editorMode = false;
-	CLuaManager* CLuaManager::instance = nullptr;
-	static CLuaManager::IScriptErrorReporter *s_ScriptErrorReporter = nullptr;
+	CLuaManager* CLuaManager::instance = NULL;
+	static CLuaManager::IScriptErrorReporter *s_ScriptErrorReporter = NULL;
 
 	void CLuaManager::setScriptErrorReporter(IScriptErrorReporter *reporter)
 	{

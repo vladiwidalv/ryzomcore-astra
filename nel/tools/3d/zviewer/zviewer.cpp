@@ -157,7 +157,7 @@ CViewerConfig			ViewerCfg;
 
 
 
-CLandscapeModel			*Landscape = nullptr;
+CLandscapeModel			*Landscape = NULL;
 CMoveListener			MoveListener;
 CMiniCol				CollisionManager;
 

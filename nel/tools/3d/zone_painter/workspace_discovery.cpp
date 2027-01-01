@@ -521,7 +521,7 @@ bool selectAutoMulti(const std::vector<SWorldEntry> &worlds,
 
 	// Score every full match; do not return the first WorldName hit (seed vs remembered).
 	// Priority (high → low): under preferRoot, exact WorldName, discovery order.
-	const SWorldEntry *bestWorld = nullptr;
+	const SWorldEntry *bestWorld = NULL;
 	std::vector<SZoneEntry> bestZones;
 	int bestScore = -1;
 	for (size_t i = 0; i < candidates.size(); ++i)

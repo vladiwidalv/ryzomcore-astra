@@ -40,7 +40,7 @@ namespace NLGUI
 {
 
 	// ------------------------------------------------------------------------------------------------
-	CAHManager	*CAHManager::_GlobalInstance = nullptr;
+	CAHManager	*CAHManager::_GlobalInstance = NULL;
 	bool CAHManager::editorMode = false;
 	CAHManager::CDeleter CAHManager::s_Deleter;
 	bool CAHManager::s_Deleted = false;
@@ -380,7 +380,7 @@ namespace NLGUI
 					std::vector<CInterfaceLink::CTargetInfo> targets;
 					// find first enclosing group
 					CCtrlBase *currCtrl = pCaller;
-					CInterfaceGroup *ig = nullptr;
+					CInterfaceGroup *ig = NULL;
 					while (currCtrl)
 					{
 						ig = dynamic_cast<CInterfaceGroup *>(currCtrl);
@@ -548,7 +548,7 @@ namespace NLGUI
 	////////////////////////////////
 
 	// the container whose alpha is being edited
-	static CGroupContainerBase *AlphaChooserTarget = nullptr;
+	static CGroupContainerBase *AlphaChooserTarget = NULL;
 	static bool  OldUseGlobalAlpha;
 	static uint8 OldContentAlpha;
 	static uint8 OldBgAlpha;
@@ -585,7 +585,7 @@ namespace NLGUI
 	public:
 		virtual void execute (CCtrlBase *pCaller, const std::string &/* Params */) NL_OVERRIDE
 		{
-			CGroupContainerBase *gc = nullptr;
+			CGroupContainerBase *gc = NULL;
 			CCtrlBase *cb = pCaller;
 			while (cb)
 			{
@@ -702,7 +702,7 @@ namespace NLGUI
 	{
 		virtual void execute (CCtrlBase *pCaller, const std::string &/* Params */) NL_OVERRIDE
 		{
-			CGroupContainerBase *gc = nullptr;
+			CGroupContainerBase *gc = NULL;
 			CCtrlBase *cb = pCaller;
 			while (cb)
 			{

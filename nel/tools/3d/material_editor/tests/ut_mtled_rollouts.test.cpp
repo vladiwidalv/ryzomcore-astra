@@ -174,9 +174,9 @@ TEST(CUTMtledRollouts, generatedRolloutsEqualTheTranscribedOnes)
 	for (const QString &title : NLMTLTEST::rolloutTitles())
 	{
 		SCOPED_TRACE(title.toStdString());
-		NLMTLUI::CRolloutLayout *handLayout = nullptr;
+		NLMTLUI::CRolloutLayout *handLayout = NULL;
 		std::unique_ptr<QWidget> hand(NLMTLTEST::createPanel(title, 1.0, &handLayout));
-		NLMTLUI::CRolloutLayout *generatedLayout = nullptr;
+		NLMTLUI::CRolloutLayout *generatedLayout = NULL;
 		std::unique_ptr<QWidget> generated(CMaterialRollouts::buildPanel(scriptRollout(title), 1.0, &generatedLayout));
 		ASSERT_TRUE(handLayout && generatedLayout);
 
@@ -522,8 +522,8 @@ TEST(CUTMtledRollouts, textureSlotFlows)
 
 	// the menu: clear, and the switch to a multi bitmap
 	std::unique_ptr<QMenu> menu(button->createMenu());
-	QAction *multi = nullptr;
-	QAction *clear = nullptr;
+	QAction *multi = NULL;
+	QAction *clear = NULL;
 	for (QAction *action : menu->actions())
 	{
 		if (action->text() == "Multi Bitmap")

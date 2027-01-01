@@ -896,7 +896,7 @@ namespace NLGUI
 			else
 			{
 				if (*_RBRef == this)	// I have to be pushed to unpush me
-					*_RBRef = nullptr;		// After that : All radio buttons are NOT pushed
+					*_RBRef = NULL;		// After that : All radio buttons are NOT pushed
 			}
 		}
 	}
@@ -923,7 +923,7 @@ namespace NLGUI
 	{
 		if (_Type == RadioButton)
 		{
-			if (_RBRef) *_RBRef = nullptr;
+			if (_RBRef) *_RBRef = NULL;
 		}
 	}
 
@@ -953,7 +953,7 @@ namespace NLGUI
 			uint32 i;
 			lastOver = _Over;
 			// show over if it is the last control that has the same father
-			CCtrlBase *candidate = nullptr;
+			CCtrlBase *candidate = NULL;
 			for (i = 0; i < rVB.size(); ++i)
 			{
 				if (rVB[i]->getParent() == this->getParent())

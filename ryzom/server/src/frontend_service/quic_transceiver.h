@@ -148,7 +148,7 @@ public:
 	void *Connection;
 
 	// The same handle for the callbacks of the streams, which run while it is open (immutable)
-	void *CallbackConnection = nullptr;
+	void *CallbackConnection = NULL;
 
 	// The callbacks get the handle as a parameter; everywhere else Connection is read, used or taken out under this
 	// lock (the send thread sends through it, the main thread shuts it down, takeConnection takes it out to close it).
@@ -162,7 +162,7 @@ public:
 	NLNET::CInetAddress TokenAddr;
 
 	// Reference to the client host (game state) (owned by service main thread)
-	CClientHost *ClientHost = nullptr;
+	CClientHost *ClientHost = NULL;
 
 	// Set if datagrams can be sent (set on connection thread, read on service main thread)
 	NLMISC::CAtomicInt MaxSendLength = 0;

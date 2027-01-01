@@ -627,7 +627,7 @@ CInstance *CTool::checkInstanceUnderMouse(IDisplayerUIHandle **miniMapHandle /*=
 	// Get the pointer position (in pixels)
 	if (miniMapHandle)
 	{
-		*miniMapHandle = nullptr;
+		*miniMapHandle = NULL;
 	}
 	sint32 x, y;
 	getMousePos(x, y);
@@ -643,7 +643,7 @@ CInstance *CTool::checkInstanceUnderMouse(IDisplayerUIHandle **miniMapHandle /*=
 			gm->getCorner(mouseXInWindow, mouseYInWindow, Hotspot_BL);
 			mouseXInWindow = x - mouseXInWindow;
 			mouseYInWindow = y - mouseYInWindow;
-			IDisplayerUIHandle *bestCandidate = nullptr;
+			IDisplayerUIHandle *bestCandidate = NULL;
 			sint8 bestCandidateLayer = -128;
 			// see if the element is under the mouse
 			const std::vector<CCtrlBase *> &ctrlsUnder = CWidgetManager::getInstance()->getCtrlsUnderPointer();

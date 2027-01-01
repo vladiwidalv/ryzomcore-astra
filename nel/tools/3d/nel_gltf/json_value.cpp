@@ -191,7 +191,7 @@ bool parseJsonNumber(const char *&p, const char *end, bool &isInt, sint64 &intVa
 	char tail[24];
 	snprintf(tail, sizeof(tail), "e%ld", exponent);
 	digits += tail;
-	char *stop = nullptr;
+	char *stop = NULL;
 	const double value = strtod(digits.c_str(), &stop);
 	if (stop != digits.c_str() + digits.size())
 	{

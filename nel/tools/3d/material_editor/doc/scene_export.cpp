@@ -414,7 +414,7 @@ SShapeOptions shapeOptionsFor(const QString &file, const QString &root, const QS
 		return options;
 	}
 	QStringList projects;
-	const SWorkspaceProject *first = nullptr;
+	const SWorkspaceProject *first = NULL;
 	for (const SWorkspaceProject &p : workspace.Projects)
 	{
 		for (const SWorkspaceEntry &e : p.Entries)

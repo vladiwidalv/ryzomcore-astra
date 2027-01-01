@@ -517,7 +517,7 @@ TEST(CUTMtledZoneDisplay, reviewPicturesOfTheOutline)
 		f.frame().save(reviewDir() + "/" + name + "_zone_outline_silhouette.png");
 		// the border of the zone: the edges of its patches no other patch of the zone shares
 		const std::vector<SPreviewZone> previews = f.active()->previewZones();
-		const SPreviewZone *preview = nullptr;
+		const SPreviewZone *preview = NULL;
 		for (const SPreviewZone &z : previews)
 			if (z.Id == zone)
 				preview = &z;

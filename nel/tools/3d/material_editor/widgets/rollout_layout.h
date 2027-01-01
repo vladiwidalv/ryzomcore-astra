@@ -190,7 +190,7 @@ struct SSpinnerSpec
 /// The radio buttons the builder made
 struct SRadioButtons
 {
-	QButtonGroup *Group = nullptr;
+	QButtonGroup *Group = NULL;
 	QList<QRadioButton *> Buttons;
 };
 

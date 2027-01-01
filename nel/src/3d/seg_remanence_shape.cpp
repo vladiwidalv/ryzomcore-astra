@@ -145,7 +145,7 @@ CTransformShape *CSegRemanenceShape::createInstance(CScene &scene)
 {
 	CSegRemanence *sr = NLMISC::safe_cast<CSegRemanence *>(scene.createModel(NL3D::SegRemanenceShapeId) );
 	sr->Shape = this;
-	CAnimatedMaterial *aniMat = nullptr;
+	CAnimatedMaterial *aniMat = NULL;
 	if (_AnimatedMat)
 	{
 		aniMat = new CAnimatedMaterial(_AnimatedMat);

@@ -99,7 +99,7 @@ void		CSurfaceLightGrid::getStaticLightSetup(NLMISC::CRGBA sunAmbient, const CVe
 	nlassert(CSurfaceLightGrid::NumLightPerCorner==2);
 	nlassert(CLightInfluenceInterpolator::NumLightPerCorner==2);
 	// Get ref on array of PointLightNamed.
-	CPointLightNamed	*igPointLights = nullptr;
+	CPointLightNamed	*igPointLights = NULL;
 	;
 	if( igsl._Owner->getPointLightList().size() >0 )
 	{

@@ -1416,7 +1416,7 @@ void CSoundManager::update ()
 		CWeatherSetupSoundEnv("snow", WSESnow1),
 	};
 
-	const CWeatherSetupSoundEnv *weatherSetupSoundEnv = nullptr;
+	const CWeatherSetupSoundEnv *weatherSetupSoundEnv = NULL;
 	for(uint k = 0; k < sizeof(weatherSoundLUT) / sizeof(weatherSoundLUT[0]); ++k)
 	{
 		if (weatherSoundLUT[k].SetupName == weatherState.BestSetupName)

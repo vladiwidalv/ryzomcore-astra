@@ -2737,7 +2737,7 @@ static bool extractParametricPrimitive(CSceneClass *base, SEvalMesh &out, const 
 {
 	// Locate the primitive's ref-0 old-style ParamBlock (superclass 0x8).
 	CReferenceMaker *rm = dynamic_cast<CReferenceMaker *>(base);
-	CSceneClass *pblock = nullptr;
+	CSceneClass *pblock = NULL;
 	for (uint r = 0; rm && r < rm->nbReferences(); ++r)
 	{
 		CSceneClass *ref = dynamic_cast<CSceneClass *>(rm->getReference(r));

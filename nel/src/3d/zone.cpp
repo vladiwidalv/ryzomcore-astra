@@ -1257,7 +1257,7 @@ void			CZone::resetRenderFarAndDeleteVBFV()
 // ***************************************************************************
 void			CZone::forceMergeAtTileLevel()
 {
-	CPatch		*pPatch=nullptr;
+	CPatch		*pPatch=NULL;
 
 	if (!Patchs.empty())
 		pPatch= &(*Patchs.begin());

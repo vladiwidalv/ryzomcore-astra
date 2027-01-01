@@ -41,7 +41,7 @@ using namespace std;
 namespace NLMISC
 {
 
-string *CLog::_ProcessName = nullptr;
+string *CLog::_ProcessName = NULL;
 
 CLog::CLog( TLogType logType) : _LogType (logType), _FileName(nullptr)
     , _Line(-1), _FuncName(nullptr)
@@ -369,8 +369,8 @@ bool CLog::attached(IDisplayer *displayer) const
 
 void CLog::displayString (const char *str)
 {
-	const char *disp = nullptr;
-	TDisplayInfo localargs, *args = nullptr;
+	const char *disp = NULL;
+	TDisplayInfo localargs, *args = NULL;
 
 	setDefaultProcessName ();
 	displayUnfinished();
@@ -492,8 +492,8 @@ void CLog::display (const char *format, ...)
 
 void CLog::displayRawString (const char *str)
 {
-	const char *disp = nullptr;
-	TDisplayInfo localargs, *args = nullptr;
+	const char *disp = NULL;
+	TDisplayInfo localargs, *args = NULL;
 
 	setDefaultProcessName ();
 	displayUnfinished();

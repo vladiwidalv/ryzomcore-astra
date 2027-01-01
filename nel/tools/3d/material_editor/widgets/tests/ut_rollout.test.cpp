@@ -236,7 +236,7 @@ TEST(CUTMtlRolloutStack, settingsStoreWritesOneKeyPerStackAndTitle)
 TEST(CUTMtlRolloutStack, dragOnTheBackgroundScrollsWithTheHandCursor)
 {
 	CRolloutStack stack;
-	CRolloutLayout *layout = nullptr;
+	CRolloutLayout *layout = NULL;
 	stack.addRollout(QStringLiteral("NeL Basic Parameters"), panelFor(QStringLiteral("NeL Basic Parameters"), 1.0, &layout), true);
 	stack.addRollout(QStringLiteral("NeL Material"), panelFor(QStringLiteral("NeL Material")), true);
 	stack.resize(360, 260);
@@ -287,7 +287,7 @@ TEST(CUTMtlRolloutStack, dragOnTheBackgroundScrollsWithTheHandCursor)
 TEST(CUTMtlRolloutStack, dragOnAControlDoesNotScroll)
 {
 	CRolloutStack stack;
-	CRolloutLayout *layout = nullptr;
+	CRolloutLayout *layout = NULL;
 	stack.addRollout(QStringLiteral("NeL Basic Parameters"), panelFor(QStringLiteral("NeL Basic Parameters"), 1.0, &layout), true);
 	stack.addRollout(QStringLiteral("NeL Material"), panelFor(QStringLiteral("NeL Material")), true);
 	stack.resize(360, 260);

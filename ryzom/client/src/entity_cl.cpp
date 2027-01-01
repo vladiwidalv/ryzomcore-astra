@@ -1743,7 +1743,7 @@ void		CEntityLogicInfo3D::getStaticLightSetup(NLMISC::CRGBA sunAmbient, std::vec
 		uint8 &sunContribution, NLMISC::CRGBA &localAmbient)
 {
 	// Is the instance in a InstanceGroup???
-	UInstanceGroup			*igUnderInstance = nullptr;
+	UInstanceGroup			*igUnderInstance = NULL;
 	const UMovePrimitive	*movePrim= Self->getPrimitive();
 	if(Self->skeleton() && movePrim)
 		igUnderInstance= Self->skeleton()->getClusterSystem();

@@ -32,7 +32,7 @@ using namespace NLMISC;
 namespace NLMISC {
 
 //ICommand::TCategorySet* ICommand::_Categories;
-ICommand::TCommand *ICommand::LocalCommands = nullptr;
+ICommand::TCommand *ICommand::LocalCommands = NULL;
 bool ICommand::LocalCommandsInit = false;
 //set<std::string>		ICommand::_CommandsDisablingControlChar;
 

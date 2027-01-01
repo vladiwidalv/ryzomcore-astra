@@ -88,7 +88,7 @@ void CSkyObject::CColorGradientInfo::init(const CSkyObjectSheet::CColorGradientI
 {
 	TargetTextureStage = cgis.TargetTextureStage;
 	WeatherToGradient.resize(cgis.WeatherToGradient.size());
-	CBitmap *lastSeenBitmap = nullptr;
+	CBitmap *lastSeenBitmap = NULL;
 	for(uint k = 0; k < cgis.WeatherToGradient.size(); ++k)
 	{
 		bool alreadyBuilt;

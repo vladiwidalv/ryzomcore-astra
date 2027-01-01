@@ -233,7 +233,7 @@ const CVector NormalBefore(0.6f, 0.f, 0.8f);
 /// The node of a name, null when no node or several have it
 CNodeImpl *findNode(CScene &scene, const std::string &name)
 {
-	CNodeImpl *node = nullptr;
+	CNodeImpl *node = NULL;
 	uint found = 0;
 	CSceneClassContainer *ssc = scene.container();
 	for (CStorageContainer::TStorageObjectConstIt it = ssc->chunks().begin(); it != ssc->chunks().end(); ++it)
@@ -342,8 +342,8 @@ public:
 	CNodeImpl *node(const std::string &name) { return findNode(*m_Scene.Scene, name); }
 	CScene &scene() { return *m_Scene.Scene; }
 
-	CNodeImpl *Welded = nullptr;
-	CNodeImpl *Beside = nullptr;
+	CNodeImpl *Welded = NULL;
+	CNodeImpl *Beside = NULL;
 	/// The normal of the side of the box that shares the smoothing group
 	CVector SideNormal;
 	/// The scene is loaded and has the two boxes

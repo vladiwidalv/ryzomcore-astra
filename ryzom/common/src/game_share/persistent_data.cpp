@@ -44,7 +44,7 @@
 using namespace NLMISC;
 using namespace std;
 
-CPdrTokenRegistry *CPdrTokenRegistry::_Instance = nullptr;
+CPdrTokenRegistry *CPdrTokenRegistry::_Instance = NULL;
 
 
 //-------------------------------------------------------------------------

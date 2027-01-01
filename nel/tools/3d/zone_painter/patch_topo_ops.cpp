@@ -1440,7 +1440,7 @@ uint zpDetachToFile(const std::string &nameIn, bool copy)
 		return 0;
 	}
 	// One object only: the op writes one source file and one new file.
-	const void *object = nullptr;
+	const void *object = NULL;
 	uint zoneId = 0;
 	std::set<uint> sel;
 	for (std::set<TPatchFaceId>::const_iterator it = g_PatchFaceSel.begin();
@@ -1481,7 +1481,7 @@ uint zpDetachToFile(const std::string &nameIn, bool copy)
 	// The owning file and its scene; the new brick lands in the same directory, which for
 	// board sessions is the world dir (openable from the board immediately).
 	std::string srcPath;
-	CScene *scene = nullptr;
+	CScene *scene = NULL;
 	zpZoneFilePathScene(zoneId, srcPath, scene);
 	if (srcPath.empty() || !scene || !NLMISC::CFile::fileExists(srcPath))
 	{
@@ -1997,7 +1997,7 @@ uint zpMovePatchSelectionToZone(uint dstZone, std::string &msg)
 		return 0;
 	}
 	// The selection: one object, like detach.
-	const void *object = nullptr;
+	const void *object = NULL;
 	uint srcZone = 0;
 	std::set<uint> sel;
 	for (std::set<TPatchFaceId>::const_iterator it = g_PatchFaceSel.begin();

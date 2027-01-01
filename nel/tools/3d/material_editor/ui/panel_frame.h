@@ -53,7 +53,7 @@ public:
 private:
 	QLabel *m_Title;
 	QVBoxLayout *m_Layout;
-	QWidget *m_Content = nullptr;
+	QWidget *m_Content = NULL;
 };
 
 #endif // NL_MATERIAL_EDITOR_PANEL_FRAME_H

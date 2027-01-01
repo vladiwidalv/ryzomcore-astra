@@ -86,7 +86,7 @@ namespace NLGUI
 				element_number = htmlElementLookup((const char*)node->name);
 
 				// get pointer to previous sibling
-				CHtmlElement *prevSibling = nullptr;
+				CHtmlElement *prevSibling = NULL;
 				if (!parent.Children.empty())
 				{
 					// skip text nodes

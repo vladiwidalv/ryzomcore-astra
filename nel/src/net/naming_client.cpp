@@ -42,7 +42,7 @@ namespace NLNET {
 // Variables
 //
 
-CCallbackClient *CNamingClient::_Connection = nullptr;
+CCallbackClient *CNamingClient::_Connection = NULL;
 CNamingClient::TRegServices CNamingClient::_RegisteredServices;
 
 static TBroadcastCallback _RegistrationBroadcastCallback = nullptr;
@@ -73,7 +73,7 @@ void CNamingClient::setUnregistrationBroadcastCallback (TBroadcastCallback cb)
 
 static bool Registered;
 static bool RegisteredSuccess;
-static TServiceId *RegisteredSID = nullptr;
+static TServiceId *RegisteredSID = NULL;
 static string Reason;
 void cbRegisterBroadcast (CMessage &msgin, TSockId from, CCallbackNetBase &netbase);
 

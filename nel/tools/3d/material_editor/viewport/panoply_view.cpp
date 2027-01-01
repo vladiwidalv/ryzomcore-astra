@@ -838,7 +838,7 @@ void CPanoplyView::apply(NL3D::CMaterial &material) const
 		std::map<QString, SWanted>::const_iterator wanted = m_Wanted.find(keyOf(QString::fromUtf8(file->path().c_str())));
 		if (wanted == m_Wanted.end())
 			continue;
-		NL3D::ITexture *shown = nullptr;
+		NL3D::ITexture *shown = NULL;
 		std::map<QString, SCached>::const_iterator cached = m_Cache.find(wanted->second.VariantKey);
 		if (!wanted->second.Error.isEmpty() || m_Failed.count(wanted->second.VariantKey))
 			shown = new CPlaceholderTexture();

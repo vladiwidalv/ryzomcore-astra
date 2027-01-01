@@ -72,10 +72,10 @@ extern URetrieverBank	*RB;
 extern class CIGCallback		*IGCallbacks;
 extern NLLIGO::CLigoConfig LigoConfig;
 
-UMoveContainer			*PACSHibernated = nullptr;
-UGlobalRetriever		*GRHibernated = nullptr;
-URetrieverBank			*RBHibernated = nullptr;
-CIGCallback				*IGCallbacksHibernated = nullptr;
+UMoveContainer			*PACSHibernated = NULL;
+UGlobalRetriever		*GRHibernated = NULL;
+URetrieverBank			*RBHibernated = NULL;
+CIGCallback				*IGCallbacksHibernated = NULL;
 
 ////////////
 // GLOBAL //

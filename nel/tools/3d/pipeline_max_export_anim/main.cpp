@@ -807,7 +807,7 @@ static bool sampleBipedSubtree(INode &root, CSceneClassContainer *ssc, SBipedSam
 				std::map<INode *, size_t>::const_iterator bi = boneOf.find(node), pi = boneOf.find(parent);
 				if (bi != boneOf.end() && (pi != boneOf.end() || walkRoot))
 				{
-					const PMAX_RIG::SBipedRig *rig = nullptr;
+					const PMAX_RIG::SBipedRig *rig = NULL;
 					CSceneClass *sys = PMAX_RIG::bipedSystemOfCtrl(dynamic_cast<CReferenceMaker *>(node->getReference(0)));
 					if (sys)
 					{
@@ -961,7 +961,7 @@ static void addBipedNodeTracks(NL3D::CAnimation &animation, INode &node, const s
 }
 
 // Optional BIP override keys for the current export (set from main via --bip).
-static const BIPANIM::SBipAnimKeys *g_bipOverrideKeys = nullptr;
+static const BIPANIM::SBipAnimKeys *g_bipOverrideKeys = NULL;
 
 static void addAnimation(NL3D::CAnimation &animation, INode &node, const std::string &baseName, bool root, CSceneClassContainer *ssc)
 {
@@ -1269,7 +1269,7 @@ static int buildSceneAnimation(const std::string &maxPath, CSceneClassContainer 
 	std::vector<INode *> selection;
 	std::set<INode *> selected;
 	INode *rootNode = ssc->scene()->rootNode();
-	INode *bip01 = nullptr;
+	INode *bip01 = NULL;
 	std::string why;
 	if (PMAX_RIG::findSkeletonRoot(ssc, bip01, why) == PMAX_RIG::SkeletonRootSeveral)
 	{
@@ -1394,9 +1394,9 @@ static int exportMain(int argc, char **argv)
 	if (argc >= 2 && std::string(argv[1]) == "--author-jump")
 		return modeArguments(argc, argv, 2, 3, 3) ? BIPAUTHOR::runAuthorJump(argv[2], argv[3], argv[4]) : (int)TOOLARGS::ExitUsage;
 
-	const char *dumpSamples = nullptr;
+	const char *dumpSamples = NULL;
 	double dumpMaxFrame = 60.0;
-	const char *bipFile = nullptr;
+	const char *bipFile = NULL;
 	int argi = 1;
 	while (argi < argc && TOOLARGS::isOption(argv[argi]))
 	{
@@ -1452,7 +1452,7 @@ static int exportMain(int argc, char **argv)
 
 	if (dumpSamples)
 	{
-		INode *bip01 = nullptr;
+		INode *bip01 = NULL;
 		std::string why;
 		if (PMAX_RIG::findSkeletonRoot(ssc, bip01, why) == PMAX_RIG::SkeletonRootSeveral)
 		{

@@ -98,7 +98,7 @@ CIFDDXParser::~CIFDDXParser()
 bool CIFDDXParser::parse( xmlNodePtr cur, NLGUI::CInterfaceGroup *parentGroup )
 {
 	H_AUTO(parseDDX)
-	CInterfaceDDX *pDDX = nullptr;
+	CInterfaceDDX *pDDX = NULL;
 	pDDX = new CInterfaceDDX;
 	if (pDDX)
 	{

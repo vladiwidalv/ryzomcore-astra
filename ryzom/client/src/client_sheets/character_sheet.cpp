@@ -462,7 +462,7 @@ void CCharacterSheet::build(const NLGEORGES::UFormElm &item)
 		debug("Key 'Basics.MovementSpeeds.RunSpeed' not found.");
 	}
 
-	const UFormElm *elm = nullptr;
+	const UFormElm *elm = NULL;
 	// Get all alternative Clothes.
 	static const char alternativeClothesKey[] = "Basics.Alternative Clothes";
 	if(item.getNodeByName(&elm, alternativeClothesKey) && elm)

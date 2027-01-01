@@ -414,13 +414,13 @@ void CDriverGL::recordContextForReport()
 	if (extensions)
 		lists.push_back(extensions);
 #ifdef USE_OPENGLES
-	const char *windowSystem = nullptr;
+	const char *windowSystem = NULL;
 #elif defined(NL_OS_WINDOWS)
 	const char *windowSystem = nwglGetExtensionsStringARB ? nwglGetExtensionsStringARB(_hDC) : nullptr;
 #elif defined(NL_OS_UNIX) && !defined(NL_OS_MAC)
 	const char *windowSystem = glXQueryExtensionsString(_dpy, DefaultScreen(_dpy));
 #else
-	const char *windowSystem = nullptr;
+	const char *windowSystem = NULL;
 #endif
 	if (windowSystem)
 		lists.push_back(windowSystem);

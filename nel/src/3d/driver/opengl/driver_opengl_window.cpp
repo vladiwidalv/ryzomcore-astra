@@ -268,7 +268,7 @@ static bool isWindowStateHidden(Display *dpy, Window win)
 	int format_return = 0;
 	unsigned long nitems_return = 0;
 	unsigned long bytes_after_return = 0;
-	unsigned char *data = nullptr;
+	unsigned char *data = NULL;
 
 	// the list has a few atoms, one for each state the window is in
 	int status = XGetWindowProperty(dpy, win, XA_WM_STATE, 0, 1024, False, XA_ATOM, &type_return, &format_return, &nitems_return, &bytes_after_return, &data);
@@ -353,7 +353,7 @@ bool GlWndProc(CDriverGL *driver, XEvent &e)
 				int format_return = 0;
 				unsigned long nitems_return = 0;
 				unsigned long bytes_after_return = 0;
-				long *data = nullptr;
+				long *data = NULL;
 
 				int status = XGetWindowProperty(driver->_dpy, driver->_win, XA_FRAME_EXTENTS, 0, 4, False, XA_CARDINAL, &type_return, &format_return, &nitems_return, &bytes_after_return, (unsigned char**)&data);
 
@@ -1245,7 +1245,7 @@ bool CDriverGL::setDisplay(nlWindow wnd, const GfxMode &mode, bool show, bool re
 		return false;
 	}
 
-	XVisualInfo *visual_info = nullptr;
+	XVisualInfo *visual_info = NULL;
 
 	if (wnd == EmptyWindow)
 	{

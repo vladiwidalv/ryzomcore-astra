@@ -57,7 +57,7 @@ extern UScene	*Scene;
 
 
 // ***************************************************************************
-static NL3D::UAnimationSet	*AutoAnimSet = nullptr;
+static NL3D::UAnimationSet	*AutoAnimSet = NULL;
 
 // ***************************************************************************
 void initAutoAnimation()

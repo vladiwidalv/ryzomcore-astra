@@ -2884,7 +2884,7 @@ KeyChosen:
 		// Get the right animation state and choose an animation.
 		{
 			// Get the animation state
-			const CAnimationState *animationState = nullptr;
+			const CAnimationState *animationState = NULL;
 			if(animState(MOVE) == CAnimationStateSheet::Emote)
 			{
 				_SubStateKey = subKey;
@@ -3165,7 +3165,7 @@ KeyChosen:
 									attackStage = MAGICFX::SpellCastStageCount;
 								break;
 							}
-							const CAnimationFXSet *afs = nullptr;
+							const CAnimationFXSet *afs = NULL;
 							switch(attackStage)
 							{
 								case MAGICFX::CastBegin: afs = &_CurrentAttack->AttackBeginFX; break;
@@ -4157,7 +4157,7 @@ void CCharacterCL::performCurrentAttackEnd(const CBehaviourContext &bc, bool dir
 		{
 			double currDate = castStartTime;
 			CCharacterCL *currCaster = this;
-			const CFXStickMode *projectileStartPoint = nullptr; // by default, start at caster hand
+			const CFXStickMode *projectileStartPoint = NULL; // by default, start at caster hand
 			CFXStickMode currStickMode;
 			for(uint k = 0; k < bc.Targets.Targets.size(); ++k)
 			{
@@ -5892,7 +5892,7 @@ void CCharacterCL::animEventsProcessing(double startTime, double stopTime)
 				// Skel meshed
 				_Skeleton.getLastParentClusters(clusters);
 			}
-			CCluster *pcluster = nullptr;
+			CCluster *pcluster = NULL;
 			// use the first cluster if at leat one available
 			if (!clusters.empty())
 				pcluster = clusters.front();
@@ -8659,7 +8659,7 @@ void CCharacterCL::buildPlaylist()
 	// Get the right animation state and choose an animation.
 	{
 		// Get the animation state
-		const CAnimationState *animationState = nullptr;
+		const CAnimationState *animationState = NULL;
 		if(animState(MOVE) == CAnimationStateSheet::Emote)
 			animationState = _CurrentAnimSet[MOVE]->getAnimationState(_SubStateKey);
 		else
@@ -9242,24 +9242,24 @@ void CCharacterCL::applyVisualFX(sint64 prop)
 {
 	CVisualFX vfx;
 	vfx.unpack(prop);
-	const CAnimationFX *auraFX = nullptr;
+	const CAnimationFX *auraFX = NULL;
 	if (vfx.Aura != 0)
 	{
 		auraFX = CAttackListManager::getInstance().getAuras().getFX(vfx.Aura);
 	}
 	setAuraFX(0, auraFX);
-	const CAnimationFX *auraReceiptFX = nullptr;
+	const CAnimationFX *auraReceiptFX = NULL;
 	if (vfx.AuraReceipt)
 	{
 		auraReceiptFX = CAttackListManager::getInstance().getAuras().getFX(0);
 	}
 	setAuraFX(1, auraReceiptFX);
-	const CAnimationFX *linkFX = nullptr;
+	const CAnimationFX *linkFX = NULL;
 	if (vfx.Link != 0)
 	{
 		linkFX = CAttackListManager::getInstance().getLinks().getFX(vfx.Link);
 	}
-	const CAnimationFX *dispellFX = nullptr;
+	const CAnimationFX *dispellFX = NULL;
 	dispellFX = CAttackListManager::getInstance().getLinks().getFX(0);
 	setLinkFX(linkFX, dispellFX);
 }
@@ -9317,7 +9317,7 @@ void CCharacterCL::CWornItem::startAttackFX(NL3D::USkeleton skeleton, uint inten
 		std::string shapeName = fxSheet.getAttackFX();
 		if (!shapeName.empty())
 		{
-			const char *stickPoint = nullptr;
+			const char *stickPoint = NULL;
 			if(!skeleton.empty())
 			{
 				switch(visualSlot)

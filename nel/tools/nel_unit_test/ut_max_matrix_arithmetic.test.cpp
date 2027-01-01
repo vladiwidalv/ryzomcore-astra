@@ -924,7 +924,7 @@ bool caseWithoutScale(const SInverseHistoryCase &c)
 	bool fatherWithoutScale = true;
 	if (c.Father[0])
 	{
-		const SInverseHistoryCase *father = nullptr;
+		const SInverseHistoryCase *father = NULL;
 		for (const SInverseHistoryCase &f : s_InverseHistoryCases)
 			if (!strcmp(f.Name, c.Father))
 				father = &f;

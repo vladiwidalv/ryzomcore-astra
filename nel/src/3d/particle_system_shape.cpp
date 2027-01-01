@@ -89,7 +89,7 @@ private:
 	}
 	static CPSTextureCategory	*_Instance;
 };
-CPSTextureCategory	*CPSTextureCategory::_Instance = nullptr;
+CPSTextureCategory	*CPSTextureCategory::_Instance = NULL;
 
 ///===========================================================================
 void CParticleSystemShape::releaseInstance()
@@ -343,7 +343,7 @@ CParticleSystem *CParticleSystemShape::readSystem()
 	}
 	_ParticleSystemProto.resetPtrTable();
 	_ParticleSystemProto.seek(0, NLMISC::IStream::begin);
-	CParticleSystem *system = nullptr;
+	CParticleSystem *system = NULL;
 	try
 	{
 		_ParticleSystemProto.serialPtr(system);

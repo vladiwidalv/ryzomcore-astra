@@ -1950,7 +1950,7 @@ void			CVegetableManager::render(const CVector &viewCenter, const CVector &front
 {
 	H_AUTO( NL3D_Vegetable_Render );
 
-	CVegetableClipBlock		*rootToRender = nullptr;
+	CVegetableClipBlock		*rootToRender = NULL;
 
 	// get normalized front vector.
 	CVector		frontVectorNormed= frontVector.normed();

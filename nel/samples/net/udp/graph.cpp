@@ -51,7 +51,7 @@ using namespace std;
 // Variables
 //
 
-vector<CGraph*> *CGraph::_Graphs = nullptr;
+vector<CGraph*> *CGraph::_Graphs = NULL;
 
 bool CGraph::Display = true;
 bool CGraph::DisplayAverageValue = true;

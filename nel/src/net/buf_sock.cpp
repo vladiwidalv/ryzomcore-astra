@@ -152,7 +152,7 @@ bool CBufSock::flush( uint *nbBytesRemaining )
 	do
 	{
 		// Process each element in the send queue
-		uint8 *tmpbuffer = nullptr;
+		uint8 *tmpbuffer = NULL;
 		uint32 size = 0;
 		if (! SendFifo.empty())
 		{

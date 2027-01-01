@@ -86,7 +86,7 @@ void attachParentConsole()
 		return;
 	if (AttachConsole(ATTACH_PARENT_PROCESS))
 	{
-		FILE *stream = nullptr;
+		FILE *stream = NULL;
 		freopen_s(&stream, "CONOUT$", "w", stdout);
 		freopen_s(&stream, "CONOUT$", "w", stderr);
 	}

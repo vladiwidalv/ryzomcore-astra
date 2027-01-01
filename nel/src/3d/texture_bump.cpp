@@ -193,7 +193,7 @@ void CTextureBump::serial(NLMISC::IStream &f)
 	/// version 2 : normalization flag
 	sint ver = f.serialVersion(3);
 	ITexture::serial(f);
-	ITexture *tex = nullptr;
+	ITexture *tex = NULL;
 	if (f.isReading())
 	{
 		f.serialPolyPtr(tex);

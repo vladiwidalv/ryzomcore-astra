@@ -1556,9 +1556,9 @@ bool CClientEditionModule::loadUserComponent(const std::string& filename, bool m
 
 
 	uint32 uncompressedFileLength = 0;
-	uint8* uncompressedFile=nullptr;
+	uint8* uncompressedFile=NULL;
 	uint32 compressedFileLength = 0;
-	uint8* compressedFile=nullptr;
+	uint8* compressedFile=NULL;
 	bool compressed = false;
 	bool ok = false;
 

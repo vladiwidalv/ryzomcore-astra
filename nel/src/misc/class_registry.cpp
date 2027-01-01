@@ -30,7 +30,7 @@ namespace NLMISC
 
 
 // ======================================================================================================
-CClassRegistry::TClassMap		*CClassRegistry::RegistredClasses = nullptr;
+CClassRegistry::TClassMap		*CClassRegistry::RegistredClasses = NULL;
 
 
 // ======================================================================================================

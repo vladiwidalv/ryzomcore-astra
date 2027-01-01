@@ -54,7 +54,7 @@ namespace ClientCtrl {
 
 namespace {
 
-CCtrlEndpoint *s_Endpoint = nullptr;
+CCtrlEndpoint *s_Endpoint = NULL;
 std::string s_Phase = "starting";
 std::string s_ExitReason;
 // the reason of an exit asked for, which the client may not carry out
@@ -70,7 +70,7 @@ float s_LoadingValue = 0.f;
 // the text of a dialog of the system that holds the main thread (CDialogScope)
 std::string s_Dialog;
 // the system messages of the method being run (CShownScope)
-std::vector<std::string> *s_Shown = nullptr;
+std::vector<std::string> *s_Shown = NULL;
 
 const char *loginStateName(CLoginStateMachine::TState state)
 {

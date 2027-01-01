@@ -69,7 +69,7 @@ namespace NLGUI
 	void CHtmlElement::reindexChilds()
 	{
 		uint index = 0;
-		CHtmlElement *prev = nullptr;
+		CHtmlElement *prev = NULL;
 		std::list<CHtmlElement>::iterator it;
 		for(it = Children.begin(); it != Children.end(); ++it)
 		{

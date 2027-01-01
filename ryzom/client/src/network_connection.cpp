@@ -243,8 +243,8 @@ extern NL3D::UDriver		*Driver;
 
 CVariable<bool>	CheckXMLSignature("client", "CheckXMLSignature", "enable client to check msg/database.xml signature", true, 0, true);
 
-CSlotGraph *PosUpdateIntervalGraph = nullptr;
-CSlotGraph *PosUpdatePredictionGraph = nullptr;
+CSlotGraph *PosUpdateIntervalGraph = NULL;
+CSlotGraph *PosUpdatePredictionGraph = NULL;
 
 CGraph MsPerTickGraph  ("mspertick (ms)",  10.0f, 570.0f, 400.0f, 100.0f, CRGBA(0,0,128,128), 1000, 400.0f, 2);
 CGraph PingGraph       ("ping (ms)",       10.0f, 460.0f, 400.0f, 100.0f, CRGBA(128,0,0,128), 100000, 1000.0f, 2);
@@ -1996,7 +1996,7 @@ void	CNetworkConnection::decodeDiscreetProperty( CBitMemStream& msgin, TPropInde
 					++listSize;
 				}
 
-				CCDBNodeLeaf *nodeProp = nullptr;
+				CCDBNodeLeaf *nodeProp = NULL;
 
 				uint	i;
 				uint64	value = 0;

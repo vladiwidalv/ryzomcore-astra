@@ -134,13 +134,13 @@ private:
 	bool m_Refreshing = false;
 	bool m_Publishing = false;
 
-	CColorField *m_Field = nullptr;
-	CGradientSlider *m_Whiteness = nullptr;
+	CColorField *m_Field = NULL;
+	CGradientSlider *m_Whiteness = NULL;
 	CGradientSlider *m_Sliders[6] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr };
 	CSpinner *m_Spinners[6] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr };
-	CColorCompare *m_Compare = nullptr;
-	QPushButton *m_ResetButton = nullptr;
-	QPushButton *m_CloseButton = nullptr;
+	CColorCompare *m_Compare = NULL;
+	QPushButton *m_ResetButton = NULL;
+	QPushButton *m_CloseButton = NULL;
 };
 
 } // namespace NLMTLUI

@@ -48,8 +48,8 @@ std::string FameToStringCb(void *value)
 }
 
 
-CStaticFames	*CStaticFames::_Instance = nullptr;
-CFameInterface	*CFameInterface::_Instance = nullptr;
+CStaticFames	*CStaticFames::_Instance = NULL;
+CFameInterface	*CFameInterface::_Instance = NULL;
 
 sint16	CFameInterface::TFameOwner::CivilisationPropIndex = 0;
 sint16	CFameInterface::TFameOwner::GuildPropIndex = 0;

@@ -387,9 +387,9 @@ class CTestSource : public NLMTLDOC::ILightmapSceneSource
 public:
 	CLightmapScene Scene;
 	std::shared_ptr<NLMTLDOC::ILightmapSceneSource> Inner;
-	CGate *Gate = nullptr;
-	CGate *GateUnderLock = nullptr;
-	std::atomic<int> *Collections = nullptr;
+	CGate *Gate = NULL;
+	CGate *GateUnderLock = NULL;
+	std::atomic<int> *Collections = NULL;
 
 	bool collect(CLightmapScene &scene, std::string &error, const NLMISC::CAtomicInt *cancel, const std::function<void(float)> &progress) override
 	{
@@ -561,8 +561,8 @@ public:
 	CViewportCore Core;
 	CMemoryDocument Document;
 	CSceneBinding Binding;
-	CLightingController *Lighting = nullptr;
-	CLightmapPreview *Preview = nullptr;
+	CLightingController *Lighting = NULL;
+	CLightmapPreview *Preview = NULL;
 	CLightmapScene Scene;
 	CGate Gate;
 	/// The ends of the calculations of the shown model.

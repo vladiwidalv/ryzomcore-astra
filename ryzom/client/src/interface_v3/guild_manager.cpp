@@ -84,7 +84,7 @@ NLMISC_REGISTER_OBJECT(CViewBase, CDBGroupListAscensor, std::string, "list_sheet
 #define WIN_JOIN_PROPOSAL					"ui:interface:join_guild_proposal"
 #define VIEW_JOIN_PROPOSAL_PHRASE			"ui:interface:join_guild_proposal:content:inside:phrase"
 
-CGuildManager* CGuildManager::_Instance = nullptr;
+CGuildManager* CGuildManager::_Instance = NULL;
 
 // ***************************************************************************
 CGuildManager::CGuildManager()
@@ -825,7 +825,7 @@ class CAHGuildSheetOpen : public IActionHandler
 				string templateId = LIST_GUILD_MEMBERS ":m" + toString(i);
 				vector< pair<string, string> > vParams;
 				vParams.push_back(vector< pair<string, string> >::value_type("id", templateId));
-				CInterfaceGroup *pLine = nullptr;
+				CInterfaceGroup *pLine = NULL;
 				pLine = CWidgetManager::getInstance()->getParser()->createGroupInstance (TEMPLATE_GUILD_MEMBER, LIST_GUILD_MEMBERS, vParams);
 				if (pLine == nullptr) continue;
 

@@ -357,7 +357,7 @@ private:
 		sint Lod = 0;
 		/// The materials of the wireframe, one per material of the instance (drawWireframe), and the texture they were made with.
 		std::vector<NL3D::CMaterial> Wire;
-		NL3D::ITexture *WireTexture = nullptr;
+		NL3D::ITexture *WireTexture = NULL;
 		/// The materials of the outline's coverage (drawOutline): the instance's own, alpha tested where they blend by their
 		/// alpha, and what each was made from.
 		std::vector<NL3D::CMaterial> Coverage;
@@ -462,7 +462,7 @@ private:
 	};
 	std::unique_ptr<NL3D::CTileBank> m_LandscapeBank;
 	std::map<uint16, SLandscapeZone> m_LandscapeZones;
-	NL3D::CLandscapeModel *m_LandscapeModel = nullptr;
+	NL3D::CLandscapeModel *m_LandscapeModel = NULL;
 	bool m_LandscapeVisible = true;
 	bool m_LandscapeStaticLighting = false;
 	/// The lighting the landscape was computed with.

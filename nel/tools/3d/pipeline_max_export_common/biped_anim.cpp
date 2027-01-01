@@ -1313,7 +1313,7 @@ void CBipedAnimEval::applyIk(double t, std::map<INode *, SBipNodeState> &out)
 			// find the chain nodes
 			uint32 upperId = limb ? (side ? BID_LLEG : BID_RLEG) : (side ? BID_LARM : BID_RARM);
 			uint32 upLink = limb ? 0 : 1;
-			INode *nUp = nullptr, *nMid = nullptr, *nEnd = nullptr;
+			INode *nUp = nullptr, *nMid = nullptr, *nEnd = NULL;
 			int maxLegLink = m_Rig ? m_Rig->MaxLegLink : 2;
 			for (size_t i = 0; i < m_Nodes.size(); ++i)
 			{
@@ -1475,7 +1475,7 @@ void CBipedAnimEval::buildPivotSessions()
 		uint32 limbId = limb ? (side ? BID_LLEG : BID_RLEG) : (side ? BID_LARM : BID_RARM);
 		uint32 upLink = limb ? 0 : 1, midLink = limb ? 1 : 2, endLink = limb ? 2 : 3;
 		// chain nodes
-		INode *nUp = nullptr, *nMid = nullptr, *nEnd = nullptr;
+		INode *nUp = nullptr, *nMid = nullptr, *nEnd = NULL;
 		for (size_t i = 0; i < m_Nodes.size(); ++i)
 		{
 			if (!m_Nodes[i].HasIdLink || m_Nodes[i].Id != limbId) continue;
@@ -1502,7 +1502,7 @@ void CBipedAnimEval::buildPivotSessions()
 		if (n < 2) continue;
 
 		// FK state at key times (channels return the stored pose exactly at keys)
-		INode *comNode = nullptr;
+		INode *comNode = NULL;
 		for (size_t i = 0; i < m_Nodes.size() && !comNode; ++i)
 			if (m_Nodes[i].IsCom) comNode = m_Nodes[i].Node;
 		std::vector<QuatD> keyRot(n);
@@ -1805,8 +1805,8 @@ void CBipedAnimEval::applyPivotIk(double t, std::map<INode *, SBipNodeState> &ou
 	{
 		std::vector<SPivotSession> &sessions = m_PivotSessions[limb][side];
 		if (sessions.empty()) continue;
-		const SPivotSession *sess = nullptr;
-		const SPivotInterval *iv = nullptr;
+		const SPivotSession *sess = NULL;
+		const SPivotInterval *iv = NULL;
 		for (size_t si = 0; si < sessions.size() && !iv; ++si)
 			for (size_t ii = 0; ii < sessions[si].Intervals.size(); ++ii)
 			{
@@ -1821,7 +1821,7 @@ void CBipedAnimEval::applyPivotIk(double t, std::map<INode *, SBipNodeState> &ou
 		if (!iv) continue;
 		uint32 limbId = limb ? (side ? BID_LLEG : BID_RLEG) : (side ? BID_LARM : BID_RARM);
 		uint32 upLink = limb ? 0 : 1, midLink = limb ? 1 : 2, endLink = limb ? 2 : 3;
-		INode *nUp = nullptr, *nMid = nullptr, *nEnd = nullptr;
+		INode *nUp = nullptr, *nMid = nullptr, *nEnd = NULL;
 		for (size_t i = 0; i < m_Nodes.size(); ++i)
 		{
 			if (!m_Nodes[i].HasIdLink || m_Nodes[i].Id != limbId) continue;

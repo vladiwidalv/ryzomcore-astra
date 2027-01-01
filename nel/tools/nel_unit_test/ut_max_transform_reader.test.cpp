@@ -1376,7 +1376,7 @@ TEST(CUTMaxTransformReader, ALookAtCameraOfASkeletonLooksAtItsTargetInTheWalk)
 	ASSERT_TRUE(PMAXLOAD::loadMaxFile(file, lm)) << file;
 	std::vector<PMAX_RIG::Bone> bones;
 	ASSERT_TRUE(PMAX_RIG::walkSkeleton(*lm.Scene, *lm.Cd, bones));
-	const PMAX_RIG::Bone *camera = nullptr, *target = nullptr;
+	const PMAX_RIG::Bone *camera = nullptr, *target = NULL;
 	for (size_t i = 0; i < bones.size(); ++i)
 	{
 		if (bones[i].Name == "Camera01")
@@ -1446,7 +1446,7 @@ TEST(CUTMaxTransformReader, AFlippedLookAtCameraOfASkeletonLooksAtItsTargetWithI
 		CSplicedLookAt spliced(cameraNode, lookAtChunks(2, true, 0), false);
 		std::vector<PMAX_RIG::Bone> bones;
 		ASSERT_TRUE(PMAX_RIG::walkSkeleton(*lm.Scene, *lm.Cd, bones));
-		const PMAX_RIG::Bone *camera = nullptr, *target = nullptr;
+		const PMAX_RIG::Bone *camera = nullptr, *target = NULL;
 		for (size_t i = 0; i < bones.size(); ++i)
 		{
 			if (bones[i].Name == "Camera01")
@@ -1483,7 +1483,7 @@ TEST(CUTMaxTransformReader, ALookAtCameraOfASkeletonWithoutATargetIsSaidInTheWal
 		spliced.lookAt()->setReference(0, nullptr);
 		std::vector<PMAX_RIG::Bone> bones;
 		ASSERT_TRUE(PMAX_RIG::walkSkeleton(*lm.Scene, *lm.Cd, bones));
-		const PMAX_RIG::Bone *camera = nullptr;
+		const PMAX_RIG::Bone *camera = NULL;
 		for (size_t i = 0; i < bones.size(); ++i)
 			if (bones[i].Name == "Camera01")
 				camera = &bones[i];
@@ -1512,7 +1512,7 @@ TEST(CUTMaxTransformReader, ALookAtCameraOfASkeletonThatTakesItsTurnedTargetAsTh
 		CSplicedLookAt spliced(cameraNode, lookAtChunks(2, false, 1));
 		std::vector<PMAX_RIG::Bone> bones;
 		ASSERT_TRUE(PMAX_RIG::walkSkeleton(*lm.Scene, *lm.Cd, bones));
-		const PMAX_RIG::Bone *camera = nullptr;
+		const PMAX_RIG::Bone *camera = NULL;
 		for (size_t i = 0; i < bones.size(); ++i)
 			if (bones[i].Name == "Camera01")
 				camera = &bones[i];
@@ -1549,7 +1549,7 @@ TEST(CUTMaxTransformReader, ALookAtTargetTheWalkReachesAfterTheNodeIsSaidWithWhy
 	CControlLookAt *lookAt = dynamic_cast<CControlLookAt *>(cameraNode->getReference(0));
 	ASSERT_TRUE(lookAt);
 	// the targets: a bone of the biped, and a node of no part of it whose father is a bone, both walked after the camera
-	INode *bone = nullptr, *later = nullptr;
+	INode *bone = nullptr, *later = NULL;
 	for (size_t i = camera + 1; i < bones.size(); ++i)
 	{
 		INode *n = bones[i].Node;
@@ -1606,7 +1606,7 @@ TEST(CUTMaxTransformReader, ALookAtCameraOnTheComLooksAtItsTargetInTheWalk)
 	ASSERT_TRUE(PMAXLOAD::loadMaxFile(file, lm)) << file;
 	std::vector<PMAX_RIG::Bone> bones;
 	ASSERT_TRUE(PMAX_RIG::walkSkeleton(*lm.Scene, *lm.Cd, bones));
-	const PMAX_RIG::Bone *camera = nullptr, *target = nullptr;
+	const PMAX_RIG::Bone *camera = nullptr, *target = NULL;
 	for (size_t i = 0; i < bones.size(); ++i)
 	{
 		if (bones[i].Name == "Camera01")
@@ -1706,7 +1706,7 @@ TEST(CUTMaxTransformReader, TheGltfOfALookAtCameraOnABipedIsTheBoneOfTheWalk)
 		ASSERT_TRUE(PMAXLOAD::loadMaxFile(file, lm)) << file;
 		std::vector<PMAX_RIG::Bone> bones;
 		ASSERT_TRUE(PMAX_RIG::walkSkeleton(*lm.Scene, *lm.Cd, bones));
-		const PMAX_RIG::Bone *camera = nullptr;
+		const PMAX_RIG::Bone *camera = NULL;
 		for (size_t i = 0; i < bones.size(); ++i)
 			if (bones[i].Name == "Camera01")
 				camera = &bones[i];

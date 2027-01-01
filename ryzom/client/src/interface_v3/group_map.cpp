@@ -2803,7 +2803,7 @@ CCtrlButton *CGroupMap::addUserLandMark(const NLMISC::CVector2f &pos, const ucst
 //============================================================================================================
 CCtrlButton* CGroupMap::getLandmarkCtrl(const std::string &lmType, uint lmIndex) const
 {
-	CCtrlButton *ctrl = nullptr;
+	CCtrlButton *ctrl = NULL;
 	if (lmType == "user")
 	{
 		if (lmIndex < _UserLM.size())
@@ -2977,7 +2977,7 @@ void CGroupMap::followPlayerMap(const NLMISC::CVector &pos)
 	}
 
 	// The smallest map of the continent with the player on it
-	SMap *best = nullptr;
+	SMap *best = NULL;
 	for (uint i = 0; i < _WorldSheet->Maps.size(); ++i)
 	{
 		SMap &map = _WorldSheet->Maps[i];
@@ -3368,7 +3368,7 @@ void CGroupMap::targetLandmarkResult(uint32 index)
 	// show the smallest map of the continent that holds it
 	if (_CurMap != nullptr && (pos.x < _MapMinCorner.x || pos.x > _MapMaxCorner.x || pos.y < _MapMinCorner.y || pos.y > _MapMaxCorner.y))
 	{
-		SMap *bestMap = nullptr;
+		SMap *bestMap = NULL;
 		float bestArea = std::numeric_limits<float>::max();
 		for (uint i = 0; i < _WorldSheet->Maps.size(); ++i)
 		{
@@ -3425,7 +3425,7 @@ void CGroupMap::showSearchTarget(const std::string &name, const NLMISC::CVector2
 //=========================================================================================================
 CGroupMap::CLandMarkButton* CGroupMap::findClosestLandmark(const CVector2f &center, const ucstring &search, bool startsWith, const TLandMarkButtonVect &landmarks, float &closest) const
 {
-	CLandMarkButton *ret = nullptr;
+	CLandMarkButton *ret = NULL;
 
 	std::vector<ucstring> keywords;
 	if (startsWith)
@@ -3457,7 +3457,7 @@ CGroupMap::CLandMarkButton* CGroupMap::findClosestLandmark(const CVector2f &cent
 //=========================================================================================================
 CGroupMap::CLandMarkText* CGroupMap::findClosestLandmark(const CVector2f &center, const ucstring &search, bool startsWith, const TLandMarkTextVect &landmarks, float &closest) const
 {
-	CLandMarkText *ret = nullptr;
+	CLandMarkText *ret = NULL;
 
 	std::vector<ucstring> keywords;
 	if (startsWith)
@@ -3626,7 +3626,7 @@ void CGroupMap::addRespawnPoints(const CRespawnPointsMsg &rpm)
 
 	// The old maps of the newcomers lie on the maps of the continents: a map of the continent of the player goes first
 	const CContinent *continent = ContinentMngr.cur();
-	const SMap *found = nullptr;
+	const SMap *found = NULL;
 	for (uint32 i = 0; i < pWS->Maps.size(); ++i)
 	{
 		SMap &rMap = pWS->Maps[i];
@@ -3716,7 +3716,7 @@ void CGroupMap::serialConfig(NLMISC::IStream &f)
 sint32 CGroupMap::getRespawnSelected() const
 {
 	CInterfaceManager *pIM = CInterfaceManager::getInstance();
-	CCDBNodeLeaf *pNL = nullptr;
+	CCDBNodeLeaf *pNL = NULL;
 	if (_MapMode == MapMode_Death)
 		pNL = NLGUI::CDBManager::getInstance()->getDbProp("UI:SAVE:RESPAWN_PT",false);
 	else if (_MapMode == MapMode_SpawnSquad)
@@ -3733,7 +3733,7 @@ void CGroupMap::setRespawnSelected(sint32 nSpawnPointIndex)
 	if (nSpawnPointIndex < 0) return;
 	if ((uint32)nSpawnPointIndex >= _RespawnPos.size()) return;
 	CInterfaceManager *pIM = CInterfaceManager::getInstance();
-	CCDBNodeLeaf *pNL = nullptr;
+	CCDBNodeLeaf *pNL = NULL;
 	if (_MapMode == MapMode_Death)
 		pNL = NLGUI::CDBManager::getInstance()->getDbProp("UI:SAVE:RESPAWN_PT",false);
 	else if (_MapMode == MapMode_SpawnSquad)
@@ -4154,7 +4154,7 @@ class CAHMapCenter : public IActionHandler
 	{
 		std::string map = getParam(params, "map");
 		CInterfaceManager *im = CInterfaceManager::getInstance();
-		CGroupMap *gm = nullptr;
+		CGroupMap *gm = NULL;
 		if (!map.empty())
 		{
 			gm = dynamic_cast<CGroupMap *>(CWidgetManager::getInstance()->getElementFromId(map));

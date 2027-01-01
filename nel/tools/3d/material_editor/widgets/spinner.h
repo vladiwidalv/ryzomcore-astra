@@ -169,7 +169,7 @@ private:
 	/// A wheel notch or a key step: one step of the burst, which starts with it when none runs
 	void burstStep(int direction, double factor);
 
-	QLineEdit *m_Edit = nullptr;
+	QLineEdit *m_Edit = NULL;
 	QTimer m_RepeatTimer;
 	QTimer m_BurstTimer;
 	CInteractionPhase m_Phase;

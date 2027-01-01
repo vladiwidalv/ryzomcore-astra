@@ -229,11 +229,11 @@ void ackPacketTimeBefore(uint8 ackPacketNumber)
 	LastPacketAck = ackPacketNumber;
 }// ackPacketTimeBefore //
 
-static	CInterfaceProperty	*InterfaceTime = nullptr;
-static	CInterfaceProperty	*InterfaceServerTick = nullptr;
-static	CInterfaceProperty	*InterfaceSmoothServerTick = nullptr;
-static	CInterfaceProperty	*InterfaceDay = nullptr;
-static	CInterfaceProperty	*InterfaceDayBeforeNextZCDistrib = nullptr;
+static	CInterfaceProperty	*InterfaceTime = NULL;
+static	CInterfaceProperty	*InterfaceServerTick = NULL;
+static	CInterfaceProperty	*InterfaceSmoothServerTick = NULL;
+static	CInterfaceProperty	*InterfaceDay = NULL;
+static	CInterfaceProperty	*InterfaceDayBeforeNextZCDistrib = NULL;
 
 //-----------------------------------------------
 // initClientTime

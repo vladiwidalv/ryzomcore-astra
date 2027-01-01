@@ -84,11 +84,11 @@ signals:
 private:
 	struct SRow
 	{
-		QWidget *Row = nullptr;
-		QLabel *Sample = nullptr;
-		QLabel *Id = nullptr;
-		QPushButton *Button = nullptr;
-		QCheckBox *Enable = nullptr;
+		QWidget *Row = NULL;
+		QLabel *Sample = NULL;
+		QLabel *Id = NULL;
+		QPushButton *Button = NULL;
+		QCheckBox *Enable = NULL;
 		TMaterialId Material = 0;
 	};
 

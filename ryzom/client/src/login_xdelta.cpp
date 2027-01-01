@@ -410,7 +410,7 @@ bool SXDeltaCtrl::read(CXDPFileReader &fr)
 
 	for (i = 0; i < Inst.size(); ++i)
 	{
-		SSourceInfo *pInfo = nullptr;
+		SSourceInfo *pInfo = NULL;
 		SInstruction *pInst = &Inst[i];
 
 		if (pInst->Index >= SourceInfo.size())
@@ -440,7 +440,7 @@ bool SXDeltaCtrl::read(CXDPFileReader &fr)
 // ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
 
-CXDeltaPatch::ICallBack *CXDeltaPatch::_CallBack = nullptr;
+CXDeltaPatch::ICallBack *CXDeltaPatch::_CallBack = NULL;
 
 // ---------------------------------------------------------------------------
 bool CXDeltaPatch::load(const string &sFilename)
@@ -552,7 +552,7 @@ CXDeltaPatch::TApplyResult CXDeltaPatch::apply(const std::string &sFileToPatch, 
 		return ApplyResult_Error;
 	}
 
-	SXDeltaCtrl::SSourceInfo *pFromSource = nullptr;
+	SXDeltaCtrl::SSourceInfo *pFromSource = NULL;
 //	SXDeltaCtrl::SSourceInfo *pDataSource = NULL;
 
 	if (!_Ctrl.SourceInfo.empty())
@@ -596,7 +596,7 @@ CXDeltaPatch::TApplyResult CXDeltaPatch::apply(const std::string &sFileToPatch, 
 	}
 
 	// Open the file to patch
-	FILE *ftpFILE = nullptr;
+	FILE *ftpFILE = NULL;
 	bool ftpPresent = false;
 	if (pFromSource)
 	{

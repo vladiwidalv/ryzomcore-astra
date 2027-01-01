@@ -386,7 +386,7 @@ namespace NLGUI
 	sint32 CCtrlResizer::resizeH (sint32 dy)
 	{
 		// if the owner is a container, special resize applied
-		CGroupContainer *gc = nullptr;
+		CGroupContainer *gc = NULL;
 		gc = dynamic_cast<CGroupContainer *>(_Parent);
 		if (gc == nullptr)
 			return 0;
@@ -2099,7 +2099,7 @@ namespace NLGUI
 		if( _List == nullptr)
 			return nullptr;
 
-		CInterfaceGroup *g = nullptr;
+		CInterfaceGroup *g = NULL;
 		for( sint32 i = 0; i < _List->getChildrenNb(); i++ )
 		{
 			g = dynamic_cast< CInterfaceGroup* >( _List->getChild( i ) );
@@ -2671,7 +2671,7 @@ namespace NLGUI
 			_BlinkDT += std::min((uint) times.frameDiffMs, blinkDuration);
 		}
 
-		CGroupContainer *parentGC = nullptr;
+		CGroupContainer *parentGC = NULL;
 		if (getParent() && getParent()->getParent())
 		{
 			if (getParent()->getParent()->isGroupContainer())

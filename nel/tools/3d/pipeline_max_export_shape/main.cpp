@@ -581,7 +581,7 @@ static int dumpSkin(const std::string &path)
 	// position-matched weight comparison against a reference shape (PMB_SKIN_DUMP_ALL for the
 	// full listing; default keeps the original 16-vert preview).
 	NL3D::CVertexBuffer vbStore;
-	const NL3D::CVertexBuffer *vbp = nullptr;
+	const NL3D::CVertexBuffer *vbp = NULL;
 	if (NL3D::CMeshMRM *mrm = dynamic_cast<NL3D::CMeshMRM *>(shape))
 		vbp = &mrm->getMeshGeom().getVertexBuffer();
 	else if (NL3D::CMeshMRMSkinned *mrms = dynamic_cast<NL3D::CMeshMRMSkinned *>(shape))
@@ -591,7 +591,7 @@ static int dumpSkin(const std::string &path)
 	}
 	uint nShow = getenv("PMB_SKIN_DUMP_ALL") ? (uint)sw->size() : std::min((uint)sw->size(), (uint)16u);
 	NL3D::CVertexBufferRead vbr;
-	const uint8 *posPtr = nullptr;
+	const uint8 *posPtr = NULL;
 	uint stride = 0;
 	if (vbp && vbp->getNumVertices() >= sw->size())
 	{

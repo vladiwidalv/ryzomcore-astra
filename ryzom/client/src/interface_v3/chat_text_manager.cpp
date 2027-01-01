@@ -33,7 +33,7 @@
 using namespace std;
 using namespace NLMISC;
 
-CChatTextManager* CChatTextManager::_Instance = nullptr;
+CChatTextManager* CChatTextManager::_Instance = NULL;
 
 // last selected chat from 'copy_chat_popup' action handler
 static std::string LastSelectedChat;

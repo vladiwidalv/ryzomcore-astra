@@ -27,7 +27,7 @@
 
 namespace NLGUI
 {
-	CDBManager* CDBManager::instance = nullptr;
+	CDBManager* CDBManager::instance = NULL;
 
 	CDBManager::CDBManager() :
 	NLMISC::CCDBManager( "ROOT", 0 )

@@ -356,7 +356,7 @@ int main(int argc, char *argv[])
 
 				linecount++;
 
-				char *result = nullptr;
+				char *result = NULL;
 				do 
 				{
 					// read a file line

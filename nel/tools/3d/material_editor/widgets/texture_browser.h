@@ -212,9 +212,9 @@ private slots:
 private:
 	QString pathOf(const QModelIndex &proxyIndex) const;
 
-	CTextureListModel *m_Model = nullptr;
-	QSortFilterProxyModel *m_Proxy = nullptr;
-	CThumbnailDelegate *m_Delegate = nullptr;
+	CTextureListModel *m_Model = NULL;
+	QSortFilterProxyModel *m_Proxy = NULL;
+	CThumbnailDelegate *m_Delegate = NULL;
 	QString m_Filter;
 	QString m_SelectedFile; ///< what currentFileChanged last said
 	bool m_Split = false;

@@ -1096,7 +1096,7 @@ bool CUnixEventEmitter::processMessage (XEvent &event, CEventServer *server)
 		// some applications are sending ATOM and other TARGETS
 		if (target == XA_TARGETS || target == XA_ATOM)
 		{
-			Atom *supportedTargets = nullptr;
+			Atom *supportedTargets = NULL;
 
 			// list NeL selection properties
 			if (XGetWindowProperty(_dpy, _win, XA_NEL_SEL, 0, XMaxRequestSize(_dpy), False, AnyPropertyType, &actualType, &actualFormat, &nitems, &bytesLeft, (unsigned char**)&supportedTargets) != Success)
@@ -1145,7 +1145,7 @@ bool CUnixEventEmitter::processMessage (XEvent &event, CEventServer *server)
 		}
 		else if (target == XA_UTF8_STRING || target == XA_STRING)
 		{
-			uint8 *data = nullptr;
+			uint8 *data = NULL;
 
 			// get selection
 			if (XGetWindowProperty(_dpy, _win, XA_NEL_SEL, 0, XMaxRequestSize(_dpy), False, AnyPropertyType, &actualType, &actualFormat, &nitems, &bytesLeft, (unsigned char**)&data) != Success)

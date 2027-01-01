@@ -407,8 +407,8 @@ namespace NLGUI
 	{
 		H_AUTO(parseXMLDocument)
 
-		CWidgetManager::SMasterGroup *curRoot = nullptr;
-		CInterfaceGroup *rootGroup = nullptr;
+		CWidgetManager::SMasterGroup *curRoot = NULL;
+		CInterfaceGroup *rootGroup = NULL;
 
 		// Solve all the feature flags of the document first: those between the nodes of the root too, so that an
 		// <if flags="..." /> ... <endif /> can stand around a <variable>, a <define> or a whole <group> or <proc>
@@ -1174,7 +1174,7 @@ namespace NLGUI
 	{
 		H_AUTO(parseOptions)
 		// build the options from type
-		CInterfaceOptions *options = nullptr;
+		CInterfaceOptions *options = NULL;
 		CXMLAutoPtr ptr((const char*) xmlGetProp( cur, (xmlChar*)"type" ));
 		if (ptr)
 		{
@@ -1336,7 +1336,7 @@ namespace NLGUI
 	bool CInterfaceParser::parseControl (xmlNodePtr cur, CInterfaceGroup * parentGroup, bool reload)
 	{
 		H_AUTO(parseControl)
-		CCtrlBase* ctrl = nullptr;
+		CCtrlBase* ctrl = NULL;
 		CXMLAutoPtr ptr((const char*) xmlGetProp( cur, (xmlChar*)"type" ));
 		if (!ptr)
 		{
@@ -1378,7 +1378,7 @@ namespace NLGUI
 	bool CInterfaceParser::parseView(xmlNodePtr cur, CInterfaceGroup * parentGroup, bool reload)
 	{
 		H_AUTO(parseView)
-		CViewBase * view = nullptr;
+		CViewBase * view = NULL;
 		CXMLAutoPtr ptr((const char*) xmlGetProp( cur, (xmlChar*)"type" ));
 		if (!ptr)
 		{
@@ -1450,7 +1450,7 @@ namespace NLGUI
 
 		string stmp2 = toLowerAscii(string((const char*)ptr));
 
-		CInterfaceElement *pEltFound = nullptr;
+		CInterfaceElement *pEltFound = NULL;
 		std::vector< CWidgetManager::SMasterGroup > &_MasterGroups = CWidgetManager::getInstance()->getAllMasterGroup();
 		for (uint32 i = 0; i < _MasterGroups.size(); ++i)
 		{
@@ -1503,7 +1503,7 @@ namespace NLGUI
 		string stmp2 = toLowerAscii(string((const char*)ptr));
 
 		std::vector< CWidgetManager::SMasterGroup > &_MasterGroups = CWidgetManager::getInstance()->getAllMasterGroup();
-		CInterfaceElement *pEltFound = nullptr;
+		CInterfaceElement *pEltFound = NULL;
 		for (uint32 i = 0; i < _MasterGroups.size(); ++i)
 		{
 			CWidgetManager::SMasterGroup &rMG = _MasterGroups[i];
@@ -1697,7 +1697,7 @@ namespace NLGUI
 		string stmp2 = toLowerAscii(string((const char*)ptr));
 
 		std::vector< CWidgetManager::SMasterGroup > &_MasterGroups = CWidgetManager::getInstance()->getAllMasterGroup();
-		CInterfaceElement *pEltFound = nullptr;
+		CInterfaceElement *pEltFound = NULL;
 		for (uint32 i = 0; i < _MasterGroups.size(); ++i)
 		{
 			CWidgetManager::SMasterGroup &rMG = _MasterGroups[i];
@@ -1766,7 +1766,7 @@ namespace NLGUI
 		CXMLAutoPtr ptr((const char*) xmlGetProp( cur, (xmlChar*)"node" ));
 		if (!ptr) return false;
 		std::vector< CWidgetManager::SMasterGroup > &_MasterGroups = CWidgetManager::getInstance()->getAllMasterGroup();
-		CInterfaceElement *pEltFound = nullptr;
+		CInterfaceElement *pEltFound = NULL;
 		for (uint32 i = 0; i < _MasterGroups.size(); ++i)
 		{
 			CWidgetManager::SMasterGroup &rMG = _MasterGroups[i];
@@ -2846,7 +2846,7 @@ namespace NLGUI
 
 		// result should contain a group
 		xmlNodePtr currNode = instance->next;
-		CInterfaceElement * newElement = nullptr;
+		CInterfaceElement * newElement = NULL;
 		while (currNode)
 		{
 			if (strcmp((const char *) currNode->name, "group") == 0 && currNode->type == XML_ELEMENT_NODE)

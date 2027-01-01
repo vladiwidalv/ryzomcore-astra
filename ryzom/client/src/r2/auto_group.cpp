@@ -125,7 +125,7 @@ CInstance *CAutoGroup::getGroupingCandidate()
 	_SortedComponents.clear();
 	for (uint k = 0; k < (components->getSize()+baseComponents->getSize()); ++k)
 	{
-		CObject *obj = nullptr;
+		CObject *obj = NULL;
 		if(k<components->getSize())
 			obj = components->getValueAtPos(k);
 		else
@@ -153,7 +153,7 @@ CInstance *CAutoGroup::getGroupingCandidate()
 	if (!features || !baseFeatures) return nullptr;
 	for (uint k = 0; k < (features->getSize()+baseFeatures->getSize()); ++k)
 	{
-		CObject *obj = nullptr;
+		CObject *obj = NULL;
 		if(k<features->getSize())
 			obj = features->getValueAtPos(k);
 		else

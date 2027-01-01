@@ -731,7 +731,7 @@ struct SRule
 {
 	QString Inside;
 	std::vector<SNamedPlace> Named;
-	const NLMTLDOC::CNotedPaths *Noted = nullptr;
+	const NLMTLDOC::CNotedPaths *Noted = NULL;
 };
 
 /// The length of place in path when path is the place or a path below it (its separators either way, its letter case as the

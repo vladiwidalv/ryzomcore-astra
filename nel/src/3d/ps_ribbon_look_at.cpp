@@ -84,7 +84,7 @@ void CPSRibbonLookAt::serial(NLMISC::IStream &f)
 	{
 		f.serial(_SegDuration, _NbSegs, dummy /*_NbDyingRibbons*/);
 	}
-	ITexture *tex = nullptr;
+	ITexture *tex = NULL;
 
 	if (ver > 2)
 	{
@@ -423,7 +423,7 @@ void CPSRibbonLookAt::displayRibbons(uint32 nbRibbons, uint32 srcStep)
 
 
 		/// setup colors
-		NLMISC::CRGBA	*ptCurrColor=nullptr;
+		NLMISC::CRGBA	*ptCurrColor=NULL;
 		if (_ColorScheme)
 		{
 			colors.resize(nbRibbons);

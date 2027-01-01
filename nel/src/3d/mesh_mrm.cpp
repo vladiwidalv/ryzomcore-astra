@@ -126,7 +126,7 @@ void		CMeshMRMGeom::CLod::buildSkinVertexBlocks()
 	}
 
 	// For all vertices, test if they are used, and build the according SkinVertexBlocks;
-	CVertexBlock	*vBlock = nullptr;
+	CVertexBlock	*vBlock = NULL;
 	for(i=0; i<vertexMap.size();i++)
 	{
 		if(vertexMap[i])
@@ -1742,7 +1742,7 @@ sint	CMeshMRMGeom::loadHeader(NLMISC::IStream &f)
 	// Mesh Vertex Program.
 	if (ver >= 2)
 	{
-		IMeshVertexProgram	*mvp = nullptr;
+		IMeshVertexProgram	*mvp = NULL;
 		f.serialPolyPtr(mvp);
 		_MeshVertexProgram= mvp;
 	}
@@ -1897,7 +1897,7 @@ void	CMeshMRMGeom::save(NLMISC::IStream &f)
 	// Mesh Vertex Program.
 	if (ver >= 2)
 	{
-		IMeshVertexProgram	*mvp = nullptr;
+		IMeshVertexProgram	*mvp = NULL;
 		mvp= _MeshVertexProgram;
 		f.serialPolyPtr(mvp);
 	}
@@ -2247,7 +2247,7 @@ void	CMeshMRMGeom::restoreOriginalSkinPart(CLod &lod)
 
 	// compute src array.
 	CVector				*srcVertexPtr;
-	CVector				*srcNormalPtr = nullptr;
+	CVector				*srcNormalPtr = NULL;
 	srcVertexPtr= &_OriginalSkinVertices[0];
 	if(normalOff)
 		srcNormalPtr= &(_OriginalSkinNormals[0]);

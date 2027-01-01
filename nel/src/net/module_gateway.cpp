@@ -101,7 +101,7 @@ namespace NLNET
 						// an unknown block allocates its size before reading it: no more than the stream has left
 						if (blockSize > s.length() - (uint32)pos)
 							throw EStreamOverflow("Security data block of %u bytes, larger than the stream", blockSize);
-						TSecurityData *sd = nullptr;
+						TSecurityData *sd = NULL;
 
 						try
 						{
@@ -771,7 +771,7 @@ namespace NLNET
 			nlassert(modProx != NULL);
 
 			bool ret = false;
-			TSecurityData *prevSec = nullptr;
+			TSecurityData *prevSec = NULL;
 			TSecurityData *currentSec = modProx->_SecurityData;
 			while (currentSec != nullptr)
 			{

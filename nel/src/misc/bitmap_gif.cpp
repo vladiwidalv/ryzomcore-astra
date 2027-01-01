@@ -46,7 +46,7 @@ static uint8 GIF_DISPOSE_LEAVE = 1;
 static uint8 GIF_DISPOSE_BACKGROUND = 2;
 static uint8 GIF_DISPOSE_RESTORE = 3;
 
-static NLMISC::IStream *GIFStream = nullptr;
+static NLMISC::IStream *GIFStream = NULL;
 
 // the first row and the row step of the 4 passes of an interlaced image
 static const uint8 INTERLACED_OFFSET[] = { 0, 4, 2, 1 };
@@ -122,7 +122,7 @@ uint8 CBitmap::readGIF(NLMISC::IStream &f, uint32 maxSize)
 	// each as large as its descriptor said.
 	sint32 transparency = GIF_NOT_TRANSPARENT;
 	std::vector<GifPixelType> raster;
-	ColorMapObject *ColorMap = nullptr;
+	ColorMapObject *ColorMap = NULL;
 	uint32 offset_x = 0, offset_y = 0, width = 0, height = 0;
 	uint32 canvasWidth = 0, canvasHeight = 0;
 	bool imageRead = false;
@@ -138,7 +138,7 @@ uint8 CBitmap::readGIF(NLMISC::IStream &f, uint32 maxSize)
 		else if (recordType == EXTENSION_RECORD_TYPE)
 		{
 			int extCode = 0;
-			GifByteType *ext = nullptr;
+			GifByteType *ext = NULL;
 			if (DGifGetExtension(gif, &extCode, &ext) == GIF_ERROR)
 			{
 				failed = true;

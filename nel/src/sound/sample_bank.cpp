@@ -147,8 +147,8 @@ void CSampleBank::load(bool async)
 	}
 
 	// what the read of a sample holds when it throws
-	uint8	*data = nullptr;
-	IBuffer	*ibuffer = nullptr;
+	uint8	*data = NULL;
+	IBuffer	*ibuffer = NULL;
 	try
 	{
 

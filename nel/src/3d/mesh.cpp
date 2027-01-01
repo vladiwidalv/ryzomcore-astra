@@ -961,7 +961,7 @@ void	CMeshGeom::serial(NLMISC::IStream &f)
 	// Version3+: MeshVertexProgram.
 	if (ver >= 3)
 	{
-		IMeshVertexProgram	*mvp = nullptr;
+		IMeshVertexProgram	*mvp = NULL;
 		if(f.isReading())
 		{
 			f.serialPolyPtr(mvp);

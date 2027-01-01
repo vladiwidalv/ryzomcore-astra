@@ -972,7 +972,7 @@ void		CPatch::computeNearBlockLightmap(uint uts, uint utt, CRGBA	*lightText)
 			// Fast reject: if no neighbor, or if not smoothed, or if edge order pb, just copy from my interior.
 			if(!bindInfo.Zone)
 			{
-				CRGBA	*src=nullptr;
+				CRGBA	*src=NULL;
 				switch(edge)
 				{
 				case 0: src= dest + 1; break;
@@ -1076,7 +1076,7 @@ void		CPatch::computeNearBlockLightmap(uint uts, uint utt, CRGBA	*lightText)
 		else
 		{
 			// By default, fill the corner with our interior corner. Because other methods may fail.
-			CRGBA	*src=nullptr;
+			CRGBA	*src=NULL;
 			switch(corner)
 			{
 			case 0: src= dest + 1 + NL_TILE_LIGHTMAP_SIZE; break;
@@ -1572,7 +1572,7 @@ void		CPatch::appendTileLightInfluences(const CUV &uv,
 	nlassert(CTileLightInfluence::NumLightPerCorner==2);
 	nlassert(CLightInfluenceInterpolator::NumLightPerCorner==2);
 	// Get ref on array of PointLightNamed.
-	CPointLightNamed	*zonePointLights = nullptr;
+	CPointLightNamed	*zonePointLights = NULL;
 	if( getZone()->_PointLightArray.getPointLights().size() >0 )
 	{
 		// const_cast, because will only change _IdInfluence, and

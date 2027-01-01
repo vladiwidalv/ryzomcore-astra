@@ -1301,7 +1301,7 @@ inline CFileNode*	CParseNode::getFileNode()
 		return FileNode;
 
 	CParseNode*	node = this;
-	CFileNode*	fnode = nullptr;
+	CFileNode*	fnode = NULL;
 
 	while (node != nullptr && (fnode = dynamic_cast<CFileNode*>(node)) == nullptr)
 		node = node->Parent;
@@ -1320,7 +1320,7 @@ inline CDbNode*	CParseNode::getDbNode()
 		return DbNode;
 
 	CParseNode*	node = this;
-	CDbNode*	fnode = nullptr;
+	CDbNode*	fnode = NULL;
 
 	while (node != nullptr && (fnode = dynamic_cast<CDbNode*>(node)) == nullptr)
 		node = node->Parent;
@@ -1457,7 +1457,7 @@ inline CDeclarationNode*	CClassNode::getClassKey()
 
 inline CDeclarationNode*	CClassNode::getKey()
 {
-	CDeclarationNode*	key = nullptr;
+	CDeclarationNode*	key = NULL;
 	CClassNode*			classNode = this;
 	while (classNode != nullptr)
 	{
@@ -1473,7 +1473,7 @@ inline CDeclarationNode*	CClassNode::getKey()
 
 inline CDeclarationNode*	CClassNode::getDeclaration(const std::string& name)
 {
-	CDeclarationNode*	decl = nullptr;
+	CDeclarationNode*	decl = NULL;
 	CClassNode*			classNode = this;
 	while (classNode != nullptr)
 	{

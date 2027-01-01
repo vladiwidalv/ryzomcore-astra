@@ -75,7 +75,7 @@ uint16		TCPPort = 45456;
 
 uint32		MaxUDPPacketSize = 1000;
 
-CUdpSimSock	*UdpSock = nullptr;
+CUdpSimSock	*UdpSock = NULL;
 
 uint8		Mode = 0;
 

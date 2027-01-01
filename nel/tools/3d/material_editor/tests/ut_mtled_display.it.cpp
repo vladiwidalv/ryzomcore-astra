@@ -2878,7 +2878,7 @@ TEST(CUTMtledReviewDisplay, theViewFilterDrawsTheCamerasAndTheDummies)
 	ASSERT_FALSE(withMarkers.isNull());
 	EXPECT_TRUE(withMarkers.save(QString("%1/show_cameras.png").arg(reviewDisplayDir())));
 	uint markers = 0;
-	const SViewHelper *first = nullptr;
+	const SViewHelper *first = NULL;
 	for (const SViewHelper &h : core.helpers().helpers())
 	{
 		if (helperShowCategory(h.Kind) != ShowCameras)
@@ -3160,7 +3160,7 @@ TEST(CUTMtledReviewDisplay, theViewFilterDrawsTheBoneScaleReferencesAndThePivots
 		EXPECT_NE(0u, doc->sceneNode(pivot)->Helpers & NLMTLDOC::SceneHelperPivot);
 		EXPECT_EQ(0u, doc->sceneNode(trunk)->Helpers & NLMTLDOC::SceneHelperPivot) << "the mesh that names a pivot has no mark of its own";
 		EXPECT_TRUE(window->showAction(ShowPivots)->text().endsWith("(1)")) << window->showAction(ShowPivots)->text().toStdString();
-		const SViewHelper *mark = nullptr;
+		const SViewHelper *mark = NULL;
 		for (const SViewHelper &h : core.helpers().helpers())
 			if (h.Kind == HelperPivot)
 				mark = &h;
@@ -3168,7 +3168,7 @@ TEST(CUTMtledReviewDisplay, theViewFilterDrawsTheBoneScaleReferencesAndThePivots
 		EXPECT_EQ(HelperViewNodeBase + pivot, mark->ViewNode);
 		ASSERT_EQ(1u, mark->Links.size());
 		// the middle of the shape of the trunk
-		const NLMTLDOC::SDocShape *shape = nullptr;
+		const NLMTLDOC::SDocShape *shape = NULL;
 		for (int s : doc->sceneNode(trunk)->Shapes)
 			if (doc->nodeOfShape(s) == trunk && doc->shapes()[s].Shape)
 				shape = &doc->shapes()[s];
@@ -3254,7 +3254,7 @@ TEST(CUTMtledReviewDisplay, theViewFilterDrawsTheInstancesAndTheParticleSystems)
 	const QImage withInstances = f.frame();
 	ASSERT_FALSE(withInstances.isNull());
 	EXPECT_TRUE(withInstances.save(QString("%1/show_instances.png").arg(reviewDisplayDir())));
-	const SViewHelper *first = nullptr;
+	const SViewHelper *first = NULL;
 	uint instanceHelpers = 0;
 	for (const SViewHelper &h : core.helpers().helpers())
 	{
@@ -3402,7 +3402,7 @@ TEST(CUTMtledReviewDisplay, theViewRunsTheParticleSystemsOfAWaterfall)
 	EXPECT_TRUE(binding->isParticleSystemDrawn(views[0]));
 
 	// a click on the icon selects the node
-	const SViewHelper *icon = nullptr;
+	const SViewHelper *icon = NULL;
 	for (const SViewHelper &h : core.helpers().helpers())
 		if (h.Kind == HelperParticles && h.ViewNode == views[0])
 			icon = &h;
@@ -3701,8 +3701,8 @@ TEST(CUTMtledReviewDisplay, aLodListNameThatNamesNoNodeHasTheRedQuestionMark)
 	    << window->showAction(ShowLods)->toolTip().toStdString();
 
 	// the question mark: after the numbered marks of the row, at the place of the row
-	const SViewHelper *question = nullptr;
-	const SViewHelper *first = nullptr;
+	const SViewHelper *question = NULL;
+	const SViewHelper *first = NULL;
 	for (const SViewHelper &h : core.helpers().helpers())
 	{
 		if (h.Kind != HelperLodLevel)
@@ -4028,7 +4028,7 @@ TEST(CUTMtledReviewDisplay, theViewFilterDrawsThePacsPrimitivesAndTheCollision)
 		const quint32 helper = HelperViewNodeBase + primitive;
 		EXPECT_NE(0u, scene->nodeShowCategories(primitive) & showBit(ShowPacs));
 		EXPECT_TRUE(window->showAction(ShowPacs)->text().contains("(")) << window->showAction(ShowPacs)->text().toStdString();
-		const SViewHelper *cylinder = nullptr;
+		const SViewHelper *cylinder = NULL;
 		for (const SViewHelper &h : core.helpers().helpers())
 			if (h.ViewNode == helper)
 				cylinder = &h;

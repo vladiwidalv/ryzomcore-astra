@@ -766,8 +766,8 @@ void CChannelMixer::refreshList ()
 	}
 
 	// End of the list
-	*lastPointerGlobal = nullptr;
-	*lastPointerDetail = nullptr;
+	*lastPointerGlobal = NULL;
+	*lastPointerDetail = NULL;
 
 	// Must recompute the channels to animate.
 	_ListToEvalDirt= true;

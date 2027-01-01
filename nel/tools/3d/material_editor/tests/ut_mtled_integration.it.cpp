@@ -691,7 +691,7 @@ TEST(CUTMtledIntegration, timingsOfTheSamplesOfTheLargestFile)
 	CMaterialsPanel *materials = f.window()->materialsPanel();
 	NLMTLDOC::CDocument *doc = f.document();
 	int groups = 0, open = 0;
-	QFrame *first = nullptr;
+	QFrame *first = NULL;
 	for (NLMTLDOC::TNodeId id : doc->materialList())
 	{
 		if (QFrame *group = materials->groupOf(id))
@@ -857,7 +857,7 @@ TEST(CUTMtledIntegration, savesTheSidecarAndMeshExportReadsIt)
 	NL3D::CMeshBase *converted = dynamic_cast<NL3D::CMeshBase *>((NL3D::IShape *)plain);
 	ASSERT_TRUE(mesh && converted);
 	NLMTLDOC::CDocument *document = f.document();
-	const NLMTLDOC::SDocShape *crate = nullptr;
+	const NLMTLDOC::SDocShape *crate = NULL;
 	for (const NLMTLDOC::SDocShape &s : document->shapes())
 		if (s.Name == "Crate")
 			crate = &s;
@@ -1408,7 +1408,7 @@ TEST(CUTMtledIntegration, messagesOfAMaxFileSayWhatToDo)
 	ASSERT_NE(animated, 0u);
 	ASSERT_TRUE(f.controller()->selectMaterial(animated));
 	f.settle();
-	QWidget *animatedSpinner = nullptr;
+	QWidget *animatedSpinner = NULL;
 	for (int field = 0; field < (int)NumTexFields && !animatedSpinner; ++field)
 	{
 		if (texFieldInfo((TTexField)field).TrackCoord == coord)

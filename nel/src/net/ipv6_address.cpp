@@ -146,7 +146,7 @@ CIPv6Address CIPv6Address::loopback()
 	// Check if the IPv6 loopback address is available
 	// If not, use a IPv4 loopback address, or the standard IPv4 loopback address
 
-	addrinfo *result = nullptr;
+	addrinfo *result = NULL;
 	addrinfo hints;
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_socktype = SOCK_STREAM;
@@ -220,7 +220,7 @@ CIPv6Address CIPv6Address::loopbackIPv4()
 // Constructs an address suitable for listening on any interface
 CIPv6Address CIPv6Address::any()
 {
-	addrinfo *result = nullptr;
+	addrinfo *result = NULL;
 	addrinfo hints;
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_socktype = SOCK_STREAM;

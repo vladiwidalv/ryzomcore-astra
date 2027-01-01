@@ -156,7 +156,7 @@ bool CMissionQueue::characterLoadedCallback(CCharacter *c)
 			// index must still be its queue_start: the primitives can change across a restart.
 			CMission *mission = c->getMission(_MissionAlias);
 			CMissionTemplate *templ = CMissionManager::getInstance()->getTemplate(_MissionAlias);
-			CMissionStepQueueStart *queueStart = nullptr;
+			CMissionStepQueueStart *queueStart = NULL;
 			if (templ != nullptr && _CreateQueueStepIndex < templ->Steps.size())
 				queueStart = dynamic_cast<CMissionStepQueueStart *>(templ->Steps[_CreateQueueStepIndex]);
 			const uint32 queueStartKey = (uint32)_CreateQueueStepIndex + 1; // a step's key is its index in the template + 1

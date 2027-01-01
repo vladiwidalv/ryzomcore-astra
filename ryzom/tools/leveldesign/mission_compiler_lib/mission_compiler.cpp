@@ -964,7 +964,7 @@ bool CMissionCompiler::parseOneStep(CMissionData &md, IPrimitive *stepToParse, I
 		CStepIf *pSI = dynamic_cast<CStepIf *>(step);
 		// If this is a IF step : parse with 'step' as a parent 
 
-		IStep *pParentStep = nullptr;
+		IStep *pParentStep = NULL;
 		
 		if ((dynamic_cast<CStepIf*>(step) != nullptr) ||
 			(dynamic_cast<CStepPlayerReconnect*>(step) != nullptr))
