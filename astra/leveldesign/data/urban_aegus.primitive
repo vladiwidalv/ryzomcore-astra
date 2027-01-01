@@ -158,7 +158,7 @@
             </CHILD>
           </CHILD>
           <CHILD TYPE="CPrimPoint">
-            <PT X="21216.000000" Y="-25559.000000" Z="0.000000" />
+            <PT X="21224.000000" Y="-25546.000000" Z="0.000000" />
             <ANGLE VALUE="2.12" />
             <PROPERTY TYPE="string">
               <NAME>class</NAME>

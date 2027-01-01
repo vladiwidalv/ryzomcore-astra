@@ -10,6 +10,8 @@ firewall() {
 		iptables -C INPUT -p tcp --dport $port ! -i lo -j DROP 2>/dev/null || iptables -I INPUT -p tcp --dport $port ! -i lo -j DROP
 	done
 }
+# servdash keeps the last state: after a stop (F8) its services must be started again with F7
+start_all() { sleep 3; ex "tmux send-keys -t $1 F7"; }
 wait_port() { for i in $(seq 1 60); do ss -ltn | grep -q ":$1 " && return 0; sleep 2; done; return 1; }
 case "${1:-}" in
 start)
@@ -17,19 +19,25 @@ start)
 	docker start "$C" >/dev/null
 	exr 'mkdir -p /tmp/ryzom-runtime && chown ryzom:ryzom /tmp/ryzom-runtime && chmod 700 /tmp/ryzom-runtime && mkdir -p /var/run/mysqld && ln -sf /tmp/ryzom-runtime/ryzomcore_mysql_9040.sock /var/run/mysqld/mysqld.sock'
 	ex 'tmux has-session -t web 2>/dev/null || tmux new-session -d -s web -x 200 -y 50 "bash /srv/ryzom/web_on.sh"'
+	start_all web
 	wait_port 9040 || { echo "MariaDB did not start"; exit 1; }
 	wait_port 9042 || { echo "nginx did not start"; exit 1; }
 	ex 'tmux has-session -t unifier 2>/dev/null || tmux new-session -d -s unifier -x 200 -y 50 "bash /srv/ryzom/shard_unifier.sh"'
+	start_all unifier
 	wait_port 46993 || { echo "login service did not start"; exit 1; }
 	ex 'tmux has-session -t mainland 2>/dev/null || tmux new-session -d -s mainland -x 200 -y 60 "bash /srv/ryzom/shard_mainland.sh"'
+	start_all mainland
 	for i in $(seq 1 90); do ss -lun | grep -q ':47911 ' && break; sleep 2; done
 	echo started
 	;;
 stop)
 	# the mainland first, so that the characters are saved while the unifier is still there
-	ex 'tmux send-keys -t mainland F8' 2>/dev/null; sleep 30
-	ex 'tmux send-keys -t unifier F8' 2>/dev/null; sleep 15
-	ex 'tmux send-keys -t web F8' 2>/dev/null; sleep 10
+	# stop_all waits until every service has exited by itself, so the EGS saves the characters
+	for d in mainland unifier web; do
+		ex "timeout 320 python3 /srv/ryzom/code/deploy/tools/servdash_call.py stop_all '{\"dashboard\":\"$d\",\"wait_seconds\":300}'" 2>/dev/null \
+			|| ex "tmux send-keys -t $d F8" 2>/dev/null
+	done
+	sleep 3
 	ex 'tmux kill-server' 2>/dev/null || true
 	echo stopped
 	;;

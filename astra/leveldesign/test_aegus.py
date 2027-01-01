@@ -153,10 +153,13 @@ class Aegus(unittest.TestCase):
 
     def test_missing_and_registered_sheet_ids(self):
         ag.run(self.root, 'install')
-        with self.assertRaisesRegex(ValueError, 'Missing in'):
-            ag.run(self.root, 'verify-ids')
-        # A synthetic index tests the reader only. This does not run make_sheet_id.
+        # Synthetic indexes test the reader only. This does not run make_sheet_id. The copied
+        # sheet_id.bin may already list the NPCs when leveldesign was built once with them.
         ids = self.root.parent / 'mock.bin'
+        other = b'other.creature'
+        ids.write_bytes(struct.pack('<III', 1, 1, len(other)) + other)
+        with self.assertRaisesRegex(ValueError, 'Missing in'):
+            ag.run(self.root, 'verify-ids', ids)
         with ids.open('wb') as f:
             f.write(struct.pack('<I', len(ag.STYLES)))
             for n, key in enumerate(ag.STYLES, 1):

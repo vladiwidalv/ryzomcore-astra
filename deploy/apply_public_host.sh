@@ -21,10 +21,20 @@ for cfg in "$RC_HOST_ROOT"/pipeline/shard_dev/fes_mainland_0*/frontend_service.c
 	grep -nE '^(FSListenHost|QuicCertificate|QuicPrivateKey)' "$cfg"
 done
 
-# 3. HTTPS entry: Caddy on 443 in front of the nginx of the quick start (127.0.0.1:9042)
+# 3. HTTPS entry: Caddy on 443 in front of the nginx of the quick start (127.0.0.1:9042).
+#    The Windows client package is served from /opt/ryzom/dist under a secret path, when the token exists.
+DOWNLOAD=""
+if [ -s /opt/ryzom/secrets/download_token ]; then
+	TOKEN="$(tr -d '[:space:]' < /opt/ryzom/secrets/download_token)"
+	DOWNLOAD="	handle_path /download/$TOKEN/* {
+		root * /opt/ryzom/dist
+		file_server
+	}"
+fi
 cat > /etc/caddy/Caddyfile <<EOF
 $PUBLIC_HOST {
 	encode gzip
+$DOWNLOAD
 	reverse_proxy 127.0.0.1:9042
 }
 EOF
