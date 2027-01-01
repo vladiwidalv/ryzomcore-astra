@@ -1,0 +1,16 @@
+[Unit]
+Description=Ryzom Core Astra pilot (web stack and shards in the ryzom container)
+After=docker.service network-online.target caddy.service
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/ryzom/deploy/ryzom-astra-ctl.sh start
+ExecStop=/opt/ryzom/deploy/ryzom-astra-ctl.sh stop
+TimeoutStartSec=600
+TimeoutStopSec=180
+
+[Install]
+WantedBy=multi-user.target

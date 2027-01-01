@@ -1,6 +1,6 @@
 # Ryzom Core Astra: состояние облачного пилота
 
-Контрольная точка от 1 января 2027 года, 19:41 МСК. Ветка `feature/core4-cloud-deploy` создана от `core4` (`b2fe4ede`).
+Состояние на 1 января 2027 года, 21:30 МСК. Ветка `feature/core4-cloud-deploy` создана от `core4` (`b2fe4ede`).
 
 ## Что работает
 
@@ -12,22 +12,31 @@
 | Веб-стек | MariaDB 9040, PHP-CGI 9041, nginx 9042 внутри контейнера | HTTP 301/200 через Caddy |
 | База | `setup_cli.php install --dev`: домен `dev` (id 90), шард 901 `mainland`, игровой администратор `vladimir` (:DEV:) | Установщик завершился успешно |
 | Игровой мир | Unifier и Mainland запущены: EGS, TS, IOS, GPMS, ИИ всех регионов, FES 01/02, SBS | Службы подключились, экземпляры ИИ поднялись |
-| Вход по HTTPS | `https://176-108-243-156.sslip.io/login/r2_login.php` выдаёт cookie и адрес FES `176-108-243-156.sslip.io:47911` | Запрос входа с `clientApplication=dev` |
+| Вход по HTTPS | `https://176-108-243-156.sslip.io/login/r2_login.php` выдаёт cookie, ссылки Ring ведут на публичное имя по HTTPS, адреса FES `:47911` и `:47912` | Запрос входа с `clientApplication=dev` для `vladimir`, `player1`, `player2` |
 | QUIC | FES слушают UDP 42911 и 42912 с сертификатом Let's Encrypt от Caddy | Журнал FES: «Listening for QUIC connections» |
+| Игроки | `player1` и `player2` созданы, пароли в `/opt/ryzom/secrets/accounts.env` | Вход проверен |
+| Автозапуск | Служба systemd `ryzom-astra.service` (`deploy/systemd`) поднимает контейнер, ссылку на сокет MariaDB, сессии tmux и правила iptables для 9040–9042 | Служба включена и активна |
+| Клиент для Windows | 32-битный клиент VS2008 (VC90) собран в контейнере `ryzom-astra-wine` (`deploy/docker/Dockerfile.wine`), без MsQuic, соединение по UDP | Клиент под Wine на ВМ вошёл как `player1`, FES принял соединение и cookie |
+| Раздача клиента | `deploy/package_windows_client.sh` собирает `/opt/ryzom/dist/RyzomAstra.zip` (3,17 ГБ, 6,4 ГБ после распаковки): клиент, драйверы, VC90 CRT, 259 файлов .bnp, `client.cfg` | Caddy отдаёт архив по секретной ссылке `/download/<токен>/RyzomAstra.zip`, токен в `/opt/ryzom/secrets/download_token` |
+
+## Исправления для сборки VC90
+
+1. `nullptr` заменён на `NULL` в общем коде. Эмуляция `nullptr` для старого MSVC делала указатели в глобальных переменных динамически инициализируемыми. Из-за этого `ICommand::LocalCommands` обнулялся уже после регистрации команд, и клиент падал при запуске.
+2. `CCallback`, созданный из пустого указателя на функцию, теперь пустой, как `std::function`. Раньше срабатывал `nlassert` в `callback.h`.
+3. Внешнее определение `InterfaceVersion` в `sound_driver.cpp` убрано для MSVC до 2015 (ошибка LNK2005).
 
 ## Что не готово
 
-1. Клиент для Windows не собран. Готовые клиенты из пакета 4.0-pre3 (`redist/ryzom_client_win_x64`) датированы 2022 годом и, скорее всего, несовместимы с сервером `core4`.
-2. Клиент должен представляться приложением `dev`. С `core4` сервер возвращает ошибку 3007.
-3. Ссылки Ring в ответе входа указывают на `http://web-app-ubuntu22-2:9042`. Нужно прописать публичное имя в `nel.domain.web_host` и `web_host_php`, а PHP за Caddy должен видеть HTTPS.
-4. Учётные записи `player1` и `player2` не созданы: пароли для них сгенерированы, но в игре их пока нет.
-5. После перезапуска контейнера ничего не запускается само: нет служб systemd, не восстанавливаются ссылка на сокет MariaDB и сессии tmux.
-6. Правила iptables, закрывающие порты 9040–9042 снаружи, не сохраняются после перезагрузки ВМ.
-7. В группе безопасности Cloud.ru не проверены входящие UDP 42911–42912 и 47911–47912.
-8. Нет регулярных резервных копий. Пока сделана только разовая контрольная копия.
-9. Редактор материалов (`nel/tools/3d/material_editor/icons.cpp:1250`) не собирается с Qt5: в нём вызывается `QIcon::pixmap(QSize, qreal)`, которой в Qt5 нет. Для сервера этот инструмент не нужен.
-10. В данных есть предупреждения: у нескольких `*_attack.aiaction` фауны не найден родитель `default_fauna_attack_*.aiaction`. Их влияние на игру не проверено.
+1. В группе безопасности Cloud.ru нужно открыть входящие UDP 47911–47912 (и 42911–42912 для QUIC). Проверка клиента шла с самой ВМ, внешний UDP не проверен.
+2. Клиент не проверен на реальном Windows: под Wine не загружается драйвер OpenGL (нет 3D в xvfb), поэтому дальше экрана входа тест не идёт.
+3. Нет регулярных резервных копий. Есть разовые копии в `/opt/backups`.
+4. Редактор материалов (`nel/tools/3d/material_editor/icons.cpp:1250`) не собирается с Qt5: в нём вызывается `QIcon::pixmap(QSize, qreal)`, которой в Qt5 нет. Для сервера этот инструмент не нужен.
+5. В данных есть предупреждения: у нескольких `*_attack.aiaction` фауны не найден родитель `default_fauna_attack_*.aiaction`. Их влияние на игру не проверено.
 
+## Как играть с Windows
+
+1. Скачайте `RyzomAstra.zip` по ссылке с токеном и распакуйте в короткий путь, например `C:\Games\RyzomAstra`. Нужно около 10 ГБ свободного места.
+2. Запустите `ryzom_client_r.exe` и войдите под своей учётной записью.
 ## Отличия от исходного плана
 
 - ОС хоста осталась Ubuntu 22.04. Сборка и запуск идут в контейнере Ubuntu 24.04 (`deploy/docker/Dockerfile.build`).
@@ -44,6 +53,8 @@
 | `/opt/ryzom/qs2022` | Репозитории 2022 года из пакета, убраны в сторону |
 | `/opt/ryzom/docker` | Контекст сборки образа |
 | `/opt/ryzom/deploy/apply_public_host.sh` | Публичное имя, сертификат QUIC, Caddy, iptables |
+| `/opt/ryzom/wine` | Инструменты VS2008 под Wine, внешние библиотеки, папка сборки клиента |
+| `/opt/ryzom/dist` | Собранный клиент и архив для раздачи |
 | `/opt/ryzom/secrets/accounts.env` | Пароли администраторов и игроков (root, 600) |
 | `/opt/backups/woc-20270101-175408` | Резервная копия World of ClaudeCraft (Postgres, вики, Caddy, compose, .env) |
 | `/opt/backups/ryzom-checkpoint-20270101-194144` | Контрольная точка Ryzom (MariaDB, Caddyfile, конфигурации шарда, iptables) |
