@@ -1,0 +1,42 @@
+{
+  "ASTRA_AEGUS_YUBO_TITLE": [
+    "Следы у каравана",
+    "Tracks by the Caravan"
+  ],
+  "ASTRA_AEGUS_YUBO_DESC": [
+    "Юбо прогрызли мешки с зерном. Выйди из Аегуса на восток и выследи трёх детёнышей юбо на землях файросов. За третьего получишь 3000 дэпперов.",
+    "Yubos have chewed through our grain sacks. Head east from Aegus and hunt three suckling yubos on Fyros Island. You will earn 3000 dappers on the third kill."
+  ],
+  "ASTRA_AEGUS_GREET_BOEAN": [
+    "Мой караван привёз зерно. К утру половина мешков оказалась в дырах. Пройдёшь по следам на восток?",
+    "My caravan brought grain. By dawn half the sacks had holes in them. Will you follow the tracks east?"
+  ],
+  "ASTRA_AEGUS_GREET_AELLO": [
+    "У восточной дороги мелкие следы юбо. За охоту платит Боэн, он стоит у рынка между лавками и мастерской.",
+    "Look east for the little yubo tracks. Boean pays for the hunt. He stands between the stalls and the workshop."
+  ],
+  "ASTRA_AEGUS_GREET_APON": [
+    "Видишь тропу на восток? Юбо по утрам щиплют там траву. На юго-востоке пасутся каприни.",
+    "See the track heading east? Yubos graze there in the morning. The caprynis keep to the southeast."
+  ],
+  "ASTRA_AEGUS_GREET_BOEKOS": [
+    "Если потеряешься, ищи кольцо. От него пройди на восток до двух торговцев. Там рядом и Боэн.",
+    "If you lose your bearings, find the Ring. Go east from there to the two traders. Boean is close by."
+  ],
+  "ASTRA_AEGUS_GREET_AELAUS": [
+    "К югу рыщут джинго. Даже вдвоём они опасны. На первую охоту лучше иди на восток.",
+    "Gingos prowl to the south. Even a pair can be dangerous. For your first hunt take the eastern path."
+  ],
+  "ASTRA_AEGUS_GREET_APOTHUS": [
+    "Я чиню караванные повозки. У Селиона есть материалы, а у Аэлы можно подобрать лёгкую броню.",
+    "I mend the caravan carts. Celion sells materials, and Aela will fit you with light armour."
+  ],
+  "ASTRA_AEGUS_GREET_CELION": [
+    "Мне привозят сырьё из пустыни. Сравни свойства материалов, прежде чем тратить деньги.",
+    "My supplies come from the desert. Compare the materials before you spend your dappers."
+  ],
+  "ASTRA_AEGUS_GREET_AELA": [
+    "После охоты загляни ко мне за сапогами. В песке без хорошей обуви далеко не уйдёшь.",
+    "Come back for a pair of boots after the hunt. You will not get far in the sand without good footwear."
+  ]
+}
