@@ -1,0 +1,60 @@
+# Ryzom Core Astra: build and run environment for the Linux quick start.
+# The host stays on its own Ubuntu release; the code, the game data pipeline and the
+# development shard (MariaDB, PHP-CGI, nginx, game services) run inside this image,
+# which matches the ubuntu-24.04 CI jobs of the fork.
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
+ARG MSQUIC_VERSION=2.6.3
+ARG CMAKE_VERSION=3.31.11
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl wget gnupg lsb-release sudo git git-lfs rsync unzip xz-utils file \
+      build-essential ccache ninja-build python3 python3-pip pkg-config bison flex \
+      libpng-dev libjpeg-dev libgif-dev libfreetype-dev \
+      libxml2-dev libcurl4-openssl-dev libssl-dev liblua5.4-dev libboost-dev \
+      libogg-dev libvorbis-dev libopenal-dev libgl-dev freeglut3-dev \
+      libx11-dev libxrandr-dev libxxf86vm-dev libxrender-dev libxext-dev \
+      liblzma-dev libmysqlclient-dev libsquish-dev libgsf-1-dev libcpptest-dev \
+      libassimp-dev libxslt1-dev xsltproc \
+      libavcodec-dev libavformat-dev libavdevice-dev libswscale-dev libpostproc-dev \
+      qtbase5-dev qttools5-dev qttools5-dev-tools \
+      mariadb-server mariadb-client nginx \
+      php-cgi php-cli php-mysql php-curl php-gd php-mbstring php-xml php-zip php-bcmath php-intl \
+      procps iproute2 less vim-tiny tmux rrdtool \
+ && rm -rf /var/lib/apt/lists/*
+
+# CMake of the CI (the 3.28 of Ubuntu 24.04 is older than the presets expect)
+RUN curl -fsSL "https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-linux-x86_64.tar.gz" \
+      | tar -xz -C /opt \
+ && ln -sf /opt/cmake-${CMAKE_VERSION}-linux-x86_64/bin/* /usr/local/bin/
+
+# MsQuic library from packages.microsoft.com and the matching headers
+RUN wget -q https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb \
+ && dpkg -i packages-microsoft-prod.deb && rm packages-microsoft-prod.deb \
+ && apt-get update && apt-get install -y --no-install-recommends libmsquic=${MSQUIC_VERSION} \
+ && rm -rf /var/lib/apt/lists/* \
+ && for h in msquic.h msquic_posix.h quic_sal_stub.h; do \
+      curl -fsSL "https://raw.githubusercontent.com/microsoft/msquic/v${MSQUIC_VERSION}/src/inc/$h" -o /usr/include/$h; \
+    done
+
+# ryzom/luabind, static, as in .github/scripts/build-luabind.sh
+COPY build-luabind.sh /tmp/build-luabind.sh
+RUN bash /tmp/build-luabind.sh /opt/luabind && cp -a /opt/luabind/. /usr/local/ && rm -rf /opt/luabind /tmp/build-luabind.sh
+
+# Unprivileged user that owns the quick start root
+ARG RC_UID=1000
+RUN (getent passwd ${RC_UID} && userdel -r $(getent passwd ${RC_UID} | cut -d: -f1) || true) \
+ && useradd -m -u ${RC_UID} -s /bin/bash ryzom \
+ && echo 'ryzom ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ryzom
+
+USER ryzom
+# Rust toolchain for tool/servdash_cli (the headless service dashboard)
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+ENV PATH=/home/ryzom/.cargo/bin:$PATH
+WORKDIR /srv/ryzom
+ENV XDG_RUNTIME_DIR=/tmp/ryzom-runtime
+CMD ["sleep", "infinity"]
