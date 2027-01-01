@@ -5215,7 +5215,7 @@ namespace NLGUI
 		_CurrentHTMLElement->parent->Children.splice(insertBefore, src->Children);
 
 		// reindex moved elements
-		CHtmlElement *prev = nullptr;
+		CHtmlElement *prev = NULL;
 		uint childIndex = _CurrentHTMLElement->childIndex;
 		while(currentElement != _CurrentHTMLElement->parent->Children.end())
 		{

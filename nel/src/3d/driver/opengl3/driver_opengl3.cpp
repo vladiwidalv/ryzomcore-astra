@@ -604,7 +604,7 @@ void CDriverGL3::recordContextForReport()
 #elif defined(NL_OS_UNIX) && !defined(NL_OS_MAC) && !defined(__EMSCRIPTEN__)
 	const char *windowSystem = glXQueryExtensionsString(_dpy, DefaultScreen(_dpy));
 #else
-	const char *windowSystem = nullptr;
+	const char *windowSystem = NULL;
 #endif
 	if (windowSystem)
 		lists.push_back(windowSystem);
@@ -964,7 +964,7 @@ bool CDriverGL3::setupDisplay()
 	const char *combinedReason = "the programs of the driver, each for many materials";
 	// (the diagnostics that are not followed: the reason of the choice when the combined programs are built, and
 	// said by itself when the display is refused before that)
-	const char *diagnosticsNotFollowed = nullptr;
+	const char *diagnosticsNotFollowed = NULL;
 	if (m_Diagnostics & DiagnosticPerMaterialPrograms)
 	{
 		if (m_SupportSSO)
@@ -980,7 +980,7 @@ bool CDriverGL3::setupDisplay()
 	}
 	if (m_UseMegaShaders)
 	{
-		const char *failed = nullptr;
+		const char *failed = NULL;
 		if (!initMegaVertexPrograms())
 			failed = "vertex";
 		else if (!initMegaPixelPrograms())

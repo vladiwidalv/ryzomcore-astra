@@ -35,7 +35,7 @@ namespace CLFECOMMON {
 // Variables
 //
 
-CActionFactory *CActionFactory::Instance = nullptr;
+CActionFactory *CActionFactory::Instance = NULL;
 
 
 //
@@ -293,7 +293,7 @@ void CActionFactory::unpack (NLMISC::CBitMemStream &message, std::vector <CActio
  */
 CAction *CActionFactory::unpack (NLMISC::CBitMemStream &message, NLMISC::TGameCycle /* currentCycle */ )
 {
-	CAction	*action = nullptr;
+	CAction	*action = NULL;
 
 	if ((sint32)message.length() * 8 - message.getPosInBit () >= 8)
 	{

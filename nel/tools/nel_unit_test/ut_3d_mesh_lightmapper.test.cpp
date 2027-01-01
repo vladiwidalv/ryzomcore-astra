@@ -720,7 +720,7 @@ TEST_F(CUTLightmapper, StainedGlassTints)
 	ASSERT_EQ(CMeshLightmapper::StatusLit, a.Status);
 	ASSERT_EQ(CMeshLightmapper::StatusLit, b.Status);
 	// The layer of group 1 (the lamp above the glass and the sun)
-	const CMeshLightmapper::CLayer *la = nullptr, *lb = nullptr;
+	const CMeshLightmapper::CLayer *la = nullptr, *lb = NULL;
 	for (size_t i = 0; i < a.Layers.size(); ++i)
 		if (a.Layers[i].LightGroup == 1)
 			la = &a.Layers[i];
@@ -839,7 +839,7 @@ TEST_F(CUTLightmapper, AnimatedLightHasItsOwnLayer)
 	// The back wall sees the flame
 	const CMeshLightmapper::CReceiverResult &wall = r.Results[2];
 	ASSERT_EQ(CMeshLightmapper::StatusLit, wall.Status);
-	const CMeshLightmapper::CLayer *flame = nullptr;
+	const CMeshLightmapper::CLayer *flame = NULL;
 	for (size_t i = 0; i < wall.Layers.size(); ++i)
 	{
 		if (wall.Layers[i].AnimatedLight == "flicker")

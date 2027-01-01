@@ -1186,7 +1186,7 @@ namespace NLGUI
 
 		// run AH
 		// The element must be ctrl (or NULL)
-		CCtrlBase	*ctrl = nullptr;
+		CCtrlBase	*ctrl = NULL;
 		if(pIE)
 		{
 			ctrl= dynamic_cast<CCtrlBase*>(pIE);
@@ -1332,8 +1332,8 @@ namespace NLGUI
 
 
 	// ***************************************************************************
-	static CLuaIHM::IDebugOutput *s_DebugOutput = nullptr;
-	static NLMISC::CLog *s_CommandLog = nullptr;
+	static CLuaIHM::IDebugOutput *s_DebugOutput = NULL;
+	static NLMISC::CLog *s_CommandLog = NULL;
 
 	void CLuaIHM::setDebugOutput(IDebugOutput *output)
 	{

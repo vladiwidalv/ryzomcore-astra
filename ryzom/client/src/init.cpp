@@ -665,7 +665,7 @@ void initStereoDisplayDevice()
 		nldebug("VR [C]: Enabled");
 		std::vector<NL3D::CStereoDeviceInfo> devices;
 		listStereoDisplayDevices(devices);
-		CStereoDeviceInfo *deviceInfo = nullptr;
+		CStereoDeviceInfo *deviceInfo = NULL;
 		if (ClientCfg.VRDisplayDevice == std::string("Auto"))
 		{
 			for (std::vector<NL3D::CStereoDeviceInfo>::iterator it(devices.begin()), end(devices.end()); it != end; ++it)

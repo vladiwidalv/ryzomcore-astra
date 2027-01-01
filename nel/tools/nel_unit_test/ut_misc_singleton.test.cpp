@@ -48,7 +48,7 @@ public:
 };
 
 NL_INSTANCE_COUNTER_IMPL(CUnsafeSingleton);
-CUnsafeSingleton *CUnsafeSingleton::_Instance = nullptr;
+CUnsafeSingleton *CUnsafeSingleton::_Instance = NULL;
 
 // Test suite for Singleton behavior
 class CUTMiscSingletonTest : public testing::Test

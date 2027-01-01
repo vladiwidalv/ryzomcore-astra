@@ -78,7 +78,7 @@ void executeScriptFile(const string &);
 /*
 	Some globals
 */
-FILE *Outf = nullptr;
+FILE *Outf = NULL;
 
 class CField
 {
@@ -341,7 +341,7 @@ void scanFiles(const CSString &filespec)
 		fprintf(Outf,"%s%s",SEPARATOR, fields[i]._name.c_str());
 	fprintf(Outf,"\n");
 
-	UFormLoader *formLoader = nullptr;
+	UFormLoader *formLoader = NULL;
 	NLMISC::TTime last = NLMISC::CTime::getLocalTime ();
 	NLMISC::TTime start = NLMISC::CTime::getLocalTime ();
 
@@ -382,7 +382,7 @@ void scanFiles(const CSString &filespec)
 			for	(uint i=0;i<fields.size();i++)
 			{
 				UFormElm::TWhereIsValue where;
-				UFormElm	*fieldForm = nullptr;
+				UFormElm	*fieldForm = NULL;
 				std::string	valueString;
 				
 				form->getRootNode ().getNodeByName(&fieldForm, fields[i]._name);
@@ -1027,7 +1027,7 @@ void	convertCsvFile( const string &file, bool generate, const string& sheetType 
 				continue;
 			}
 
-			const	UFormElm	*fieldForm = nullptr;
+			const	UFormElm	*fieldForm = NULL;
 						
 			if	(rootForm.getNodeByName(&fieldForm, var))
 			{
@@ -1111,7 +1111,7 @@ void	convertCsvFile( const string &file, bool generate, const string& sheetType 
 							&&	fieldForm != nullptr)
 						{
 							uint arraySize;
-							const UFormElm *arrayNode = nullptr;
+							const UFormElm *arrayNode = NULL;
 							if (fieldForm->isArray() 
 								&& fieldForm->getArraySize(arraySize) && arraySize == memberVals.size())
 							{

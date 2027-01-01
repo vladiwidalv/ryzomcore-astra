@@ -139,18 +139,18 @@ uint32				MaxUDPPacketSize = 1000;
 
 CBufFIFO			Queue1, Queue2;
 
-CBufFIFO			*CurrentReadQueue = nullptr;
+CBufFIFO			*CurrentReadQueue = NULL;
 
-TReceivedMessage	*CurrentInMsg = nullptr;
+TReceivedMessage	*CurrentInMsg = NULL;
 
-IThread				*ReceiveThread = nullptr;
-CReceiveTask		*ReceiveTask = nullptr;
+IThread				*ReceiveThread = NULL;
+CReceiveTask		*ReceiveTask = NULL;
 
 list<CClient>		Clients;	// contains all clients
 TClientMap			ClientMap;	// contains a quick access to the client using the udp address
 
 // TCP server for clients
-CCallbackServer		*CallbackServer = nullptr;
+CCallbackServer		*CallbackServer = NULL;
 
 //
 // Functions

@@ -108,7 +108,7 @@ public:
 private:
 	struct SCell
 	{
-		QLayoutItem *Item = nullptr;
+		QLayoutItem *Item = NULL;
 		int Row = 0;
 		int Column = 0;
 		int Span = 1;

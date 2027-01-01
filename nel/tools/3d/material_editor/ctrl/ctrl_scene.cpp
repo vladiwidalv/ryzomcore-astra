@@ -232,7 +232,7 @@ CJsonValue nodeJson(CEditorCtrl &ctrl, const NLMTLDOC::CDocument &model, const N
 
 void methodNodes(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	NLMTLDOC::CDocument *model = callModel(ctrl, call, document);
 	if (!model)
 		return;
@@ -302,7 +302,7 @@ bool shownModel(CEditorCtrl &ctrl, CCtrlCall &call, IEditorDocument *document)
 
 void methodSelect(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	NLMTLDOC::CDocument *model = callModel(ctrl, call, document);
 	if (!model)
 		return;
@@ -363,7 +363,7 @@ CJsonValue usesJson(const NLMTLDOC::CDocument &model, NLMTLDOC::TNodeId id)
 
 void methodList(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	NLMTLDOC::CDocument *model = callModel(ctrl, call, document);
 	if (!model)
 		return;
@@ -395,7 +395,7 @@ void methodList(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodAssign(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	NLMTLDOC::CDocument *model = callModel(ctrl, call, document);
 	if (!model)
 		return;
@@ -486,7 +486,7 @@ bool viewReady(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodVisibility(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	NLMTLDOC::CDocument *model = callModel(ctrl, call, document);
 	if (!model || !shownModel(ctrl, call, document))
 		return;
@@ -509,7 +509,7 @@ void methodVisibility(CEditorCtrl &ctrl, CCtrlCall &call)
 
 void methodHighlightNodes(CEditorCtrl &ctrl, CCtrlCall &call)
 {
-	IEditorDocument *document = nullptr;
+	IEditorDocument *document = NULL;
 	NLMTLDOC::CDocument *model = callModel(ctrl, call, document);
 	if (!model || !shownModel(ctrl, call, document))
 		return;

@@ -319,7 +319,7 @@ void CTextureSelectDialog::rebuildFolderList()
 	for (int row = 0; row < m_Folders.size(); ++row)
 	{
 		const STextureFolder &folder = m_Folders[row];
-		QTreeWidgetItem *parent = nullptr;
+		QTreeWidgetItem *parent = NULL;
 		if (!folder.Group.isEmpty())
 		{
 			parent = m_GroupItems.value(folder.Group, nullptr);

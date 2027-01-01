@@ -135,8 +135,8 @@ TEST_F(CUTLigoPrimitive, testAliasGenerator)
 			lastGeneratedAlias = primDoc.getLastGeneratedAlias();
 
 			// get a copy of the primitive
-			NLLIGO::IPrimitive *prim = nullptr;
-			NLLIGO::IPrimitive *primCopy = nullptr;
+			NLLIGO::IPrimitive *prim = NULL;
+			NLLIGO::IPrimitive *primCopy = NULL;
 			ASSERT_TRUE(primDoc.RootNode->getChild(prim, 0));
 			if (prim)
 			{

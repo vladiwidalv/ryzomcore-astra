@@ -212,7 +212,7 @@ private:
 	QString m_Problem;
 	/// The outline problem viewProblem said last (none once the outline is drawn again).
 	std::string m_ReportedOutlineProblem;
-	QWidget *m_WatchedWindow = nullptr;
+	QWidget *m_WatchedWindow = NULL;
 	qreal m_PixelRatio = 1.0;
 	/// Where the left button went down for a click on its release (a modified press no handler took), (-1, -1) otherwise.
 	QPoint m_LeftPress = QPoint(-1, -1);

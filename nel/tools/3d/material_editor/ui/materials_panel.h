@@ -194,11 +194,11 @@ private:
 	struct SGroup
 	{
 		TMaterialId Multi = 0;
-		QFrame *Frame = nullptr;
-		QVBoxLayout *Layout = nullptr;
-		QToolButton *Fold = nullptr;
+		QFrame *Frame = NULL;
+		QVBoxLayout *Layout = NULL;
+		QToolButton *Fold = NULL;
 		/// Made when the group is first open (ensureGrid).
-		CSampleGridView *Grid = nullptr;
+		CSampleGridView *Grid = NULL;
 		QVector<CMaterialListModel::SSlot> Slots;
 	};
 	/// What the sections list: the plain materials and the groups of each.
@@ -212,10 +212,10 @@ private:
 	};
 	struct SSection
 	{
-		QToolButton *Header = nullptr;
-		QWidget *Body = nullptr;
-		QVBoxLayout *Layout = nullptr;
-		CSampleGridView *Plain = nullptr;
+		QToolButton *Header = NULL;
+		QWidget *Body = NULL;
+		QVBoxLayout *Layout = NULL;
+		CSampleGridView *Plain = NULL;
 		QVector<SGroup> Groups;
 		QVector<TMaterialId> Materials;
 		/// The same, to look up (a file lists twenty thousand slots).

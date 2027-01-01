@@ -713,11 +713,11 @@ static std::string *getJumpTarget(IPrimitive *child)
 		return nullptr;
 
 	// default: jump to the node
-	string *s = nullptr;
+	string *s = NULL;
 	child->getPropertyByName("name", s);
 
 	// if the node is a jump itself
-	string *className = nullptr;
+	string *className = NULL;
 	child->getPropertyByName("class", className);
 	if (className && *className == "jump_to")
 	{

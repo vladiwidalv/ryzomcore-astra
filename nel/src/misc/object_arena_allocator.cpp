@@ -29,7 +29,7 @@ namespace NLMISC
 {
 
 
-CObjectArenaAllocator *CObjectArenaAllocator::_DefaultAllocator = nullptr;
+CObjectArenaAllocator *CObjectArenaAllocator::_DefaultAllocator = NULL;
 
 
 // *****************************************************************************************************************

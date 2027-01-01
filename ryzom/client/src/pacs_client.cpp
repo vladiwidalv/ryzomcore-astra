@@ -45,11 +45,11 @@ using namespace NLPACS;
 ////////////
 // GLOBAL //
 ////////////
-UMoveContainer		*PACS = nullptr;
-UGlobalRetriever	*GR = nullptr;
-URetrieverBank		*RB = nullptr;
+UMoveContainer		*PACS = NULL;
+UGlobalRetriever	*GR = NULL;
+URetrieverBank		*RB = NULL;
 const float			LRRefeshRadius = 400.f;
-CIGCallback			*IGCallbacks = nullptr;
+CIGCallback			*IGCallbacks = NULL;
 // World Images
 const uint8 staticWI  = 0;	//  Static World Image
 const uint8 dynamicWI = 1;	// Dynamic World Image

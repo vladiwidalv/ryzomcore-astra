@@ -289,7 +289,7 @@ void CContinent::setup()
 	}
 
 	CEntitySheet *pES = SheetMngr.get(CSheetId (SheetName));
-	CContinentSheet *pCS = nullptr;
+	CContinentSheet *pCS = NULL;
 	if (pES->type() == CEntitySheet::CONTINENT)
 		pCS = (CContinentSheet*)pES;
 
@@ -348,7 +348,7 @@ void CContinent::setup()
 		bool	mustAddRuins= pCS->Continent.ZCList[k].EnableRuins;
 
 		// add a village for ruins display?
-		CVillage	*village = nullptr;
+		CVillage	*village = NULL;
 		if(mustAddRuins)
 		{
 			village = new CVillage;
@@ -696,7 +696,7 @@ void CContinent::select(const CVectorD &pos, NLMISC::IProgressCallback &progress
 		initWaterMap();
 	}
 
-	const R2::CScenarioEntryPoints::CCompleteIsland *completeIsland = nullptr;
+	const R2::CScenarioEntryPoints::CCompleteIsland *completeIsland = NULL;
 	{
 		progress.pushCropedValues (0, 3.f/4.f);
 

@@ -1317,7 +1317,7 @@ std::string tradeName(const std::vector<CCDBNodeLeaf *> &entry, uint32 sheet, bo
 	const uint32 nameId = (uint32)entryValue(entry, TradeNameId);
 	if (nameId != 0)
 		return serverText(nameId, allArrived);
-	const char *name = nullptr;
+	const char *name = NULL;
 	if (entryValue(entry, TradeSlotType) == TRADE_SLOT_TYPE::Skill)
 	{
 		name = STRING_MANAGER::CStringManagerClient::getSkillLocalizedName((SKILLS::ESkills)sheet);
@@ -1767,7 +1767,7 @@ CEntityCL *findNpc(CCtrlCall &call, uint &slot)
 		return nullptr;
 	}
 	const uint count = (uint)EntitiesMngr.entities().size();
-	CEntityCL *e = nullptr;
+	CEntityCL *e = NULL;
 	if (!args.get("slot").isNull())
 	{
 		slot = (uint)args.get("slot").getInt(0);
@@ -1871,7 +1871,7 @@ const CNpcOption *findOption(const CNpcState &state, CEntityCL *e, const std::st
 	for (uint i = 0; i < state.Options.size(); ++i)
 		if (toLowerAscii(state.Options[i].Id) == wanted)
 			return &state.Options[i];
-	const CNpcOption *found = nullptr;
+	const CNpcOption *found = NULL;
 	uint matches = 0;
 	for (uint i = 0; i < state.Options.size(); ++i)
 	{

@@ -269,7 +269,7 @@ void loadForm (const std::vector<std::string> &sheetFilters, const std::string &
 
 	bool containerChanged = false;
 
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 
 	std::vector<uint> NeededToRecompute;
 
@@ -632,7 +632,7 @@ void loadForm2(const std::vector<std::string> &sheetFilters, const std::string &
 
 	bool containerChanged = false;
 
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 
 	std::vector<uint> NeededToRecompute;
 
@@ -997,7 +997,7 @@ void loadForm (const std::vector<std::string> &sheetFilters, const std::string &
 
 	bool containerChanged = false;
 
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 
 	std::vector<uint> NeededToRecompute;
 
@@ -1266,7 +1266,7 @@ void loadFormNoPackedSheet (const std::vector<std::string> &sheetFilters, std::m
 
 	NLMISC::TTime last = NLMISC::CTime::getLocalTime ();
 	NLMISC::TTime start = NLMISC::CTime::getLocalTime ();
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 	NLMISC::CSmartPtr<NLGEORGES::UForm> form;
 	std::vector<NLMISC::CSmartPtr<NLGEORGES::UForm> >	cacheFormList;
 
@@ -1355,7 +1355,7 @@ void loadFormNoPackedSheet2 (const std::vector<std::string> &sheetFilters, std::
 
 	NLMISC::TTime last = NLMISC::CTime::getLocalTime ();
 	NLMISC::TTime start = NLMISC::CTime::getLocalTime ();
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 	NLMISC::CSmartPtr<NLGEORGES::UForm> form;
 	std::vector<NLMISC::CSmartPtr<NLGEORGES::UForm> >	cacheFormList;
 

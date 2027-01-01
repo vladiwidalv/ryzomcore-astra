@@ -52,7 +52,7 @@ namespace NLGUI
 	LinkTrickster linkTrickster;
 
 	// Yoyo: Act like a singleton, else registerUserFct may crash.
-	CInterfaceExpr::TUserFctMap *CInterfaceExpr::_UserFct = nullptr;
+	CInterfaceExpr::TUserFctMap *CInterfaceExpr::_UserFct = NULL;
 
 	static const std::string ExprLuaId="lua:";
 
@@ -300,7 +300,7 @@ namespace NLGUI
 			{
 				expr = skipBlank(expr);
 				// parse an argument
-				CInterfaceExprNode *node = nullptr;
+				CInterfaceExprNode *node = NULL;
 				expr = buildExprTree(expr, node);
 				if (expr == nullptr)
 				{

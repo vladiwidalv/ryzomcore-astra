@@ -149,8 +149,8 @@ private:
 	CEditorSettings *m_Settings;
 	CViewportCore *m_Core;
 	/// Set and cleared by the session controller that owns them.
-	CLightmapPreview *m_Preview = nullptr;
-	CZoneLightPreview *m_ZonePreview = nullptr;
+	CLightmapPreview *m_Preview = NULL;
+	CZoneLightPreview *m_ZonePreview = NULL;
 	SLighting m_Lighting;
 	QString m_FileMessage;
 	/// Its few words where it is a sentence with a reason; empty where it is short.

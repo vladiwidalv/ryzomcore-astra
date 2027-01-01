@@ -142,7 +142,7 @@ int main(void)
 	new NLMISC::CApplicationContext;
 
 	// get a pointer ready for the form loader.
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 
 	NLMISC::CPath::addSearchPath(GF_DIR, false, false);
 

@@ -49,7 +49,7 @@ namespace NLMISC{
 		if( name.empty() )
 			return nullptr;
 
-		CCDBNodeLeaf *leaf = nullptr;
+		CCDBNodeLeaf *leaf = NULL;
 		leaf = dynamic_cast< CCDBNodeLeaf* >( _Database->getNode( ICDBNode::CTextId( name ), create ) );
 		return leaf;
 	}
@@ -59,7 +59,7 @@ namespace NLMISC{
 		if( name.empty() )
 			return nullptr;
 		
-		CCDBNodeBranch	*branch = nullptr;
+		CCDBNodeBranch	*branch = NULL;
 		branch = dynamic_cast< CCDBNodeBranch* >( _Database->getNode( ICDBNode::CTextId( name ), false ) );
 		return branch;
 	}

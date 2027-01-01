@@ -55,7 +55,11 @@ namespace NLSOUND
 {
 
 /// Interface version, increase when any part of sound_lowlevel is changed; the value is in sound_driver.h.
+// Visual C++ before 2015 already emits the in-class initialized constant as a definition in every object
+// that uses it, and an out-of-line definition makes the static client link fail (LNK2005).
+#if !defined(_MSC_VER) || (_MSC_VER >= 1900)
 const uint32 ISoundDriver::InterfaceVersion;
+#endif
 
 #ifdef NL_STATIC
 

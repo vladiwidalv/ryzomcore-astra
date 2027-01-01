@@ -130,13 +130,13 @@ struct CRolloutLayout::SNode
 	TKind Kind = KindLabel;
 	QString Id;
 	SAttrs A;
-	QWidget *Widget = nullptr;
-	QWidget *Caption = nullptr;
+	QWidget *Widget = NULL;
+	QWidget *Caption = NULL;
 	QList<QWidget *> Items; ///< the buttons of radio buttons
 	int Columns = 1; ///< of radio buttons
 	bool IsGroup = false;
 	bool Collapsed = false; ///< left out of the arrangement (setCollapsed)
-	CGroupBox *Box = nullptr;
+	CGroupBox *Box = NULL;
 	std::vector<std::unique_ptr<SNode>> Children;
 
 	// the result of the last layout, in the coordinates of the panel

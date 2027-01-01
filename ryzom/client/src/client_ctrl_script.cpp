@@ -516,7 +516,7 @@ void methodAhRun(CCtrlCall &call)
 		return;
 	}
 	// some handlers act on the control that ran them
-	CCtrlBase *caller = nullptr;
+	CCtrlBase *caller = NULL;
 	const std::string &callerId = call.getArgs().get("caller").getString();
 	if (!callerId.empty())
 	{

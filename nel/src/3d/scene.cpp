@@ -672,7 +672,7 @@ void	CScene::renderPart(UScene::TRenderPart rp, bool	doHrcPass, bool doTrav, boo
 		// water reflection of this scene knows the camera it mirrors. Another auxiliary render
 		// (a reflection of another scene, an envmap face) sees this scene through a camera of its
 		// own, and the real one is not known here.
-		CCamera *frameCamera = nullptr;
+		CCamera *frameCamera = NULL;
 		if (_WaterReflectionManager.isRenderingReflection())
 			frameCamera = _WaterReflectionManager.getMirroredCamera();
 		else if (!isAuxiliaryRender())
@@ -873,7 +873,7 @@ void CScene::createInstanceAsync(const string &shapeName, CTransformShape **pIns
 	// We must attach a bank to the scene (a ShapeBank handle the shape caches and
 	// the creation/deletion of the instances)
 	nlassert( _ShapeBank != NULL );
-	*pInstance = nullptr;
+	*pInstance = NULL;
 	// Add the instance request
 	_WaitingInstances.insert(TWaitingInstancesMMap::value_type(shapeName,pInstance));
 	// If the shape is not present in the bank
@@ -887,7 +887,7 @@ void CScene::createInstanceAsync(const string &shapeName, CTransformShape **pIns
 // ***************************************************************************
 void CScene::deleteInstance(CTransformShape *pTrfmShp)
 {
-	IShape *pShp = nullptr;
+	IShape *pShp = NULL;
 	if( pTrfmShp == nullptr)
 		return;
 
@@ -1530,7 +1530,7 @@ void			CScene::setShadowMapMaxCasterAround(uint num)
 CInstanceGroup *CScene::findCameraClusterSystemFromRay(CInstanceGroup *startClusterSystem,
 											   const NLMISC::CVector &startPos, NLMISC::CVector &endPos)
 {
-	CInstanceGroup	*resultCS = nullptr;
+	CInstanceGroup	*resultCS = NULL;
 
 	CClipTrav	&clipTrav= getClipTrav();
 
@@ -1592,7 +1592,7 @@ CInstanceGroup *CScene::findCameraClusterSystemFromRay(CInstanceGroup *startClus
 	// In this case, ensure the Camera position in a cluster
 	if(possibleClusterSystem.empty())
 	{
-		CCluster	*bestCluster = nullptr;
+		CCluster	*bestCluster = NULL;
 		float		shortDist= FLT_MAX;
 
 		for(i=0;i<vClusterVisited.size();i++)
@@ -1647,7 +1647,7 @@ CInstanceGroup *CScene::findCameraClusterSystemFromRay(CInstanceGroup *startClus
 	else
 	{
 		// compute the hierarchy level of each cluster system, take the highest
-		CInstanceGroup	*highest = nullptr;
+		CInstanceGroup	*highest = NULL;
 		uint			highestLevel= 0;
 		for(i=0;i<possibleClusterSystem.size();i++)
 		{

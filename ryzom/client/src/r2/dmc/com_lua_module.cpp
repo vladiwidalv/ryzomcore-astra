@@ -1281,7 +1281,7 @@ CObject::TSmartPtr CComLuaModule::getObjectFromLua(lua_State* state, sint idx)
 				lua_pushstring(state, "Value"); // obj, "Value"
 
 				lua_gettable(state, -2); // obj, value
-				CObject *result = nullptr;
+				CObject *result = NULL;
 				if ( lua_isstring (state, -1) )
 				{	const char* str = lua_tostring(state, -1);
 					if (str)

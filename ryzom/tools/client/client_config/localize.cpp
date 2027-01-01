@@ -47,7 +47,7 @@ struct CMessageBoxTexts
 };
 
 /// The box that is opening, nullptr once it is there: the hook of a thread has no argument of its own
-CMessageBoxTexts *s_OpeningBox = nullptr;
+CMessageBoxTexts *s_OpeningBox = NULL;
 
 bool isClass(HWND window, const wchar_t *name)
 {

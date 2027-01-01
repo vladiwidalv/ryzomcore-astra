@@ -562,7 +562,7 @@ SPLINEMESH::SSplineMesh meshOf(const SPLINESHAPE::SShape &shape)
 bool editMeshRecord(CNodeImpl *node, EDITMESH::SEdits &edits)
 {
 	CSceneClass *obj = dynamic_cast<CSceneClass *>(node->getReference(1));
-	CStorageContainer *lowest = nullptr;
+	CStorageContainer *lowest = NULL;
 	bool isEditMesh = false;
 	while (CDerivedObject *derived = dynamic_cast<CDerivedObject *>(obj))
 	{

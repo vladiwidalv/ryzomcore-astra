@@ -66,7 +66,7 @@ bool CPeopleList::create(const CPeopleListDesc &desc, const CChatWindowDesc *cha
 	reset();
 	// get father group
 	CInterfaceManager *im = CInterfaceManager::getInstance();
-	CGroupContainer *fatherContainer = nullptr;
+	CGroupContainer *fatherContainer = NULL;
 	if (!desc.FatherContainer.empty())
 	{
 		fatherContainer = dynamic_cast<CGroupContainer *>(CWidgetManager::getInstance()->getElementFromId(desc.FatherContainer));

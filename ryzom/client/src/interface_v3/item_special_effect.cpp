@@ -42,7 +42,7 @@ CItemSpecialEffectHelper::CItemSpecialEffectHelper()
 CItemSpecialEffectHelper* CItemSpecialEffectHelper::getInstance()
 {
 	// Singleton
-	static CItemSpecialEffectHelper* instance = nullptr;
+	static CItemSpecialEffectHelper* instance = NULL;
 	if (instance == nullptr)
 		instance = new CItemSpecialEffectHelper;
 	return instance;

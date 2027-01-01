@@ -250,7 +250,7 @@ bool CMeshDelta::decodeBitArray(uint16 id, IStorageObject *obj, SBitArray &out)
 {
 	const CStorageContainer *cont = dynamic_cast<const CStorageContainer *>(obj);
 	if (!cont) return false;
-	const CStorageRaw *bitsRaw = nullptr;
+	const CStorageRaw *bitsRaw = NULL;
 	for (CStorageContainer::TStorageObjectConstIt it = cont->chunks().begin(); it != cont->chunks().end(); ++it)
 	{
 		if (it->first != PMB_MD_BIT_ARRAY_CHUNK_ID) return false;
@@ -284,7 +284,7 @@ bool CMeshDelta::decode(IStorageObject *localModData)
 	CStorageContainer *c2512 = dynamic_cast<CStorageContainer *>(localModData);
 	if (!c2512) return false;
 
-	CStorageContainer *c4000 = nullptr;
+	CStorageContainer *c4000 = NULL;
 	for (CStorageContainer::TStorageObjectConstIt it = c2512->chunks().begin(); it != c2512->chunks().end(); ++it)
 	{
 		noteChunk(m_LocalDataChildren, it->first, it->second);
@@ -378,7 +378,7 @@ bool CMeshDelta::selfTestReencode(std::string &err) const
 		if (seg.kind <= 4 || (seg.kind >= 7 && seg.kind <= 11))
 		{
 			uint stride = 0;
-			const uint8 *rows = nullptr;
+			const uint8 *rows = NULL;
 			switch (seg.kind)
 			{
 			case 0: stride = 16; rows = seg.Rows ? (const uint8 *)&m_Moves[seg.Row0] : nullptr; break;

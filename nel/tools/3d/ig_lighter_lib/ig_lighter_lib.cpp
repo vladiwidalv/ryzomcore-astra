@@ -252,7 +252,7 @@ void	CIgLighterLib::lightIg(CInstanceLighter &instanceLighter,
 
 	// Setup a CIGSurfaceLightBuild if needed.
 	//=======
-	CIGSurfaceLightBuild	*igSurfaceLightBuild = nullptr;
+	CIGSurfaceLightBuild	*igSurfaceLightBuild = NULL;
 	CGlobalRetriever		*globalRetriever= slInfo.GlobalRetriever;
 	CRetrieverBank			*retrieverBank= slInfo.RetrieverBank;
 	float	cellSurfaceLightSize= slInfo.CellSurfaceLightSize;

@@ -535,7 +535,7 @@ static bool psShapeBBoxVerts(INode &node, CSceneClass *obj, SNodeTMCache &tmCach
 		return false;
 	}
 
-	NL3D::CParticleSystemShape *pss = nullptr;
+	NL3D::CParticleSystemShape *pss = NULL;
 	try
 	{
 		NLMISC::CIFile f;
@@ -1516,8 +1516,8 @@ static int exportLigoIg(CSceneClassContainer *ssc, SNodeTMCache &tmCache, const 
 // ---------------------------------------------------------------------------------------------
 // Debug dump of the per-node classification.
 
-static const char *g_dumpObjName = nullptr;
-static const char *g_dumpLightName = nullptr;
+static const char *g_dumpObjName = NULL;
+static const char *g_dumpLightName = NULL;
 static void dumpLightNode(CNodeImpl *node);
 
 static void dumpNodes(CSceneClassContainer *ssc, SNodeTMCache &tmCache)

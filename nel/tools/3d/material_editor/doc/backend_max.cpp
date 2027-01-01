@@ -1108,7 +1108,7 @@ struct SPacsExport
 	};
 	std::set<const INode *> Taken;
 	std::map<const INode *, SUnread> Unread;
-	INode *StopsOn = nullptr;
+	INode *StopsOn = NULL;
 };
 
 SPacsExport pacsExportOf(PIPELINE::MAX::CSceneClassContainer *container, MAXSCENE::ITransformGapSink *gaps)
@@ -1479,7 +1479,7 @@ void CMaxBackend::describeZones(const SZoneRun &run, std::vector<SDocZone> &zone
 	}
 	for (const MAXZONE::SPatchNode &patch : run.PatchNodes)
 	{
-		const MAXZONE::SExportedZone *zone = nullptr;
+		const MAXZONE::SExportedZone *zone = NULL;
 		for (const MAXZONE::SExportedZone &z : exported)
 			if (z.Node == patch.Node)
 				zone = &z;
@@ -2998,7 +2998,7 @@ void CMaxBackend::putAssignments(const std::map<uint32, uint32> &assignments, st
 			    toUtf8(m_Context.Path).c_str());
 			continue;
 		}
-		PIPELINE::MAX::BUILTIN::CReferenceMaker *want = nullptr;
+		PIPELINE::MAX::BUILTIN::CReferenceMaker *want = NULL;
 		if (it->second != NoStorageIndex)
 		{
 			want = it->second < container->storageObjectCount() ? dynamic_cast<PIPELINE::MAX::BUILTIN::CReferenceMaker *>(container->getByStorageIndex(it->second)) : nullptr;
@@ -5862,7 +5862,7 @@ public:
 	std::vector<std::string> TextureFolders;
 	std::map<std::string, std::string> TextureFiles;
 	std::vector<std::string> Missing;
-	const std::function<void(float)> *Progress = nullptr;
+	const std::function<void(float)> *Progress = NULL;
 
 	bool collect(NL3D::CLightmapScene &scene, std::string &error, const NLMISC::CAtomicInt *cancel, const std::function<void(float)> &progress) override
 	{

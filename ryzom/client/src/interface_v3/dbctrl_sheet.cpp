@@ -68,8 +68,8 @@ using namespace STRING_MANAGER;
 
 NLMISC::CSmartPtr<CSPhraseComAdpater> CDBCtrlSheet::_PhraseAdapter;
 
-CDBCtrlSheet *CDBCtrlSheet::_CurrSelection = nullptr;
-CDBCtrlSheet *CDBCtrlSheet::_CurrMenuSheet = nullptr;
+CDBCtrlSheet *CDBCtrlSheet::_CurrSelection = NULL;
+CDBCtrlSheet *CDBCtrlSheet::_CurrMenuSheet = NULL;
 UMaterial CDBCtrlSheet::_GuildMat;
 
 
@@ -2767,7 +2767,7 @@ void CDBCtrlSheet::drawSheet (sint32 x, sint32 y, bool draging, bool showSelecti
 			if (_UseGuildIcon)
 			{
 				sint32 guildFlagBmpId = -1;
-				CFactionSheet* guildIconSheet = nullptr;
+				CFactionSheet* guildIconSheet = NULL;
 				if (_GuildIcon!=NLMISC::CSheetId::Unknown)
 					guildIconSheet = dynamic_cast<CFactionSheet*>(SheetMngr.get(_GuildIcon));
 				if (guildIconSheet != nullptr && !guildIconSheet->Icon.empty())
@@ -2843,7 +2843,7 @@ void CDBCtrlSheet::drawSheet (sint32 x, sint32 y, bool draging, bool showSelecti
 						{
 							double dist2 = (target->pos() - UserEntity->pos()).sqrnorm();
 							CSBrickManager	*pBM= CSBrickManager::getInstance();
-							CSBrickSheet	*rootBrick = nullptr;
+							CSBrickSheet	*rootBrick = NULL;
 							if(phrase.Bricks.size())
 								rootBrick= pBM->getBrick(phrase.Bricks[0]);
 							//
@@ -3179,7 +3179,7 @@ bool CDBCtrlSheet::handleEvent (const NLGUI::CEventDescriptor &event)
 					bool dropTakes = false;
 					// get the ctrl under the drop
 					const vector<CCtrlBase*> &rCUP = CWidgetManager::getInstance()->getCtrlsUnderPointer();
-					CDBCtrlSheet *pCSdest = nullptr;
+					CDBCtrlSheet *pCSdest = NULL;
 					for (uint32 i = 0; i < rCUP.size(); ++i)
 					{
 						CCtrlBase *pCB = rCUP[i];
@@ -3264,8 +3264,8 @@ bool CDBCtrlSheet::handleEvent (const NLGUI::CEventDescriptor &event)
 					{
 						// get the list under the drop
 						const vector<CInterfaceGroup*> &rGUP = CWidgetManager::getInstance()->getGroupsUnderPointer();
-						CDBGroupListSheet *pList = nullptr;
-						CDBGroupListSheetText *pTextList = nullptr;
+						CDBGroupListSheet *pList = NULL;
+						CDBGroupListSheetText *pTextList = NULL;
 						for (uint32 i = 0; i < rGUP.size(); ++i)
 						{
 							pList = dynamic_cast<CDBGroupListSheet*>(rGUP[i]);

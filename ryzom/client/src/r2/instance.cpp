@@ -572,7 +572,7 @@ CInstance *CInstance::getParent() const
 			return _LastParent;
 		}
 	}
-	CInstance *result = nullptr;
+	CInstance *result = NULL;
 	CObject *currParent = _ObjectTable->getParent();
 	while (currParent)
 	{
@@ -747,7 +747,7 @@ CInstance *CInstance::getParentGroup()
 const CInstance *CInstance::getParentGroupLeader() const
 {
 	//H_AUTO(R2_CInstance_getParentGroupLeader)
-	const CObjectTable *props = nullptr;
+	const CObjectTable *props = NULL;
 	if (isKindOf("NpcGrpFeature"))
 	{
 		props = getObjectTable();

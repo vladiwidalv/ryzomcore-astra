@@ -212,7 +212,7 @@ bool grab(CWnd *window, const std::string &fileName, FILE *report)
 	info.bmiHeader.biPlanes = 1;
 	info.bmiHeader.biBitCount = 32;
 	info.bmiHeader.biCompression = BI_RGB;
-	void *bits = nullptr;
+	void *bits = NULL;
 	HBITMAP section = ::CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
 	bool saved = false;
 	if (section && bits)

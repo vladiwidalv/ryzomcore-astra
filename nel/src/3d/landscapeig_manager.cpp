@@ -139,7 +139,7 @@ void	CLandscapeIGManager::initIG(UScene *scene, const std::string &igDesc, UDriv
 									{
 										// Shape present ?
 										CShapeBank *shapeBank = _scene.getShapeBank();
-										IShape *shape = nullptr;
+										IShape *shape = NULL;
 										if (shapeBank->getPresentState (shapeName) == CShapeBank::NotPresent)
 											shapeBank->load (shapeName);
 										if (shapeBank->getPresentState (shapeName) == CShapeBank::Present)
@@ -325,7 +325,7 @@ void	CLandscapeIGManager::reset()
 		CScene &_scene = static_cast<CSceneUser*>(_Scene)->getScene();
 		CSmartPtr<IShape> *smartPtr = (CSmartPtr<IShape> *)(ite->second);
 		IShape *shapeToRelease = *smartPtr;
-		*smartPtr = nullptr;
+		*smartPtr = NULL;
 		_scene.getShapeBank()->release(shapeToRelease);
 		delete smartPtr;
 

@@ -49,7 +49,7 @@ namespace NLMISC
 #ifdef USE_JPEG
 
 // the stream and buffer of writeJPG (readJPG has its own, see CJPGSource)
-static NLMISC::IStream *JPGStream = nullptr;
+static NLMISC::IStream *JPGStream = NULL;
 static const uint32 JPGBufferSize = 4096;
 static char JPGBuffer[JPGBufferSize];
 

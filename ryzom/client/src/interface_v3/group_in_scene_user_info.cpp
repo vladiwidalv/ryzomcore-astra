@@ -43,9 +43,9 @@ using namespace NLMISC;
 extern CEntityManager EntitiesMngr;
 
 uint CGroupInSceneUserInfo::_BatLength = 0;
-CCDBNodeLeaf *CGroupInSceneUserInfo::_Value = nullptr;
-CCDBNodeLeaf *CGroupInSceneUserInfo::_ValueBegin = nullptr;
-CCDBNodeLeaf *CGroupInSceneUserInfo::_ValueEnd = nullptr;
+CCDBNodeLeaf *CGroupInSceneUserInfo::_Value = NULL;
+CCDBNodeLeaf *CGroupInSceneUserInfo::_ValueBegin = NULL;
+CCDBNodeLeaf *CGroupInSceneUserInfo::_ValueEnd = NULL;
 NLMISC::CRefPtr<NLMISC::CCDBNodeLeaf> CGroupInSceneUserInfo::_GuildIconLeaf[256];
 
 // ***************************************************************************
@@ -1226,7 +1226,7 @@ void CGroupInSceneUserInfo::updateDynamicData ()
 // ***************************************************************************
 CGroupInSceneUserInfo *CGroupInSceneUserInfo::newGroupInScene(const std::string &templateName, const std::string &id)
 {
-	CInterfaceGroup *groupInfo = nullptr;
+	CInterfaceGroup *groupInfo = NULL;
 	CInterfaceManager *im = CInterfaceManager::getInstance();
 	static volatile bool bypass = false;
 	if (R2::getEditor().getMode() == R2::CEditor::EditionMode && !bypass)

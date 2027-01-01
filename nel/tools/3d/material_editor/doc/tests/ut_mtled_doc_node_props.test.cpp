@@ -3150,7 +3150,7 @@ bool secondLevelPositions(NL3D::IShape *shape, std::vector<NLMISC::CVector> &pos
 	NL3D::CMeshMultiLod *multiLod = dynamic_cast<NL3D::CMeshMultiLod *>(shape);
 	bool coarse = false;
 	const NL3D::IMeshGeom *level = multiLod && multiLod->getNumSlotMesh() > 1 ? multiLod->getSlotMesh(1, coarse) : nullptr;
-	const NL3D::CVertexBuffer *vb = nullptr;
+	const NL3D::CVertexBuffer *vb = NULL;
 	if (const NL3D::CMeshGeom *geom = dynamic_cast<const NL3D::CMeshGeom *>(level))
 		vb = &geom->getVertexBuffer();
 	else if (const NL3D::CMeshMRMGeom *mrm = dynamic_cast<const NL3D::CMeshMRMGeom *>(level))

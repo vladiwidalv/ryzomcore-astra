@@ -179,7 +179,7 @@ void CProjectileManager::update()
 	{
 		if (it->LetProjectileStickedOnTarget)
 		{
-			CCharacterCL  *target = nullptr;
+			CCharacterCL  *target = NULL;
 			if (it->Target.Slot != CLFECOMMON::INVALID_SLOT)
 			{
 				target = dynamic_cast<CCharacterCL *>(EntitiesMngr.entity(it->Target.Slot));

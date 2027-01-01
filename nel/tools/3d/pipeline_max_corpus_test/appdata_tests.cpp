@@ -757,7 +757,7 @@ CNodeImpl *cloneNode(CScene &scene, const std::vector<TBytes> &raw, const std::v
 	std::map<uint32, uint32> indexMap;
 	uint32 next = (uint32)o.size() - 1;
 	for (std::set<uint32>::const_iterator it = set.begin(); it != set.end(); ++it) indexMap[*it] = next++;
-	CNodeImpl *result = nullptr;
+	CNodeImpl *result = NULL;
 	copied = 0;
 	for (std::set<uint32>::const_iterator it = set.begin(); it != set.end(); ++it)
 	{

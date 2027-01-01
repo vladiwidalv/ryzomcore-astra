@@ -46,7 +46,7 @@ using namespace STRING_MANAGER;
 sint FAME_MIN_DBVALUE  = -100;
 sint FAME_MAX_DBVALUE  = 100;
 
-CSkillManager* CSkillManager::_Instance = nullptr;
+CSkillManager* CSkillManager::_Instance = NULL;
 
 extern CUserEntity	*UserEntity;
 

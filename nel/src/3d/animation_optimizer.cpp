@@ -144,7 +144,7 @@ ITrack		*CAnimationOptimizer::cloneTrack(const ITrack	*trackIn)
 
 	// read from the stream.
 	memStream.invert();
-	ITrack	*ret = nullptr;
+	ITrack	*ret = NULL;
 	memStream.serialPolyPtr(ret);
 
 	return ret;

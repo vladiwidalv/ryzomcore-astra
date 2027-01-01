@@ -33,7 +33,7 @@ CFloraSheet::CFloraSheet()
 // ***************************************************************************************************
 void CFloraSheet::build(const NLGEORGES::UFormElm &item)
 {
-	const UFormElm *plantArray = nullptr;
+	const UFormElm *plantArray = NULL;
 	if (item.getNodeByName(&plantArray, "Plants") && plantArray)
 	{
 		uint numPlants;
@@ -41,7 +41,7 @@ void CFloraSheet::build(const NLGEORGES::UFormElm &item)
 		_Plants.reserve(numPlants);
 		for(uint k = 0; k < numPlants; ++k)
 		{
-			const UFormElm *subNode = nullptr;
+			const UFormElm *subNode = NULL;
 			if (plantArray->getArrayNode(&subNode, k) && subNode)
 			{
 				CPlantInfo pi;

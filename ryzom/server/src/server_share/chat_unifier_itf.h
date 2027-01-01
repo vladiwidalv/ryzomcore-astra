@@ -271,7 +271,7 @@ namespace CHATUNI
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CChatUnifierSkel::TInterceptor *interceptor = nullptr;
+				CChatUnifierSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -414,7 +414,7 @@ namespace CHATUNI
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CChatUnifierClientSkel::TInterceptor *interceptor = nullptr;
+				CChatUnifierClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

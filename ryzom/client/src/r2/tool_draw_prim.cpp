@@ -500,7 +500,7 @@ void CToolDrawPrim::commit()
 	_Points.resize(_NumPoints);
 	if (_Points.empty()) return;
 	// send network command to create a new road
-	CObject *desc = nullptr;
+	CObject *desc = NULL;
 	if (!_Extending)
 	{
 		getDMC().newAction(NLMISC::CI18N::get(_PrimType == Road ? "uiR2EDCreateRouteAction" : "uiR2EDCreateZoneAction"));
@@ -517,7 +517,7 @@ void CToolDrawPrim::commit()
 	}
 	if (desc || _Extending)
 	{
-		CObject *points = nullptr;
+		CObject *points = NULL;
 		if (!_Extending)
 		{
 			std::string instanceId = getString(desc, "InstanceId");

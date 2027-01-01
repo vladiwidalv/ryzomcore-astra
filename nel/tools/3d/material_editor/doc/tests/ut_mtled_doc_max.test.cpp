@@ -959,7 +959,7 @@ TEST_F(CUTMtledDocMaxCorpus, TheGapsOfTheTransformsTheEditorReadsAreMessagesOfTh
 		PIPELINE::MAX::CMaxDocument file;
 		std::string err;
 		ASSERT_TRUE(file.load(m_Graphics + animation, err)) << err;
-		PIPELINE::MAX::BUILTIN::CNodeImpl *tape = nullptr, *bone = nullptr;
+		PIPELINE::MAX::BUILTIN::CNodeImpl *tape = nullptr, *bone = NULL;
 		PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 		for (uint32 i = 0; i < container->storageObjectCount(); ++i)
 		{
@@ -1129,7 +1129,7 @@ TEST_F(CUTMtledDocMaxCorpus, TheBonesAreThoseOfTheSkeletonExport)
 		PIPELINE::MAX::CMaxDocument file;
 		std::string err;
 		ASSERT_TRUE(file.load(m_Graphics + skeleton, err)) << err;
-		PIPELINE::MAX::BUILTIN::CNodeImpl *root = nullptr;
+		PIPELINE::MAX::BUILTIN::CNodeImpl *root = NULL;
 		PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 		for (uint32 i = 0; i < container->storageObjectCount() && !root; ++i)
 		{
@@ -1310,7 +1310,7 @@ TEST_F(CUTMtledDocMaxCorpus, TheInstancesAreThoseOfTheInstanceGroupExport)
 		PIPELINE::MAX::CMaxDocument file;
 		std::string err;
 		ASSERT_TRUE(file.load(m_Graphics + room, err)) << err;
-		PIPELINE::MAX::BUILTIN::CNelParticleSystem *system = nullptr;
+		PIPELINE::MAX::BUILTIN::CNelParticleSystem *system = NULL;
 		PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 		for (uint32 i = 0; i < container->storageObjectCount() && !system; ++i)
 			system = dynamic_cast<PIPELINE::MAX::BUILTIN::CNelParticleSystem *>(container->getByStorageIndex(i));
@@ -1322,7 +1322,7 @@ TEST_F(CUTMtledDocMaxCorpus, TheInstancesAreThoseOfTheInstanceGroupExport)
 	ASSERT_TRUE(doc && doc->isLoaded()) << (doc ? doc->lastMessage().toStdString() : std::string());
 	backend = dynamic_cast<const CMaxBackend *>(doc->backend());
 	ASSERT_TRUE(backend);
-	const SSceneNode *system = nullptr;
+	const SSceneNode *system = NULL;
 	for (TSceneNodeId id : doc->sceneNodeIds())
 		if (doc->sceneNode(id)->Helpers & SceneHelperParticles)
 			system = doc->sceneNode(id);
@@ -1468,7 +1468,7 @@ TEST_F(CUTMtledDocMaxCorpus, AParticleSystemNotFoundOrNotLoadedIsAProblemOfItsNo
 			PIPELINE::MAX::CMaxDocument file;
 			std::string err;
 			ASSERT_TRUE(file.load(m_Graphics + table, err)) << err;
-			PIPELINE::MAX::BUILTIN::CNelParticleSystem *object = nullptr;
+			PIPELINE::MAX::BUILTIN::CNelParticleSystem *object = NULL;
 			PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 			for (uint32 i = 0; i < container->storageObjectCount() && !object; ++i)
 				object = dynamic_cast<PIPELINE::MAX::BUILTIN::CNelParticleSystem *>(container->getByStorageIndex(i));
@@ -1614,7 +1614,7 @@ TEST_F(CUTMtledDocMaxCorpus, WhatANodeSaysOfItsParticleSystemFollowsTheSystem)
 		PIPELINE::MAX::CMaxDocument file;
 		std::string err;
 		ASSERT_TRUE(file.load(m_Graphics + table, err)) << err;
-		PIPELINE::MAX::BUILTIN::CNelParticleSystem *object = nullptr;
+		PIPELINE::MAX::BUILTIN::CNelParticleSystem *object = NULL;
 		PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 		for (uint32 i = 0; i < container->storageObjectCount() && !object; ++i)
 			object = dynamic_cast<PIPELINE::MAX::BUILTIN::CNelParticleSystem *>(container->getByStorageIndex(i));
@@ -1708,7 +1708,7 @@ bool tableProject(const std::string &graphics, const CScratchProject &project, c
 	PIPELINE::MAX::CMaxDocument file;
 	if (!file.load(graphics + "stuff/fyros/decors/constructions/fy_acc_table_b.max", err))
 		return false;
-	PIPELINE::MAX::BUILTIN::CNelParticleSystem *object = nullptr;
+	PIPELINE::MAX::BUILTIN::CNelParticleSystem *object = NULL;
 	PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 	for (uint32 i = 0; i < container->storageObjectCount() && !object; ++i)
 		object = dynamic_cast<PIPELINE::MAX::BUILTIN::CNelParticleSystem *>(container->getByStorageIndex(i));
@@ -2009,7 +2009,7 @@ TEST_F(CUTMtledDocMaxCorpus, APacsPrimitiveTheExportCannotReadSaysWhy)
 	// the copy
 	CDocument *doc = session.open(QString::fromStdString(copy), OpenBlocking);
 	ASSERT_TRUE(doc && doc->isLoaded()) << (doc ? doc->lastMessage().toStdString() : std::string());
-	const SSceneNode *unread = nullptr;
+	const SSceneNode *unread = NULL;
 	uint others = 0;
 	for (TSceneNodeId id : doc->sceneNodeIds())
 	{
@@ -2493,7 +2493,7 @@ TEST_F(CUTMtledDocMaxCorpus, ABooleanObjectIsAnErrorOfItsNodeWithTheRemedy)
 		PIPELINE::MAX::CMaxDocument file;
 		std::string err;
 		ASSERT_TRUE(file.load(flag, err)) << err;
-		CNodeImpl *box = nullptr;
+		CNodeImpl *box = NULL;
 		PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 		for (uint32 i = 0; i < container->storageObjectCount() && !box; ++i)
 			box = dynamic_cast<CNodeImpl *>(container->getByStorageIndex(i));
@@ -2540,7 +2540,7 @@ TEST_F(CUTMtledDocMaxCorpus, ABooleanObjectIsAnErrorOfItsNodeWithTheRemedy)
 		              .toStdString(),
 		    said[0].Text.toStdString());
 		// the Export line of a node of the shape export: the object by its name in a few words, the remedy behind it
-		const SSceneNode *node = nullptr;
+		const SSceneNode *node = NULL;
 		for (TSceneNodeId id : doc->sceneNodeIds())
 			node = doc->sceneNode(id)->Name == c.Node ? doc->sceneNode(id) : node;
 		ASSERT_TRUE(node);
@@ -3040,7 +3040,7 @@ TEST(CUTMtledDocMax, AMaterialNotReadAtTheTimeOfTheFileIsNotShown)
 	ASSERT_TRUE(project.initSession(session));
 	CDocument *doc = session.open(QString::fromStdString(copy), OpenBlocking);
 	ASSERT_TRUE(doc && doc->isLoaded()) << (doc ? doc->lastMessage().toStdString() : std::string());
-	const CMaterialNode *keyed = nullptr, *onOff = nullptr;
+	const CMaterialNode *keyed = nullptr, *onOff = NULL;
 	for (TNodeId id : doc->nodeIds())
 	{
 		if (doc->node(id)->name() == "nel_keyed")
@@ -3092,7 +3092,7 @@ TEST(CUTMtledDocMax, TheInstanceMarkerOfAFileSavedAwayFromTick0IsAtTick0)
 	PIPELINE::MAX::CMaxDocument file;
 	std::string err;
 	ASSERT_TRUE(file.load(std::string(NEL_REPO_SOURCE) + "nel/tools/3d/pipeline_max/test_scene/keyed_default_50.max", err, false)) << err;
-	PIPELINE::MAX::BUILTIN::CNodeImpl *box = nullptr;
+	PIPELINE::MAX::BUILTIN::CNodeImpl *box = NULL;
 	PIPELINE::MAX::CSceneClassContainer *container = file.scene()->container();
 	for (uint32 i = 0; i < container->storageObjectCount(); ++i)
 	{

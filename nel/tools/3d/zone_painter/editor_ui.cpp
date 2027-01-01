@@ -82,7 +82,7 @@ namespace ZPUI {
 const char *CEditorUI::MASTER_GROUP = "ui:zp";
 
 // Process-wide bridge (runViewer installs; action handlers call through it)
-static SPaintUIBridge *s_Bridge = nullptr;
+static SPaintUIBridge *s_Bridge = NULL;
 
 void setPaintUIBridge(SPaintUIBridge *bridge) { s_Bridge = bridge; }
 SPaintUIBridge *getPaintUIBridge() { return s_Bridge; }
@@ -1577,7 +1577,7 @@ static CInterfaceGroup *spawnPaletteCell(CInterfaceGroup *parent,
 	if (!parent || !templateName)
 		return nullptr;
 	IParser *parser = CWidgetManager::getInstance()->getParser();
-	CInterfaceGroup *g = nullptr;
+	CInterfaceGroup *g = NULL;
 	if (!params.empty())
 		g = parser->createGroupInstance(templateName, parent->getId(),
 		                                &params[0], (uint)params.size());

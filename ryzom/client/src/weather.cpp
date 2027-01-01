@@ -49,7 +49,7 @@ H_AUTO_DECL(RZ_Weather)
 CLightCycle		   WorldLightCycle;
 CLightCycleManager LightCycleManager;
 CWeatherManagerClient    WeatherManager;
-CWeatherFunctionParamsSheet  *WeatherFunctionParams = nullptr;
+CWeatherFunctionParamsSheet  *WeatherFunctionParams = NULL;
 
 float               ManualWeatherValue = 0.f;
 EGSPD::CSeason::TSeason	ManualSeasonValue = EGSPD::CSeason::Spring;

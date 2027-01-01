@@ -63,7 +63,7 @@ static const char *entryTypeToStr(CBarManager::TEntryType et)
 
 
 // ***************************************************************************
-CBarManager		*CBarManager::_Instance = nullptr;
+CBarManager		*CBarManager::_Instance = NULL;
 
 
 // ***************************************************************************

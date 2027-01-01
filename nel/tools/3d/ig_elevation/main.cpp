@@ -134,7 +134,7 @@ struct CZoneLimits
 // ---------------------------------------------------------------------------
 CZoneRegion *loadLand (const string &filename)
 {
-	CZoneRegion *ZoneRegion = nullptr;
+	CZoneRegion *ZoneRegion = NULL;
 	try
 	{
 		CIFile fileIn;
@@ -314,7 +314,7 @@ int main(int nNbArg, char**ppArgs)
 	}
 
 	// Load the 2 height maps
-	CBitmap *HeightMap1 = nullptr;
+	CBitmap *HeightMap1 = NULL;
 	if (!options.HeightMapFile1.empty())
 	{
 		HeightMap1 = new CBitmap;
@@ -339,7 +339,7 @@ int main(int nNbArg, char**ppArgs)
 			HeightMap1 = nullptr;
 		}
 	}
-	CBitmap *HeightMap2 = nullptr;
+	CBitmap *HeightMap2 = NULL;
 	if (!options.HeightMapFile2.empty())
 	{
 		HeightMap2 = new CBitmap;

@@ -262,7 +262,7 @@ bool flagsOf(const CSceneClass *material, uint32 &flags)
 	const CStorageContainer::TStorageObjectContainer &orphans = material->orphanedChunks();
 	for (CStorageContainer::TStorageObjectConstIt it = orphans.begin(); it != orphans.end(); ++it)
 	{
-		const CStorageRaw *raw = nullptr;
+		const CStorageRaw *raw = NULL;
 		if (it->first == 0x4003) raw = dynamic_cast<const CStorageRaw *>(it->second);
 		else if (it->first == 0x4000)
 		{
@@ -302,7 +302,7 @@ std::string basicValuesDiffer(const CNelMaterial *nel, const SScriptClassDef &de
 	};
 	for (size_t v = 0; v < sizeof(values) / sizeof(values[0]); ++v)
 	{
-		CParamBlock2 *to = nullptr;
+		CParamBlock2 *to = NULL;
 		uint16 toId = 0;
 		std::string err;
 		if (!nel->findParam(def, values[v].Name, to, toId, err)) return std::string(values[v].Name) + ": " + err;
@@ -690,7 +690,7 @@ int convertTest(const std::string &maxFile, bool verbose)
 				if (!fail.empty()) break;
 				// its first texture is the Diffuse map of the Standard material, the same object
 				bool enabled = false;
-				CSceneClass *diffuse = nullptr;
+				CSceneClass *diffuse = NULL;
 				CStdMat2::mapOf(standard, CStdMat2::MapDiffuse, enabled, diffuse);
 				if (nel->texture(def2, 0, what) != diffuse) fail = "the first texture of the written material is not the Diffuse map of its Standard material";
 				// every holder holds it

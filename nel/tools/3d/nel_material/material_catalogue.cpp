@@ -802,7 +802,7 @@ bool firstMiss(std::set<uint> &missed, uint id)
 	NLMISC::CAutoMutex<NLMISC::CMutex> lock(s_CatalogueMutex);
 	return missed.insert(id).second;
 }
-const CCatalogue *s_Catalogue = nullptr;
+const CCatalogue *s_Catalogue = NULL;
 
 const CCatalogue &catalogue()
 {

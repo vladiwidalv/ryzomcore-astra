@@ -28,7 +28,7 @@
 namespace NL3D
 {
 
-CParticleSystemManager::TManagerList *CParticleSystemManager::ManagerList = nullptr;
+CParticleSystemManager::TManagerList *CParticleSystemManager::ManagerList = NULL;
 
 CParticleSystemManager::TManagerList     &CParticleSystemManager::getManagerList()
 {

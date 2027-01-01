@@ -99,7 +99,7 @@ static const char* NegFiltersNames[] =
 TUnifiedCallbackItem EmptyCallbackArray[1] = { { "", nullptr } };
 
 // class static member
-IService	*IService::_Instance = nullptr;
+IService	*IService::_Instance = NULL;
 
 static sint ExitSignalAsked = 0;
 
@@ -528,7 +528,7 @@ void IService::setArgs(int argc, const wchar_t **argv)
 
 void cbLogFilter (CConfigFile::CVar &var)
 {
-	CLog *log = nullptr;
+	CLog *log = NULL;
 	if (var.Name == "NegFiltersDebug")
 	{
 		log = DebugLog;
@@ -587,9 +587,9 @@ void cbExecuteCommands (CConfigFile::CVar &var)
 sint IService::main (const char *serviceShortName, const char *serviceLongName, uint16 servicePort, const char *configDir, const char *logDir, const char *compilationDate)
 {
 	bool userInitCalled = false;
-	CConfigFile::CVar *var = nullptr;
+	CConfigFile::CVar *var = NULL;
 
-	IThread *timeoutThread = nullptr;
+	IThread *timeoutThread = NULL;
 
 	// a short name service can't be a number
 	uint tmp;

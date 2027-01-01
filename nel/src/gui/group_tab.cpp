@@ -164,7 +164,7 @@ namespace NLGUI
 					break;
 
 				// find the associated group
-				CInterfaceGroup	*pGroup = nullptr;
+				CInterfaceGroup	*pGroup = NULL;
 				CInterfaceGroup	*pFather = this;
 
 				while ((pGroup == nullptr) && (pFather != nullptr))
@@ -214,7 +214,7 @@ namespace NLGUI
 			updateCoords();
 
 			uint count=0;
-			CCtrlTabButton* lastTab = nullptr;
+			CCtrlTabButton* lastTab = NULL;
 			for(sint i=0;i<(sint)buttons.size();i++)
 			{
 				if(i==index)
@@ -352,7 +352,7 @@ namespace NLGUI
 		updateCoords();
 
 		uint count=0;
-		CCtrlTabButton* lastTab = nullptr;
+		CCtrlTabButton* lastTab = NULL;
 		for(sint i=0;i<(sint)buttons.size();i++)
 		{
 			if(i!=index)

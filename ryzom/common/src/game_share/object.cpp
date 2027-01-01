@@ -70,7 +70,7 @@ private:
 #endif
 
 //CObjectFactory *CObjectSerializer::Factory = NULL;
-CObjectFactory *CObjectSerializerClient::_ClientObjecFactory = nullptr;
+CObjectFactory *CObjectSerializerClient::_ClientObjecFactory = NULL;
 
 // a scenario that is loaded from its text form can be sent, and one that was received can be saved and loaded
 nlctassert(CObjectSerializer::MaxDepth == CScenarioTextParser::MaxDepth);
@@ -1716,7 +1716,7 @@ sint32 CObjectFactory::getMaxId(const std::string& eid) const
 CObject* CObjectFactory::newComponent(const std::string & type)
 {
 	//H_AUTO(R2_CObjectFactory_newComponent)
-	CObject* ret = nullptr;
+	CObject* ret = NULL;
 	ret = newBasic(type);
 	if (ret) return ret;
 	ret = newAvanced(type);
@@ -2745,7 +2745,7 @@ public:
 			for (uint32 first = 0, last = (uint32)_NeededProp.size(); first != last ; ++first)
 			{
 				//_NeededProp[first] => Property key ()
-				CObject* value = nullptr;
+				CObject* value = NULL;
 				onSerial(stream, _NeededProp[first], value, serializer);
 				addNeeded(table, first, value, serializer);
 			}
@@ -2759,7 +2759,7 @@ public:
 			uint first(0), last(optionalSize);
 			for ( ; first != last ; ++first)
 			{
-				CObject* value = nullptr;
+				CObject* value = NULL;
 				uint8 keyIndex = readOptionalKey(stream);
 				onSerial(stream, _OptionalProp[keyIndex], value, serializer);
 				CObjectSerializerImpl::addReadValue(table, _OptionalProp[keyIndex], value, serializer);
@@ -2774,7 +2774,7 @@ public:
 			uint first(0), last(arrayValuesSize);
 			for ( ; first != last ; ++first)
 			{
-				CObject* value = nullptr;
+				CObject* value = NULL;
 				onSerial(stream, s_NoKey, value, serializer);
 				CObjectSerializerImpl::addReadValue(table, s_NoKey, value, serializer);
 			}
@@ -2844,7 +2844,7 @@ private:
 	{
 		std::string key;
 		stream.serial(key);
-		CObject* value=nullptr;
+		CObject* value=NULL;
 		// As the writer does, whatever the key: onSerial would read a property that has a form of its own in
 		// another class (the "InstanceId" of a run time class) in a form it was not written in.
 		CObjectSerializerImpl::getInstance().serialImpl(stream, value, serializer);
@@ -3458,7 +3458,7 @@ void CObjectSerializerImpl::readTree(NLMISC::IStream &stream, CObject *&data, CO
 	// a stream without a header is in the first version
 	serializer->setVersion(0);
 
-	CObject *tree = nullptr;
+	CObject *tree = NULL;
 	serialImpl(stream, tree, serializer, true);
 	data = tree;
 
@@ -3689,7 +3689,7 @@ void CObjectSerializerImpl::readTable(NLMISC::IStream &stream, CObject *&data, C
 	CReadHold table(newTable(serializer->Factory));
 	for (uint32 first = 0 ; first != size; ++first)
 	{
-		CObject* value=nullptr;
+		CObject* value=NULL;
 		readTableEntry(stream, table.get(), value, serializer);
 	}
 	data = table.release();
@@ -4011,7 +4011,7 @@ void CObjectSerializer::serial(NLMISC::IStream& stream)
 		stream.serial(compressed);
 		if (!compressed)
 		{
-			CObject* rawData = nullptr;
+			CObject* rawData = NULL;
 			CObjectSerializerImpl::getInstance().readTree(stream, rawData, this);
 			_Data = rawData;
 		}
@@ -4239,7 +4239,7 @@ void CObjectSerializer::uncompressImpl()
 
 		try
 		{
-			CObject* rawData = nullptr;
+			CObject* rawData = NULL;
 			CObjectSerializerImpl::getInstance().readTree(buffer, rawData, this);
 			_Data = rawData;
 		}

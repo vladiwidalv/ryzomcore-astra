@@ -74,7 +74,7 @@ CBackupServiceInterface& getGlobalBsi() { return CBackupInterfaceSingleton::getI
 
 CBackupInterfaceSingleton* CBackupInterfaceSingleton::getInstance()
 {
-	static CBackupInterfaceSingleton* instance = nullptr;
+	static CBackupInterfaceSingleton* instance = NULL;
 	if (instance == nullptr)
 		instance= new CBackupInterfaceSingleton;
 	return instance;

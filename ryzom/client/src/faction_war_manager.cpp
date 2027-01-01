@@ -33,7 +33,7 @@ using namespace std;
 ////////////
 // METHOD //
 ////////////
-CFactionWarManager * CFactionWarManager::_Instance = nullptr;
+CFactionWarManager * CFactionWarManager::_Instance = NULL;
 
 
 //----------------------------------------------------------------------------

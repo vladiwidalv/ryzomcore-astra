@@ -193,7 +193,7 @@ bool CCommandLineEdit::suggestion(std::vector<SCommand> &candidates, int &index,
 	}
 	// the name typed: its arguments and help
 	const std::string word = input.substr(0, space);
-	const SCommand *found = nullptr;
+	const SCommand *found = NULL;
 	for (size_t i = 0; i < registry.Commands.size() && !found; ++i)
 		if (registry.Commands[i].Name == word)
 			found = &registry.Commands[i];

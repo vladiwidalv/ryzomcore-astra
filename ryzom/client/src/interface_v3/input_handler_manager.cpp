@@ -56,7 +56,7 @@ extern CActionsManager	EditActions;
 // Hierarchical timer
 H_AUTO_DECL ( RZ_Client_Pump_Events )
 
-CInputHandlerManager* CInputHandlerManager::_Instance = nullptr;
+CInputHandlerManager* CInputHandlerManager::_Instance = NULL;
 
 
 // ***************************************************************************

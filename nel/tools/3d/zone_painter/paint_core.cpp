@@ -183,7 +183,7 @@ bool resolveGeomWriteTarget(CNodeImpl *node, uint elemIdx, EGeomElem elem,
 
 	// Topmost edit-patch modifier slot: its output is what is displayed, so the whole policy
 	// is local to it and there is no need to walk further down the stack.
-	CStorageContainer *topWrap = nullptr;
+	CStorageContainer *topWrap = NULL;
 	int guard = 8;
 	CSceneClass *walk = obj;
 	while (walk && guard-- > 0 && !topWrap)
@@ -250,7 +250,7 @@ bool resolveGeomWriteTarget(CNodeImpl *node, uint elemIdx, EGeomElem elem,
 	}
 
 	// No modifier stack: the base RklPatch PatchMesh is authoritative.
-	CRklPatchObject *rpo = nullptr;
+	CRklPatchObject *rpo = NULL;
 	CSceneClass *base = obj;
 	guard = 8;
 	while (base && guard-- > 0)

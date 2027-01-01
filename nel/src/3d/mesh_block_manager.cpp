@@ -223,7 +223,7 @@ void			CMeshBlockManager::render(CVBHeapBlock	*vbHeapBlock, IMeshGeom *meshGeom,
 
 			// If the meshGeom need to change Some VB (geomorphs...)
 			bool	needVBHeapLock= _RenderCtx.RenderThroughVBHeap && meshGeom->isActiveInstanceNeedVBFill();
-			void	*vbDst = nullptr;
+			void	*vbDst = NULL;
 			if(needVBHeapLock)
 			{
 				// Lock the VBHeap

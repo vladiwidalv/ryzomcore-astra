@@ -796,7 +796,7 @@ IVertexBufferHardGL	*CDriverGL::createVertexBufferHard(uint size, uint numVertic
 {
 	H_AUTO_OGL(CDriverGL_createVertexBufferHard)
 	// choose the VertexArrayRange of good type
-	IVertexArrayRange	*vertexArrayRange = nullptr;
+	IVertexArrayRange	*vertexArrayRange = NULL;
 	switch(vbType)
 	{
 	case CVertexBuffer::FullStream:
@@ -827,7 +827,7 @@ IVertexBufferHardGL	*CDriverGL::createVertexBufferHard(uint size, uint numVertic
 			return nullptr;
 
 		// Create a CVertexBufferHardGL
-		IVertexBufferHardGL		*vbHard = nullptr;
+		IVertexBufferHardGL		*vbHard = NULL;
 		// let the VAR create the vbhard.
 		vbHard= vertexArrayRange->createVBHardGL(size, vb);
 		// if fails

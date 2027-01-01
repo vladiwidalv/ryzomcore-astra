@@ -55,7 +55,7 @@ void CFXSheet::build(const NLGEORGES::UFormElm &item)
 {
 
 	// Trail List
-	const UFormElm *elmt = nullptr;
+	const UFormElm *elmt = NULL;
 	bool result = item.getNodeByName(&elmt, "Trail_List");
 	if(result)
 	{

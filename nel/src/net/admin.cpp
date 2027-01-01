@@ -461,8 +461,8 @@ void serviceGetView (uint32 rid, const string &rawvarpath, TAdminViewResult &ans
 	{
 		// there s an entity in the varpath, manage this case
 
-		TAdminViewVarNames *varNames=nullptr;
-		TAdminViewValues *values=nullptr;
+		TAdminViewVarNames *varNames=NULL;
+		TAdminViewValues *values=NULL;
 
 		// varpath.Destination		contains the entity number
 		// subvarpath.Destination	contains the command name

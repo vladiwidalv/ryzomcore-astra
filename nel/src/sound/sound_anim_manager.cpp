@@ -30,7 +30,7 @@ using namespace NLMISC;
 
 namespace NLSOUND {
 
-CSoundAnimManager*	CSoundAnimManager::_Instance = nullptr;
+CSoundAnimManager*	CSoundAnimManager::_Instance = NULL;
 
 // ********************************************************
 

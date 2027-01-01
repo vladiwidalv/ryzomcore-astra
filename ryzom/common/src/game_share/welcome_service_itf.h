@@ -258,7 +258,7 @@ namespace WS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CWelcomeServiceSkel::TInterceptor *interceptor = nullptr;
+				CWelcomeServiceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -376,7 +376,7 @@ namespace WS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CLoginServiceSkel::TInterceptor *interceptor = nullptr;
+				CLoginServiceSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -502,7 +502,7 @@ namespace WS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CWelcomeServiceClientSkel::TInterceptor *interceptor = nullptr;
+				CWelcomeServiceClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

@@ -399,7 +399,7 @@ TEST_F(CUTSoundAudioDecoder, vorbisReadErrorOfTheFileEndsTheStream)
 	CUTFailingStream stream;
 	fillStream(stream, ogg);
 	stream.BytesLeft = 0;
-	CAudioDecoderVorbis *decoder = nullptr;
+	CAudioDecoderVorbis *decoder = NULL;
 	ASSERT_NO_THROW(decoder = new CAudioDecoderVorbis(&stream, false));
 	EXPECT_FALSE(decoder->isFormatSupported());
 	EXPECT_TRUE(decoder->isMusicEnded());

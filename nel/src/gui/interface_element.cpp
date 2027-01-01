@@ -532,7 +532,7 @@ namespace NLGUI
 		_WReal = getW();
 		_HReal = getH();
 
-		CInterfaceElement *el = nullptr;
+		CInterfaceElement *el = NULL;
 
 		// Modif Pos
 
@@ -1471,7 +1471,7 @@ namespace NLGUI
 		CInterfaceElement *oldParentSize = _ParentSize;
 		if (_ParentPos == oldParent) _ParentPos = nullptr;
 		if (_ParentSize == oldParent) _ParentSize = nullptr;
-		CInterfaceElement *begunThisCloneWarHas = nullptr;
+		CInterfaceElement *begunThisCloneWarHas = NULL;
 		try
 		{
 			if (dupStream.isReading())
@@ -1580,7 +1580,7 @@ namespace NLGUI
 			return;
 		}
 
-		CInterfaceElement *pp = nullptr;
+		CInterfaceElement *pp = NULL;
 
 		// Check if it's a short Id
 		std::string::size_type idx = id.find( "ui:" );
@@ -1664,7 +1664,7 @@ namespace NLGUI
 			return;
 		}
 
-		CInterfaceElement *pp = nullptr;
+		CInterfaceElement *pp = NULL;
 
 		// Check if it's a short Id
 		std::string::size_type idx = id.find( "ui:" );
@@ -1846,7 +1846,7 @@ namespace NLGUI
 			setParentSize(nullptr);
 	}
 
-	CStringMapper* CStringShared::_UIStringMapper = nullptr;
+	CStringMapper* CStringShared::_UIStringMapper = NULL;
 
 
 	void CStringShared::createStringMapper()

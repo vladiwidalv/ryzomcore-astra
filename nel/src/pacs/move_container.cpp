@@ -1517,7 +1517,7 @@ void CMoveContainer::removeNCFromModifiedList (CMovePrimitive* primitive, uint8 
 	{
 		// For each changed primitives
 		CMovePrimitive *changed=_ChangedRoot[i];
-		CPrimitiveWorldImage *previous = nullptr;
+		CPrimitiveWorldImage *previous = NULL;
 		CPrimitiveWorldImage *wI=primitive->getWorldImage (worldImage);
 
 		while (changed)
@@ -1557,7 +1557,7 @@ void CMoveContainer::removeFromModifiedList (CMovePrimitive* primitive, uint8 wo
 {
 	// For each changed primitives
 	CMovePrimitive *changed=_ChangedRoot[worldImage];
-	CPrimitiveWorldImage *previous = nullptr;
+	CPrimitiveWorldImage *previous = NULL;
 	CPrimitiveWorldImage *wI=primitive->getWorldImage (worldImage);
 
 	while (changed)
@@ -1961,7 +1961,7 @@ bool CMoveContainer::evalNCPrimitiveCollision (double deltaTime, UMovePrimitive 
 		// Get the world image
 		CPrimitiveWorldImage *wI = ((CMovePrimitive*)primitive)->getWorldImage (0);
 
-		CCollisionOTInfo *firstCollision = nullptr;
+		CCollisionOTInfo *firstCollision = NULL;
 		do
 		{
 			//nlassert (beginTime < 1.0);

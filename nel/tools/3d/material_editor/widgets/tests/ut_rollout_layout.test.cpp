@@ -66,7 +66,7 @@ QString scaleName(double scale)
 /// A panel of a rollout of the fixture with its layout
 struct SPanel
 {
-	CRolloutLayout *Layout = nullptr; // before the panel: the panel's creation sets it
+	CRolloutLayout *Layout = NULL; // before the panel: the panel's creation sets it
 	std::unique_ptr<QWidget> Panel;
 
 	SPanel(const QString &title, double scale)

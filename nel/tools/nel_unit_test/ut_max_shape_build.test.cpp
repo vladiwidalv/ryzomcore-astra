@@ -457,7 +457,7 @@ TEST(CUTMaxShapeBuild, ABooleanObjectIsAnAssetErrorWithItsRemedy)
 	      "they give, and the export does not make that mesh. Collapse the object to an Editable Mesh\n";
 	PMAXLOAD::SLoadedMax lm;
 	ASSERT_TRUE(load(s_Street, lm));
-	INode *node = nullptr;
+	INode *node = NULL;
 	CSceneClassContainer *container = lm.Scene->container();
 	for (CStorageContainer::TStorageObjectConstIt it = container->chunks().begin(); it != container->chunks().end(); ++it)
 	{
@@ -896,7 +896,7 @@ TEST_F(CUTMaxShapeCorpus, ARemanenceLongerThanItsRenderDrawsIsAnErrorOfTheNode)
 		const bool longer = slices > 0 && (uint64)corners * (slices + 1) > 65536;
 		PMAXLOAD::SLoadedMax lm;
 		ASSERT_TRUE(load(m_Graphics + "sfx/meshtoparticle/fy_wea_epee1m_trail.max", lm));
-		CNodeImpl *trail = nullptr;
+		CNodeImpl *trail = NULL;
 		for (CStorageContainer::TStorageObjectConstIt it = lm.Scene->container()->chunks().begin(); it != lm.Scene->container()->chunks().end(); ++it)
 		{
 			CNodeImpl *node = dynamic_cast<CNodeImpl *>(it->second);
@@ -1082,7 +1082,7 @@ TEST_F(CUTMaxShapeCorpus, TheColorMapOfAWaterTakesEachCornerToItsCoordinates)
 	for (uint w = 0; w < 3; ++w)
 	{
 		SCOPED_TRACE(waters[w]);
-		const MAXSHAPE::SBuiltShape *built = nullptr;
+		const MAXSHAPE::SBuiltShape *built = NULL;
 		for (size_t i = 0; i < shapes.Shapes.size(); ++i)
 			if (NLMISC::toLowerAscii(shapes.Shapes[i].NodeName) == waters[w])
 				built = &shapes.Shapes[i];
@@ -1178,7 +1178,7 @@ TEST_F(CUTMaxShapeCorpus, TheColorMapMatrixOfAWaterIsMadeAsThePluginMakesIt)
 	ASSERT_TRUE(load(m_Graphics + "landscape/ligo/desert/max/zonematerial-converted-154_dz.max", lm));
 	MAXSHAPE::SSceneShapes shapes;
 	MAXSHAPE::buildSceneShapes(lm, MAXSHAPE::SSceneBuildOptions(), shapes);
-	NL3D::CWaterShape *water = nullptr;
+	NL3D::CWaterShape *water = NULL;
 	for (size_t i = 0; i < shapes.Shapes.size(); ++i)
 		if (NLMISC::toLowerAscii(shapes.Shapes[i].NodeName) == "fy_oasis_w2")
 			water = dynamic_cast<NL3D::CWaterShape *>((NL3D::IShape *)shapes.Shapes[i].Shape);
@@ -1211,7 +1211,7 @@ TEST_F(CUTMaxShapeCorpus, TheNormalsOfCornersWeldedFromTheSceneAreThoseOfThePlug
 	ASSERT_TRUE(load(m_Graphics + "stuff/fyros/agents/actors/male/fy_hom_armor01.max", lm));
 	MAXSHAPE::SSceneShapes shapes;
 	MAXSHAPE::buildSceneShapes(lm, MAXSHAPE::SSceneBuildOptions(), shapes);
-	NL3D::CMeshMRMSkinned *mesh = nullptr;
+	NL3D::CMeshMRMSkinned *mesh = NULL;
 	for (size_t i = 0; i < shapes.Shapes.size(); ++i)
 		if (NLMISC::toLowerAscii(shapes.Shapes[i].NodeName) == "fy_hom_armor01_pantabottes")
 			mesh = dynamic_cast<NL3D::CMeshMRMSkinned *>((NL3D::IShape *)shapes.Shapes[i].Shape);
@@ -1272,7 +1272,7 @@ TEST_F(CUTMaxShapeCorpus, TheSceneEnvironmentMapsAndTheSplashOfAWaterAreThoseOfI
 		ASSERT_TRUE(load(m_Graphics + c.File, lm));
 		MAXSHAPE::SSceneShapes shapes;
 		MAXSHAPE::buildSceneShapes(lm, MAXSHAPE::SSceneBuildOptions(), shapes);
-		NL3D::CWaterShape *water = nullptr;
+		NL3D::CWaterShape *water = NULL;
 		for (size_t i = 0; i < shapes.Shapes.size(); ++i)
 			if (NLMISC::toLowerAscii(shapes.Shapes[i].NodeName) == c.Node)
 				water = dynamic_cast<NL3D::CWaterShape *>((NL3D::IShape *)shapes.Shapes[i].Shape);
@@ -2342,7 +2342,7 @@ TEST_F(CUTMaxShapeCorpus, AReflectRefractTexmapIsTheCubeOfItsSixBitmaps)
 	MAXSHAPE::buildSceneShapes(lm, MAXSHAPE::SSceneBuildOptions(), shapes);
 	const std::string said = testing::internal::GetCapturedStderr();
 	EXPECT_EQ(std::string::npos, said.find("Material #25")) << said;
-	const NL3D::CMeshBase *mesh = nullptr;
+	const NL3D::CMeshBase *mesh = NULL;
 	for (size_t s = 0; s < shapes.Shapes.size(); ++s)
 		if (NLMISC::toLowerAscii(shapes.Shapes[s].NodeName) == "ge_mission_snowman01")
 			mesh = dynamic_cast<const NL3D::CMeshBase *>((NL3D::IShape *)shapes.Shapes[s].Shape);
@@ -3693,7 +3693,7 @@ TEST_F(CUTMaxShapeCorpus, ThePlacementOfAMapTheSlotAloneHoldsIsBaked)
 	ASSERT_TRUE(load(m_Graphics + CORPUS_OWN_MAP, lm));
 	MAXSHAPE::SSceneShapes all;
 	MAXSHAPE::buildSceneShapes(lm, MAXSHAPE::SSceneBuildOptions(), all);
-	INode *node = nullptr;
+	INode *node = NULL;
 	for (size_t i = 0; i < all.Shapes.size(); ++i)
 		if (NLMISC::toLowerAscii(all.Shapes[i].NodeName) == "tr_barge")
 			node = all.Shapes[i].Node;
@@ -4246,7 +4246,7 @@ bool decodeSceneLight(PMAXLOAD::SLoadedMax &lm, const std::string &lightName, co
 	MAXSHAPE::SSceneNodes nodes;
 	MAXSHAPE::collectSceneNodes(lm.Scene->container(), nodes);
 	std::map<uint32, std::string> nodeByHandle = extra;
-	PIPELINE::MAX::BUILTIN::INode *found = nullptr;
+	PIPELINE::MAX::BUILTIN::INode *found = NULL;
 	for (size_t i = 0; i < nodes.AllNodes.size(); ++i)
 	{
 		PIPELINE::MAX::BUILTIN::CNodeImpl *n = dynamic_cast<PIPELINE::MAX::BUILTIN::CNodeImpl *>(nodes.AllNodes[i]);
@@ -4382,7 +4382,7 @@ TEST_F(CUTMaxShapeCorpus, TheLightmapSceneHasEachLevelOfAMultiLodShape)
 		++multi;
 		SCOPED_TRACE(recv.NodeName);
 		EXPECT_EQ(std::string(s_LightmapMultiLodNode), recv.NodeName);
-		const MAXSHAPE::SBuiltShape *built = nullptr;
+		const MAXSHAPE::SBuiltShape *built = NULL;
 		for (size_t s = 0; s < shapes.Shapes.size(); ++s)
 		{
 			if (shapes.Shapes[s].Node && SCENELIB::nodeName(*shapes.Shapes[s].Node) == recv.NodeName)
@@ -4848,7 +4848,7 @@ TEST_F(CUTMaxShapeCorpus, TwoNodesNamedBip01AreNoRootOfASkeleton)
 	EXPECT_EQ(1966u, a);
 	EXPECT_EQ(2872u, b);
 
-	PIPELINE::MAX::BUILTIN::INode *root = nullptr;
+	PIPELINE::MAX::BUILTIN::INode *root = NULL;
 	std::string why;
 	EXPECT_EQ(PMAX_RIG::SkeletonRootSeveral, PMAX_RIG::findSkeletonRoot(ssc, root, why));
 	EXPECT_TRUE(root == nullptr);
@@ -4862,7 +4862,7 @@ TEST_F(CUTMaxShapeCorpus, OneNodeNamedBip01IsTheRootOfTheSkeleton)
 	PMAXLOAD::SLoadedMax lm;
 	ASSERT_TRUE(load(m_Graphics + CORPUS_SKINNED, lm));
 	PIPELINE::MAX::CSceneClassContainer *ssc = lm.Scene->container();
-	PIPELINE::MAX::BUILTIN::INode *root = nullptr;
+	PIPELINE::MAX::BUILTIN::INode *root = NULL;
 	std::string why;
 	ASSERT_EQ(PMAX_RIG::SkeletonRootFound, PMAX_RIG::findSkeletonRoot(ssc, root, why)) << why;
 	ASSERT_TRUE(root != nullptr);
@@ -4943,7 +4943,7 @@ TEST_F(CUTMaxShapeCorpus, TheBonesOfASkeletonUnderAnotherNodeAreBoundAtTheirWorl
 	ASSERT_TRUE(load(m_Graphics + "stuff/lod_actors/lod_fauna/tr_mo_electroalg_lod.max", lm));
 	PIPELINE::MAX::CSceneClassContainer *ssc = lm.Scene->container();
 	ASSERT_FALSE(PMAX_RIG::looksLikeBipedFile(*lm.Cd));
-	PIPELINE::MAX::BUILTIN::INode *bip01 = nullptr;
+	PIPELINE::MAX::BUILTIN::INode *bip01 = NULL;
 	std::string why;
 	ASSERT_EQ(PMAX_RIG::SkeletonRootFound, PMAX_RIG::findSkeletonRoot(ssc, bip01, why)) << why;
 	PIPELINE::MAX::BUILTIN::CNodeImpl *root = dynamic_cast<PIPELINE::MAX::BUILTIN::CNodeImpl *>(bip01);
@@ -5000,7 +5000,7 @@ TEST_F(CUTMaxShapeCorpus, TheBonesOfABipedUnderAnotherNodeAreBoundAtTheirFigure)
 	ASSERT_TRUE(load(m_Graphics + CORPUS_SKINNED, lm));
 	PIPELINE::MAX::CSceneClassContainer *ssc = lm.Scene->container();
 	ASSERT_TRUE(PMAX_RIG::looksLikeBipedFile(*lm.Cd));
-	PIPELINE::MAX::BUILTIN::INode *bip01 = nullptr;
+	PIPELINE::MAX::BUILTIN::INode *bip01 = NULL;
 	std::string why;
 	ASSERT_EQ(PMAX_RIG::SkeletonRootFound, PMAX_RIG::findSkeletonRoot(ssc, bip01, why)) << why;
 	PIPELINE::MAX::BUILTIN::CNodeImpl *root = dynamic_cast<PIPELINE::MAX::BUILTIN::CNodeImpl *>(bip01);
@@ -5041,7 +5041,7 @@ TEST_F(CUTMaxShapeCorpus, TheWalkOfTheAnimationPlacesThePartsOfTheBipedOnly)
 	PMAXLOAD::SLoadedMax lm;
 	ASSERT_TRUE(load(m_Graphics + CORPUS_SKINNED, lm));
 	PIPELINE::MAX::CSceneClassContainer *ssc = lm.Scene->container();
-	PIPELINE::MAX::BUILTIN::INode *bip01 = nullptr;
+	PIPELINE::MAX::BUILTIN::INode *bip01 = NULL;
 	std::string why;
 	ASSERT_EQ(PMAX_RIG::SkeletonRootFound, PMAX_RIG::findSkeletonRoot(ssc, bip01, why)) << why;
 	const std::vector<PMAX_RIG::Bone> all = walkedSkeleton(bip01, ssc, true);
@@ -5094,7 +5094,7 @@ TEST_F(CUTMaxShapeCorpus, ASkeletonUnderAnotherNodeIsBoundAsInItsSkeletonFile)
 	{
 		PMAXLOAD::SLoadedMax lm;
 		ASSERT_TRUE(load(m_Graphics + "stuff/lod_actors/lod_fauna/tr_mo_electroalg_lod.max", lm));
-		PIPELINE::MAX::BUILTIN::INode *bip01 = nullptr;
+		PIPELINE::MAX::BUILTIN::INode *bip01 = NULL;
 		std::string why;
 		ASSERT_EQ(PMAX_RIG::SkeletonRootFound, PMAX_RIG::findSkeletonRoot(lm.Scene->container(), bip01, why)) << why;
 		ASSERT_TRUE(bip01->parent() != lm.Scene->container()->scene()->rootNode());
@@ -5104,7 +5104,7 @@ TEST_F(CUTMaxShapeCorpus, ASkeletonUnderAnotherNodeIsBoundAsInItsSkeletonFile)
 	{
 		PMAXLOAD::SLoadedMax lm;
 		ASSERT_TRUE(load(m_Graphics + "stuff/tryker/agents/monsters/plante_carnivore/electroalg/animation/skeletons/tr_mo_electroalg.max", lm));
-		PIPELINE::MAX::BUILTIN::INode *bip01 = nullptr;
+		PIPELINE::MAX::BUILTIN::INode *bip01 = NULL;
 		std::string why;
 		ASSERT_EQ(PMAX_RIG::SkeletonRootFound, PMAX_RIG::findSkeletonRoot(lm.Scene->container(), bip01, why)) << why;
 		skel = walkedSkeleton(bip01, lm.Scene->container(), PMAX_RIG::looksLikeBipedFile(*lm.Cd));

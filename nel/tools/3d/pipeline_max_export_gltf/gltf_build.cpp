@@ -247,7 +247,7 @@ void CGltfBuilder::addAnimChannel(const std::string &animName, sint node, const 
 {
 	if (!m_Animations)
 		m_Animations = m_Root.setArray("animations");
-	CJsonValue *anim = nullptr;
+	CJsonValue *anim = NULL;
 	if (m_Animations->size())
 		anim = const_cast<CJsonValue *>(m_Animations->at(m_Animations->size() - 1));
 	if (!anim || anim->getString("name", "") != animName)

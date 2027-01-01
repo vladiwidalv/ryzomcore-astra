@@ -125,7 +125,7 @@ namespace MFS
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CMailForumNotifierSkel::TInterceptor *interceptor = nullptr;
+				CMailForumNotifierSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

@@ -938,7 +938,7 @@ namespace NLGUI
 			if (bDisplayOver)
 			{
 				// !NULL if the text over must displayed across all windows
-				CViewText	*viewTextExtend = nullptr;
+				CViewText	*viewTextExtend = NULL;
 
 				// If the line is a simple Text line (not template)
 				if(_Lines[_OverLine].Node && _Lines[_OverLine].Node->DisplayText)
@@ -1582,7 +1582,7 @@ namespace NLGUI
 	// ***************************************************************************
 	bool	CGroupTree::selectNodeById(const std::string &nodeId, bool triggerAH)
 	{
-		SNode		*selNode = nullptr;
+		SNode		*selNode = NULL;
 
 		// Avoid infinite recurs
 		if(_AvoidSelectNodeByIdIR)

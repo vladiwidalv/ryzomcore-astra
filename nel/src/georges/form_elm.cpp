@@ -366,7 +366,7 @@ CForm *CFormElm::getForm () const
 
 bool CFormElm::getNodeByName (UFormElm **result, const std::string &name, TWhereIsNode *where, bool verbose, uint32 round)
 {
-	const UFormElm *resultConst = nullptr;
+	const UFormElm *resultConst = NULL;
 	if (((const UFormElm*)this)->getNodeByName (&resultConst, name, where, verbose, round))
 	{
 		*result = const_cast<UFormElm*> (resultConst);
@@ -607,8 +607,8 @@ bool CFormElm::createNodeByName (const std::string &name, const CFormDfn **paren
 {
 	*parentDfn = ParentDfn;
 	indexDfn = ParentIndex;
-	*nodeDfn = nullptr;
-	*nodeType = nullptr;
+	*nodeDfn = NULL;
+	*nodeType = NULL;
 	*node = this;
 	bool parentVDfnArray;
 	return getInternalNodeByName (Form, name, parentDfn, indexDfn, nodeDfn, nodeType, node, type, array, Create, created, parentVDfnArray, true, NLGEORGES_FIRST_ROUND);
@@ -623,8 +623,8 @@ bool CFormElm::deleteNodeByName (const std::string &name, const CFormDfn **paren
 {
 	*parentDfn = ParentDfn;
 	indexDfn = ParentIndex;
-	*nodeDfn = nullptr;
-	*nodeType = nullptr;
+	*nodeDfn = NULL;
+	*nodeType = NULL;
 	*node = this;
 	bool created;
 	bool parentVDfnArray;
@@ -640,8 +640,8 @@ bool CFormElm::getNodeByName (const std::string &name, const CFormDfn **parentDf
 {
 	*parentDfn = ParentDfn;
 	indexDfn = ParentIndex;
-	*nodeDfn = nullptr;
-	*nodeType = nullptr;
+	*nodeDfn = NULL;
+	*nodeType = NULL;
 	*node = (CFormElm*)this;
 	bool created;
 	return getInternalNodeByName (Form, name, parentDfn, indexDfn, nodeDfn, nodeType, node, type, array, Return, created, parentVDfnArray, verbose, round);
@@ -657,8 +657,8 @@ bool CFormElm::arrayInsertNodeByName (const std::string &name, const CFormDfn **
 	// Get the node by name
 	*parentDfn = ParentDfn;
 	indexDfn = ParentIndex;
-	*nodeDfn = nullptr;
-	*nodeType = nullptr;
+	*nodeDfn = NULL;
+	*nodeType = NULL;
 	*node = (CFormElm*)this;
 	bool created;
 	bool parentVDfnArray;
@@ -683,7 +683,7 @@ bool CFormElm::arrayInsertNodeByName (const std::string &name, const CFormDfn **
 				// Create a new element
 
 				// The new element
-				CFormElm *newelm = nullptr;
+				CFormElm *newelm = NULL;
 				switch (type)
 				{
 				case UFormDfn::EntryType:
@@ -731,8 +731,8 @@ bool CFormElm::arrayDeleteNodeByName (const std::string &name, const CFormDfn **
 	// Get the node by name
 	*parentDfn = ParentDfn;
 	indexDfn = ParentIndex;
-	*nodeDfn = nullptr;
-	*nodeType = nullptr;
+	*nodeDfn = NULL;
+	*nodeType = NULL;
 	*node = (CFormElm*)this;
 	bool created;
 	bool parentVDfnArray;
@@ -794,7 +794,7 @@ bool CFormElm::getInternalNodeByName (CForm *form, const std::string &name, cons
 			if (*node)
 				*nodeDfn = safe_cast <CFormElmVirtualStruct*> (*node)->FormDfn;
 			else
-				*nodeDfn = nullptr;
+				*nodeDfn = NULL;
 		}
 		else
 			*nodeDfn = theEntry.getDfnPtr ();
@@ -1065,7 +1065,7 @@ bool CFormElm::getInternalNodeByName (CForm *form, const std::string &name, cons
 									  //										CFormElmStruct *lastStructElm = NULL;
 									  //uint lastStructIndex = 0xffffffff;
 
-										*node = nullptr;
+										*node = NULL;
 									}
 
 									break;
@@ -1177,7 +1177,7 @@ bool CFormElm::getInternalNodeByName (CForm *form, const std::string &name, cons
 								for (i=oldSize; i<array->Elements.size (); i++)
 								{
 									// The new element
-									CFormElm *newelm = nullptr;
+									CFormElm *newelm = NULL;
 									switch (type)
 									{
 									case UFormDfn::EntryType:
@@ -1363,7 +1363,7 @@ exit:;
 				}
 
 				// No more node
-				*node = nullptr;
+				*node = NULL;
 			}
 		}
 	}
@@ -1388,11 +1388,11 @@ exit:;
 
 		// Backup first parent default value
 		bool defaultValue = false;
-		const CFormDfn *defaultParentDfnParent=nullptr;
+		const CFormDfn *defaultParentDfnParent=NULL;
 		uint defaultIndexDfnParent=0;
-		const CFormDfn *defaultNodeDfnParent=nullptr;
-		const CType *defaultNodeTypeParent=nullptr;
-		CFormElm *defaultNodeParent=nullptr;
+		const CFormDfn *defaultNodeDfnParent=NULL;
+		const CType *defaultNodeTypeParent=NULL;
+		CFormElm *defaultNodeParent=NULL;
 		UFormDfn::TEntryType defaultTypeParent = UFormDfn::EntryType;
 		bool defaultArrayParent=false;
 		bool defaultCreatedParent=false;
@@ -1412,10 +1412,10 @@ exit:;
 			}
 
 			// Get the node by name in the parent
-			const CFormDfn *parentDfnParent = nullptr;
+			const CFormDfn *parentDfnParent = NULL;
 			uint indexDfnParent = 0xffffffff;
-			const CFormDfn *nodeDfnParent = nullptr;
-			const CType *nodeTypeParent = nullptr;
+			const CFormDfn *nodeDfnParent = NULL;
+			const CType *nodeTypeParent = NULL;
 			CFormElm *nodeParent = (CFormElm*)&parentPtr->getRootNode ();
 			UFormDfn::TEntryType typeParent;
 			bool arrayParent;
@@ -1956,7 +1956,7 @@ void CFormElmStruct::read (xmlNodePtr node, CFormLoader &loader, const CFormDfn 
 				if (dfnArray[dfnId]->Entries[elm].getArrayFlag ())
 				{
 					// Array of type
-					CFormElmArray *newElm = nullptr;
+					CFormElmArray *newElm = NULL;
 					if (dfnArray[dfnId]->Entries[elm].getType () == UFormDfn::EntryType)
 					{
 						// Load the new element

@@ -821,7 +821,7 @@ class CHandlerOpenTitleHelp : public IActionHandler
 		}
 
 		// Retrieve all infos about the title
-		const CUnblockTitlesSheet::STitleUnblock *pTU = nullptr;
+		const CUnblockTitlesSheet::STitleUnblock *pTU = NULL;
 		if (titleIDnb != CHARACTER_TITLE::NB_CHARACTER_TITLE)
 			pTU = &pUTS->TitlesUnblock[titleIDnb];
 
@@ -994,7 +994,7 @@ class CHandlerBrowse : public IActionHandler
 		// what it does has the trust that page was rendered with. Other callers are the user's navigation: the address
 		// bar, bookmarks, the buttons and links of the interface, and the action handlers of an "ah:" link, run with
 		// the CGroupHTML itself as caller.
-		const CGroupHTML *linkPage = nullptr;
+		const CGroupHTML *linkPage = NULL;
 		for (const CInterfaceGroup *parent = pCaller ? pCaller->getParent() : nullptr; parent && !linkPage; parent = parent->getParent())
 			linkPage = dynamic_cast<const CGroupHTML *>(parent);
 
@@ -2495,7 +2495,7 @@ void setupItemPreview(CSheetHelpSetup &setup, CItemSheet *pIS)
 		return;
 	}
 
-	CInterface3DCharacter *char3DI = nullptr;
+	CInterface3DCharacter *char3DI = NULL;
 	if (sceneI->getCharacter3DCount() != 0)
 		char3DI = sceneI->getCharacter3D(0);
 
@@ -3589,7 +3589,7 @@ void setConsoModSuccessTooltip( CDBCtrlSheet *cs )
 
 	CInterfaceManager * pIM = CInterfaceManager::getInstance();
 
-	CCDBNodeLeaf * nodeSM = nullptr;
+	CCDBNodeLeaf * nodeSM = NULL;
 	string ustr;
 	if( CSheetId(cs->getSheetId()).toString() == "mod_melee_success.sbrick" )
 	{

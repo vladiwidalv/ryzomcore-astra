@@ -228,7 +228,7 @@ bool writeStandardEnables(CStdMat2 *material, const CMaterialParams &before, con
 bool diffuseEditAlone(const CStdMat2 *material, bool anyField, bool name, std::string &reason)
 {
 	bool on = false;
-	CSceneClass *diffuse = nullptr, *other = nullptr;
+	CSceneClass *diffuse = nullptr, *other = NULL;
 	if (!CStdMat2::mapOf(material, CStdMat2::MapDiffuse, on, diffuse) || !diffuse) return true;
 	if (anyField && CStdMat2::mapOf(material, CStdMat2::MapSpecular, on, other) && other == diffuse)
 	{
@@ -829,7 +829,7 @@ bool CMaxMaterialWriter::standardMapWritable(uint32 index, const CParamKey &key,
 	}
 	const uint which = key.isStandardField() ? 2 : (key.Param == enableSlotParam(0) ? 0 : 1);
 	bool enabled = false;
-	CSceneClass *texmap = nullptr;
+	CSceneClass *texmap = NULL;
 	if (!CStdMat2::mapOf(material, s_StandardEnables[which].Map, enabled, texmap) || !texmap)
 	{
 		reason = std::string("the ") + s_StandardEnables[which].Name + " map slot holds no map, so there is nothing to switch on or off";
@@ -882,7 +882,7 @@ void CMaxMaterialWriter::readStandardMaps(const CStdMat2 *material, CMaterialPar
 	for (uint i = 0; i < s_StandardEnableCount; ++i)
 	{
 		bool enabled = false;
-		CSceneClass *texmap = nullptr;
+		CSceneClass *texmap = NULL;
 		if (!CStdMat2::mapOf(material, s_StandardEnables[i].Map, enabled, texmap))
 		{
 			enabled = false;
@@ -976,7 +976,7 @@ bool CMaxMaterialWriter::setStandardMaps(CStdMat2 *material, const CMaterialPara
 	if (!sameTexmap(before.Slots[0], values.Slots[0]))
 	{
 		bool enabled = false;
-		CSceneClass *texmap = nullptr;
+		CSceneClass *texmap = NULL;
 		if (before.Slots[0].Kind != values.Slots[0].Kind || !CStdMat2::mapOf(material, CStdMat2::MapDiffuse, enabled, texmap) || !texmap)
 		{
 			problems.push_back("the Diffuse map: a map is not put into the slot, taken out of it or replaced");
@@ -1092,7 +1092,7 @@ bool CMaxMaterialWriter::nodeMaterialWritable(uint32 node, uint32 material, std:
 		reason = "storage index " + NLMISC::toString(node) + " is not a node";
 		return false;
 	}
-	CReferenceMaker *mtl = nullptr;
+	CReferenceMaker *mtl = NULL;
 	if (material != NoMaterial)
 	{
 		mtl = dynamic_cast<CReferenceMaker *>(object(material));
@@ -1388,7 +1388,7 @@ CSceneClass *CMaxMaterialWriter::slotTexmap(uint32 index, uint slot) const
 		{
 			if (s_MapMirrors[m].Slot != slot) continue;
 			bool enabled = false;
-			CSceneClass *texmap = nullptr;
+			CSceneClass *texmap = NULL;
 			return CStdMat2::mapOf(standard, s_MapMirrors[m].Map, enabled, texmap) ? texmap : nullptr;
 		}
 	}
@@ -1443,7 +1443,7 @@ bool CMaxMaterialWriter::slotExclusive(uint32 index, uint slot, std::string &rea
 		return false;
 	}
 	CNelMaterial *mtl = nelMaterial(index);
-	CParamBlock2 *textures = nullptr;
+	CParamBlock2 *textures = NULL;
 	sint refSlot = -1;
 	std::string err;
 	// An object of a class the library does not read the references of may use the texmap too
@@ -1510,8 +1510,8 @@ bool CMaxMaterialWriter::partsExclusive(uint32 index, uint slot, bool placementP
 	{
 		if (s_MapMirrors[m].Slot != slot) continue;
 		bool enabled = false, maskBit = false;
-		CSceneClass *shown = nullptr;
-		CReferenceMaker *reference = nullptr;
+		CSceneClass *shown = NULL;
+		CReferenceMaker *reference = NULL;
 		if (!del->mapState(s_MapMirrors[m].Map, enabled, shown, reference, maskBit)) continue;
 		CBitmapTex *copy = dynamic_cast<CBitmapTex *>(shown);
 		if (!copy || copy == parts.Bitmap || copy == texmap || copy->placement() != placement || delegateOwn.count(copy)) continue;
@@ -1520,8 +1520,8 @@ bool CMaxMaterialWriter::partsExclusive(uint32 index, uint slot, bool placementP
 		for (size_t o = 0; o < sizeof(s_MapMirrors) / sizeof(s_MapMirrors[0]) && alone; ++o)
 		{
 			bool otherEnabled = false, otherMask = false;
-			CSceneClass *otherShown = nullptr;
-			CReferenceMaker *otherReference = nullptr;
+			CSceneClass *otherShown = NULL;
+			CReferenceMaker *otherReference = NULL;
 			alone = s_MapMirrors[o].Slot == slot || !del->mapState(s_MapMirrors[o].Map, otherEnabled, otherShown, otherReference, otherMask) || otherShown != copy;
 		}
 		const std::vector<SReferrer> &users = m_Uses.referrers(copy);
@@ -1891,8 +1891,8 @@ void CMaxMaterialWriter::writeDelegateMaps(uint32 index, const CMaterialParams &
 		std::map<std::pair<uint32, uint>, CSceneClass *>::const_iterator held = m_SlotBefore.find(std::make_pair(index, m.Slot));
 		CSceneClass *previous = held != m_SlotBefore.end() ? held->second : slotTexmap(index, m.Slot);
 		bool shownEnabled = false, maskBit = false;
-		CSceneClass *shown = nullptr;
-		CReferenceMaker *reference = nullptr;
+		CSceneClass *shown = NULL;
+		CReferenceMaker *reference = NULL;
 		const bool stored = del && del->mapState(m.Map, shownEnabled, shown, reference, maskBit);
 		const bool followed = stored && shown == previous && (!shown || shownEnabled == getParam(before, m.Enable).asBool());
 		const bool already = stored && shown == texmap && (!texmap || shownEnabled == enabled);

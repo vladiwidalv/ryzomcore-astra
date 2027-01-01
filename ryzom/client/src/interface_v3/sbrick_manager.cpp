@@ -33,7 +33,7 @@ using namespace NLMISC;
 using namespace NLGEORGES;
 
 
-CSBrickManager* CSBrickManager::_Instance = nullptr;
+CSBrickManager* CSBrickManager::_Instance = NULL;
 
 // ***************************************************************************
 void CSBrickManager::releaseInstance()

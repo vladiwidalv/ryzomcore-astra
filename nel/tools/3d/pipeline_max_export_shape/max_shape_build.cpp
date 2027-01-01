@@ -630,7 +630,7 @@ static NL3D::IShape *buildNodeShapeAtTime(INode &node, SNodeTMCache &tmCache, co
 		lmRecv.CoarseOutput = lmc->CurrentCoarse;
 	}
 
-	NL3D::CMeshBase *meshBase = nullptr;
+	NL3D::CMeshBase *meshBase = NULL;
 	std::vector<sint> materialRemap;
 	bool anySkinned = false;
 	// a multi-LOD shape: the names of the materials of its base in order (those of the node with the LOD list, then

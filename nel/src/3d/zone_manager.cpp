@@ -227,7 +227,7 @@ void CZoneManager::clear()
 // ------------------------------------------------------------------------------------------------
 CZoneLoadingTask::CZoneLoadingTask(const std::string &sZoneName, TVolatileZonePtr *ppZone, CVector &pos, bool monochrome, float factor)
 {
-	*ppZone = nullptr;
+	*ppZone = NULL;
 	_Zone = ppZone;
 	_ZoneName = sZoneName;
 	Position = pos;

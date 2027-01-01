@@ -1891,7 +1891,7 @@ private:
 	CCtrlEndpoint::CImpl *m_Target;
 };
 
-CCtrlLogForwarder *s_LogForwarder = nullptr;
+CCtrlLogForwarder *s_LogForwarder = NULL;
 
 enum TMethodStep
 {

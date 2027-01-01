@@ -1014,7 +1014,7 @@ TEST(CUTMtledLighting, manyFileLights)
 	EXPECT_LT(shown, 10000);
 	EXPECT_LT(switched, 5000);
 	// the menu lists the first ones and says where the rest are
-	QAction *fileMenu = nullptr;
+	QAction *fileMenu = NULL;
 	for (QAction *action : f.window()->lightingMenu()->actions())
 		if (action->menu() && action->text().remove('&') == "File Lights")
 			fileMenu = action;
@@ -1214,7 +1214,7 @@ TEST(CUTMtledLighting, theLightsOfTheFileAreAllInTheTab)
 	QWidget *list = window->findChild<QWidget *>("lightingFileLights");
 	ASSERT_TRUE(list != nullptr);
 	const auto holdsEveryLight = [&]() {
-		QScrollArea *own = nullptr;
+		QScrollArea *own = NULL;
 		for (QWidget *parent = list->parentWidget(); parent && parent != tab && !own; parent = parent->parentWidget())
 			own = qobject_cast<QScrollArea *>(parent);
 		EXPECT_EQ(own, nullptr) << "the list scrolls in the tab alone";
@@ -1461,12 +1461,12 @@ TEST(CUTMtledLighting, panelMenuAndSettings)
 
 		// the menu mirrors the switches both ways
 		QMenu *menu = window.lightingMenu();
-		QAction *sceneMenu = nullptr;
+		QAction *sceneMenu = NULL;
 		for (QAction *action : menu->actions())
 			if (action->menu() && action->text().remove('&') == "Scene Lights")
 				sceneMenu = action;
 		ASSERT_NE(sceneMenu, nullptr);
-		QAction *sunEntry = nullptr;
+		QAction *sunEntry = NULL;
 		for (QAction *action : sceneMenu->menu()->actions())
 			if (action->text().remove('&') == "Sun")
 				sunEntry = action;
@@ -1477,7 +1477,7 @@ TEST(CUTMtledLighting, panelMenuAndSettings)
 		EXPECT_TRUE(panel->lightCheck("scene.sun")->isChecked());
 		EXPECT_EQ(panel->setCheck(LightSetScene)->checkState(), Qt::PartiallyChecked);
 		clickAt(panel->lightCheck("view.key"));
-		QAction *viewMenu = nullptr;
+		QAction *viewMenu = NULL;
 		for (QAction *action : menu->actions())
 			if (action->menu() && action->text().remove('&') == "View Lights")
 				viewMenu = action;

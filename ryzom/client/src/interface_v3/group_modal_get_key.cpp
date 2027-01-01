@@ -94,7 +94,7 @@ bool CGroupModalGetKey::handleEvent (const NLGUI::CEventDescriptor &event)
 				if (pVT != nullptr) pVT->setText(Combo.toString());
 
 				// Check if in use
-				CActionsManager *pCurAM = nullptr;
+				CActionsManager *pCurAM = NULL;
 				CMacroCmdManager *pMCM = CMacroCmdManager::getInstance();
 
 				if ((Caller == "newkey") || (Caller == "editkey"))

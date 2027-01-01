@@ -129,7 +129,7 @@ public :
 			uint32 target = leaf->getValue32();
 
 			// Scan all entities
-			CEntityCL *entity = nullptr;
+			CEntityCL *entity = NULL;
 			if (oldTarget)
 				entity = EntitiesMngr.getEntityByName(oldTarget);
 			if (entity)
@@ -544,7 +544,7 @@ CShapeInstanceReference CEntityManager::createInstance(const string& shape, cons
 
 	if(!instance.empty())
 	{
-		UMovePrimitive *primitive = nullptr;
+		UMovePrimitive *primitive = NULL;
 
 		if (PACS && haveCollisions)
 		{
@@ -1558,7 +1558,7 @@ CEntityCL *CEntityManager::getEntityUnderPos(float x, float y, float distSelecti
 
 
 	// **** get best entity according to distance face-camera or box-ray if no face intersection
-	CEntityCL	*entitySelected = nullptr;
+	CEntityCL	*entitySelected = NULL;
 	float		bestDistBox= FLT_MAX;
 	float		bestDistZ= FLT_MAX;
 	for(i=0;i<intersectedEntities.size();i++)

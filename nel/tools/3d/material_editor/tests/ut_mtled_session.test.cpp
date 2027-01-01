@@ -134,8 +134,8 @@ public:
 	CMainWindow Window;
 	QString PathA;
 	QString PathB;
-	CMemoryDocument *A = nullptr;
-	CMemoryDocument *B = nullptr;
+	CMemoryDocument *A = NULL;
+	CMemoryDocument *B = NULL;
 	int RevertQuestions = 0;
 	bool RevertAnswer = true;
 	int CloseQuestions = 0;

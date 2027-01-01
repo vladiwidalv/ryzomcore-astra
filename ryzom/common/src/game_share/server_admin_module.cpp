@@ -66,7 +66,7 @@ NLNET_REGISTER_MODULE_FACTORY(CServerAdminModule,"ServerAdminModule");
 
 namespace R2
 {
-CServerAdminModule* CServerAdminModule::_Instance = nullptr;
+CServerAdminModule* CServerAdminModule::_Instance = NULL;
 
 //------------------------------------------------------------------------------
 

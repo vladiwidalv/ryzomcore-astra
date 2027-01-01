@@ -555,7 +555,7 @@ public:
 	const UForm		*loadForm (const char *formName, uint32 &formDate)
 	{
 		// The form
-		UForm *form = nullptr;
+		UForm *form = NULL;
 		formDate = 0;
 
 		// In the map ?

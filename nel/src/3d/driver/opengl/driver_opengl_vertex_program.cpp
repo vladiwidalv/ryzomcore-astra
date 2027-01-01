@@ -135,7 +135,7 @@ bool CDriverGL::compileNVVertexProgram(CVertexProgram *program)
 	_VertexProgramEnabled = false;
 
 	// Find nelvp
-	IProgram::CSource *source = nullptr;
+	IProgram::CSource *source = NULL;
 	for (uint i = 0; i < program->getSourceNb(); ++i)
 	{
 		if (program->getSource(i)->Profile == CVertexProgram::nelvp)
@@ -1624,7 +1624,7 @@ bool CDriverGL::compileARBVertexProgram(NL3D::CVertexProgram *program)
 	_VertexProgramEnabled = false;
 
 	// Try arbvp1 source first (native ARB VP from Cg)
-	IProgram::CSource *arbSource = nullptr;
+	IProgram::CSource *arbSource = NULL;
 	for (uint i = 0; i < program->getSourceNb(); ++i)
 	{
 		if (program->getSource(i)->Profile == CVertexProgram::arbvp1)
@@ -1719,7 +1719,7 @@ bool CDriverGL::compileARBVertexProgram(NL3D::CVertexProgram *program)
 	}
 
 	// Fall back to nelvp
-	IProgram::CSource *source = nullptr;
+	IProgram::CSource *source = NULL;
 	for (uint i = 0; i < program->getSourceNb(); ++i)
 	{
 		if (program->getSource(i)->Profile == CVertexProgram::nelvp)
@@ -1862,7 +1862,7 @@ bool CDriverGL::compileEXTVertexShader(CVertexProgram *program)
 	_VertexProgramEnabled = false;
 
 	// Find nelvp
-	IProgram::CSource *source = nullptr;
+	IProgram::CSource *source = NULL;
 	for (uint i = 0; i < program->getSourceNb(); ++i)
 	{
 		if (program->getSource(i)->Profile == CVertexProgram::nelvp)

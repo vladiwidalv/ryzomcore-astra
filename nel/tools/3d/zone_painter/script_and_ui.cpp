@@ -2166,7 +2166,7 @@ static void zpPropFootprintCached(const SPaintZone &pz, bool useBB, bool symmetr
 	// s_HaveKey: the cached key is populated (suppresses the retry-every-frame the derive
 	// was doing). s_Ok: that derive produced a usable result.
 	static bool s_HaveKey = false;
-	static const PIPELINE::MAX::BUILTIN::CNodeImpl *s_Node = nullptr;
+	static const PIPELINE::MAX::BUILTIN::CNodeImpl *s_Node = NULL;
 	static bool s_UseBB = false, s_Symmetry = false;
 	static float s_CellSize = 0.f, s_Snap = 0.f;
 	static bool s_Ok = false;

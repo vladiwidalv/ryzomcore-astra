@@ -883,7 +883,7 @@ static int meshDeltaSelfTest(const char *maxFile, CStorageOleIn &in, CSceneClass
 			// hypotheses corpus-wide without typing them).
 			{
 				CStorageContainer *c2512 = dynamic_cast<CStorageContainer *>(lmd);
-				CStorageContainer *c4000 = nullptr;
+				CStorageContainer *c4000 = NULL;
 				if (c2512)
 					for (CStorageContainer::TStorageObjectConstIt jt = c2512->chunks().begin(); jt != c2512->chunks().end() && !c4000; ++jt)
 						if (jt->first == 0x4000) c4000 = dynamic_cast<CStorageContainer *>(jt->second);
@@ -1754,11 +1754,11 @@ static int rpoSelfTest(const char *maxFile, CStorageOleIn &in, CSceneClassRegist
 			CStorageContainer *data = dynamic_cast<CStorageContainer *>(d->localModData(i));
 			if (!data) continue;
 			// local data wrapper 0x1000 -> RFINALPATCH 0x4001 raw leaf
-			CStorageContainer *wrap = nullptr;
+			CStorageContainer *wrap = NULL;
 			for (CStorageContainer::TStorageObjectConstIt jt = data->chunks().begin(); jt != data->chunks().end() && !wrap; ++jt)
 				if (jt->first == 0x1000) wrap = dynamic_cast<CStorageContainer *>(jt->second);
 			if (!wrap) continue;
-			CStorageRaw *rfp = nullptr;
+			CStorageRaw *rfp = NULL;
 			for (CStorageContainer::TStorageObjectConstIt jt = wrap->chunks().begin(); jt != wrap->chunks().end() && !rfp; ++jt)
 				if (jt->first == 0x4001) rfp = dynamic_cast<CStorageRaw *>(jt->second);
 			if (!rfp) continue;
@@ -1868,11 +1868,11 @@ static int rpoModifySaveTest(const char *maxFile, CStorageOleIn &in, CSceneClass
 		{
 			CStorageContainer *data = dynamic_cast<CStorageContainer *>(d->localModData(i));
 			if (!data) continue;
-			CStorageContainer *wrap = nullptr;
+			CStorageContainer *wrap = NULL;
 			for (CStorageContainer::TStorageObjectConstIt jt = data->chunks().begin(); jt != data->chunks().end() && !wrap; ++jt)
 				if (jt->first == 0x1000) wrap = dynamic_cast<CStorageContainer *>(jt->second);
 			if (!wrap) continue;
-			CStorageRaw *rfp = nullptr;
+			CStorageRaw *rfp = NULL;
 			for (CStorageContainer::TStorageObjectConstIt jt = wrap->chunks().begin(); jt != wrap->chunks().end() && !rfp; ++jt)
 				if (jt->first == 0x4001) rfp = dynamic_cast<CStorageRaw *>(jt->second);
 			if (!rfp) continue;
@@ -2141,11 +2141,11 @@ static int pmModifySaveTest(const char *maxFile, CStorageOleIn &in, CSceneClassR
 				continue;
 			CStorageContainer *data = dynamic_cast<CStorageContainer *>(d->localModData(i));
 			if (!data) continue;
-			CStorageContainer *wrap = nullptr;
+			CStorageContainer *wrap = NULL;
 			for (CStorageContainer::TStorageObjectConstIt jt = data->chunks().begin(); jt != data->chunks().end() && !wrap; ++jt)
 				if (jt->first == 0x1000) wrap = dynamic_cast<CStorageContainer *>(jt->second);
 			if (!wrap) continue;
-			CStorageContainer *fp = nullptr;
+			CStorageContainer *fp = NULL;
 			for (CStorageContainer::TStorageObjectConstIt jt = wrap->chunks().begin(); jt != wrap->chunks().end() && !fp; ++jt)
 				if (jt->first == 0x1140) fp = dynamic_cast<CStorageContainer *>(jt->second);
 			if (!fp) continue;
@@ -2411,7 +2411,7 @@ static int writeFormsSurvey(CStorageOleIn &in, CSceneClassRegistry *reg)
 				{
 					bool known = haveNelDef;
 					if (!known) err = nelDefError;
-					CSceneClass *slotTexmap = nullptr;
+					CSceneClass *slotTexmap = NULL;
 					bool slotEnabled = false;
 					if (known)
 					{
@@ -2419,7 +2419,7 @@ static int writeFormsSurvey(CStorageOleIn &in, CSceneClassRegistry *reg)
 						slotTexmap = dynamic_cast<CSceneClass *>(nel->texture(nelDef, s_Slot[m], err));
 						known = err.empty();
 					}
-					BUILTIN::CParamBlock2 *pb2 = nullptr;
+					BUILTIN::CParamBlock2 *pb2 = NULL;
 					uint16 id = 0;
 					if (known)
 						known = nel->findParam(nelDef, s_Slot[m] ? "bEnableSlot_2" : "bEnableSlot_1", pb2, id, err) && pb2->getBool(id, slotEnabled);
@@ -2497,8 +2497,8 @@ int main(int argc, char **argv)
 	bool doMtlNullSave = false;
 	bool doMtlEditTest = false;
 	std::string tempDir;
-	const char *dumpScene = nullptr;
-	const char *maxFile = nullptr;
+	const char *dumpScene = NULL;
+	const char *maxFile = NULL;
 	// Accept flags in ANY position (the corpus drivers historically appended --parse after the
 	// file path — with a leading-flags-only parser that silently turned T2 into a no-op).
 	for (int i = 1; i < argc; ++i)

@@ -1168,7 +1168,7 @@ void handleFile(const std::string &path)
 
 				// Find map extender in the modifier stack
 				uint mapExtenderIndex = 0;
-				CReferenceMaker *mapExtender = nullptr;
+				CReferenceMaker *mapExtender = NULL;
 				for (uint i = 0; i < derivedObject->nbReferences(); ++i)
 				{
 					if (derivedObject->getReference(i) && derivedObject->getReference(i)->classDesc()->classId() == fromClassId)
@@ -1293,7 +1293,7 @@ void handleFile(const std::string &path)
 				if (mapExtender)
 				{
 					uint editMeshIndex;
-					CReferenceMaker *editMesh = nullptr;
+					CReferenceMaker *editMesh = NULL;
 					for (uint i = 0; i < derivedObject->nbReferences(); ++i)
 					{
 						if (derivedObject->getReference(i) && derivedObject->getReference(i)->classDesc()->classId() == editMeshClassId)
@@ -1330,7 +1330,7 @@ void handleFile(const std::string &path)
 					}
 
 					uint editableMeshIndex;
-					CReferenceMaker *editableMesh = nullptr;
+					CReferenceMaker *editableMesh = NULL;
 					for (uint i = 0; i < derivedObject->nbReferences(); ++i)
 					{
 						if (derivedObject->getReference(i) && derivedObject->getReference(i)->classDesc()->classId() == editableMeshClassId)

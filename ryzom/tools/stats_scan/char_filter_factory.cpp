@@ -36,7 +36,7 @@ using namespace NLMISC;
 
 CCharFilterFactory* CCharFilterFactory::getInstance()
 {
-	static CCharFilterFactory* ptr = nullptr;
+	static CCharFilterFactory* ptr = NULL;
 	if (ptr == nullptr)
 		ptr=new CCharFilterFactory;
 	return ptr;

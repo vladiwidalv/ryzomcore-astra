@@ -649,8 +649,8 @@ void	CInstanceLighter::computeSunContribution(const CLightDesc &lightDesc, std::
 {
 	sint	i;
 	// Use precoputed landscape SunContribution
-	CVisualCollisionManager		*VCM = nullptr;
-	CVisualCollisionEntity		*VCE = nullptr;
+	CVisualCollisionManager		*VCM = NULL;
+	CVisualCollisionEntity		*VCE = NULL;
 	if(landscape)
 	{
 		// create a CVisualCollisionManager and a CVisualCollisionEntity

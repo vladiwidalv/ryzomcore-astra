@@ -928,7 +928,7 @@ TEST_F(CUTMtledDocSceneMax, DISABLED_AssignProperty)
 		ASSERT_TRUE(init(session));
 		std::string copy;
 		const std::string prefix = NLMISC::toString("%u_", (uint32)f);
-		CDocument *doc = nullptr;
+		CDocument *doc = NULL;
 		{
 			copy = m_Scratch.dir() + "files/" + prefix + NLMISC::CFile::getFilename(rel);
 			if (!copyTo(m_Graphics + rel, copy))

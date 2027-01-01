@@ -42,8 +42,8 @@ using namespace std;
 
 bool			CGraph::Display = true;
 bool			CGraph::DisplayAverageValue = true;
-UDriver			*CGraph::_Driver = nullptr;
-vector<CGraph*> *CGraph::_Graphs = nullptr;
+UDriver			*CGraph::_Driver = NULL;
+vector<CGraph*> *CGraph::_Graphs = NULL;
 
 
 //

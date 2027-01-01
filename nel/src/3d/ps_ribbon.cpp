@@ -195,7 +195,7 @@ void CPSRibbon::serial(NLMISC::IStream &f)
 
 		f.serial(drEnabled);
 		f.serial(tailNbSegs);
-		ITexture *tex = nullptr;
+		ITexture *tex = NULL;
 		f.serialPolyPtr(tex);
 		_Tex = tex;
 		if (_Tex != nullptr)

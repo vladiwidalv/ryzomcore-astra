@@ -137,7 +137,7 @@ private:
 	QString m_Executable;
 	bool m_UseCasters = true;
 	bool m_UseCasterTextures = true;
-	QProcess *m_Process = nullptr;
+	QProcess *m_Process = NULL;
 	/// The folder of the request and the results; the next zone looked for.
 	QString m_Folder;
 	uint m_Next = 0;

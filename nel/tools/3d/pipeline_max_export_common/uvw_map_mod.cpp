@@ -287,8 +287,8 @@ bool applyUvwMap(CSceneClass *mod, CStorageContainer *modApp, SMeshView &mesh,
 		return false;
 
 	// ParamBlock and gizmo: scan the references for the old ParamBlock (superclass 0x8) and the PRS
-	CSceneClass *pblock = nullptr;
-	CSceneClass *gizmoCtrl = nullptr;
+	CSceneClass *pblock = NULL;
+	CSceneClass *gizmoCtrl = NULL;
 	CReferenceMaker *mrm = dynamic_cast<CReferenceMaker *>(mod);
 	for (uint r = 0; mrm && r < mrm->nbReferences(); ++r)
 	{

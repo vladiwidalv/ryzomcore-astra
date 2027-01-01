@@ -190,7 +190,7 @@ void	CFlareModel::traverseRender()
 	bool visibilityRetrieved = false;
 	float visibilityRatio = 0.f;
 	// if driver support occlusion query mechanism, use it
-	CMesh *occlusionTestMesh = nullptr;
+	CMesh *occlusionTestMesh = NULL;
 	if (_Scene->getShapeBank())
 	{
 		occlusionTestMesh = fs->getOcclusionTestMesh(*_Scene->getShapeBank());

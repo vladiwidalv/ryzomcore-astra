@@ -148,7 +148,7 @@ QWidget *widgetById(const QString &id, QString &error)
 {
 	const QStringList segments = id.split('/', Qt::SkipEmptyParts);
 	QList<QWidget *> candidates = visibleTopLevels();
-	QWidget *found = nullptr;
+	QWidget *found = NULL;
 	for (const QString &segment : segments)
 	{
 		found = nullptr;
@@ -652,7 +652,7 @@ TInputJob clickJob(CEditorCtrl &ctrl, QWidget *target, const QPoint &pos, Qt::Mo
 			j.Error = "the widget went away before the click";
 			return false;
 		}
-		QWidget *hit = nullptr;
+		QWidget *hit = NULL;
 		QString reason;
 		if (!reachPoint(guarded, pos, hit, reason))
 		{
@@ -934,7 +934,7 @@ void methodClick(CEditorCtrl &ctrl, CCtrlCall &call)
 		return;
 	}
 	const QPoint pos = callPoint(call, target);
-	QWidget *hit = nullptr;
+	QWidget *hit = NULL;
 	if (!reachPoint(target, pos, hit, error))
 	{
 		failCall(ctrl, call, error);
@@ -966,7 +966,7 @@ void typeSteps(SInputJob &job, QPointer<QLineEdit> edit, const QString &text, bo
 			j.Error = "the text field went away";
 			return false;
 		}
-		QWidget *hit = nullptr;
+		QWidget *hit = NULL;
 		QString reason;
 		if (!reachPoint(edit, edit->rect().center(), hit, reason))
 		{
@@ -1020,7 +1020,7 @@ void methodType(CEditorCtrl &ctrl, CCtrlCall &call)
 			return;
 		}
 	}
-	QWidget *hit = nullptr;
+	QWidget *hit = NULL;
 	if (!reachPoint(edit, edit->rect().center(), hit, error))
 	{
 		failCall(ctrl, call, error);
@@ -1046,7 +1046,7 @@ void methodSpinnerDrag(CEditorCtrl &ctrl, CCtrlCall &call)
 	}
 	const bool down = argText(call, "arrow", "up") == "down";
 	const QPoint from = (down ? spinner->downArrowRect() : spinner->upArrowRect()).center();
-	QWidget *hit = nullptr;
+	QWidget *hit = NULL;
 	if (!reachPoint(spinner, from, hit, error))
 	{
 		failCall(ctrl, call, error);
@@ -1063,7 +1063,7 @@ void methodSpinnerDrag(CEditorCtrl &ctrl, CCtrlCall &call)
 			j.Error = "the spinner went away";
 			return false;
 		}
-		QWidget *at = nullptr;
+		QWidget *at = NULL;
 		QString reason;
 		if (!reachPoint(guarded, from, at, reason))
 		{
@@ -1102,7 +1102,7 @@ void methodChoose(CEditorCtrl &ctrl, CCtrlCall &call)
 		failCall(ctrl, call, QString("the drop-down has no such item; its items are: %1").arg(items.join(", ")));
 		return;
 	}
-	QWidget *hit = nullptr;
+	QWidget *hit = NULL;
 	if (!reachPoint(combo, combo->rect().center(), hit, error))
 	{
 		failCall(ctrl, call, error);
@@ -1117,7 +1117,7 @@ void methodChoose(CEditorCtrl &ctrl, CCtrlCall &call)
 			j.Error = "the drop-down went away";
 			return false;
 		}
-		QWidget *at = nullptr;
+		QWidget *at = NULL;
 		QString reason;
 		if (!reachPoint(guarded, guarded->rect().center(), at, reason))
 		{
@@ -1187,7 +1187,7 @@ void methodKey(CEditorCtrl &ctrl, CCtrlCall &call)
 		failCall(ctrl, call, QString("'%1' is not a key: a name as Z, Ctrl+S, Shift+Z, Escape, Return, Tab, Up, F2").arg(name));
 		return;
 	}
-	QWidget *target = nullptr;
+	QWidget *target = NULL;
 	QString error;
 	const bool given = !argText(call, "id").isEmpty() || !argText(call, "name").isEmpty() || !argText(call, "param").isEmpty() || !argText(call, "control").isEmpty()
 	    || !argText(call, "text").isEmpty() || !argText(call, "dialog").isEmpty();
@@ -1249,7 +1249,7 @@ void methodKey(CEditorCtrl &ctrl, CCtrlCall &call)
 /// <the edit>)
 QAction *entryOf(const QList<QAction *> &actions, const QString &text)
 {
-	QAction *startsWith = nullptr;
+	QAction *startsWith = NULL;
 	int starts = 0;
 	for (QAction *action : actions)
 	{
@@ -1275,7 +1275,7 @@ QAction *findAction(CEditorCtrl &ctrl, const QString &given, QString &error)
 	{
 		// a menu of the menu bar, its sub-menus, then the entry
 		QList<QAction *> actions = window->menuBar()->actions();
-		QAction *found = nullptr;
+		QAction *found = NULL;
 		for (int level = 0; level < path.size(); ++level)
 		{
 			found = entryOf(actions, path[level]);
@@ -1377,7 +1377,7 @@ void methodMenu(CEditorCtrl &ctrl, CCtrlCall &call)
 		return;
 	}
 	const QString item = argText(call, "item");
-	QAction *found = nullptr;
+	QAction *found = NULL;
 	for (QAction *action : menu->actions())
 	{
 		if (!action->isSeparator() && action->isVisible() && plainText(action->text()) == item)

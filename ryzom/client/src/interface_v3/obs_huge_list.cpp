@@ -535,7 +535,7 @@ void CHugeListObs::updateUIItemPage(uint index)
 	TItemVect					 *items = &_ItemsPages;
 	CDBCtrlSheet::TSheetCategory *itemCategory = &_ItemCategory;
 	CDBGroupListSheetText		 *listSheet;
-	CCDBNodeLeaf				 *itemListCategoryLeaf = nullptr;
+	CCDBNodeLeaf				 *itemListCategoryLeaf = NULL;
 	switch (_Category)
 	{
 		case Trading:

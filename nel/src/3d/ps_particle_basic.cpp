@@ -437,7 +437,7 @@ void CPSTexturedParticle::serialTextureScheme(NLMISC::IStream &f)
 	{
 		if (f.isReading())
 		{
-			CTextureGrouped *ptTex = nullptr;
+			CTextureGrouped *ptTex = NULL;
 			f.serialPolyPtr(ptTex);
 			_TexGroup = ptTex;
 		}
@@ -463,7 +463,7 @@ void CPSTexturedParticle::serialTextureScheme(NLMISC::IStream &f)
 	{
 		if (f.isReading())
 		{
-			ITexture *ptTex = nullptr;
+			ITexture *ptTex = NULL;
 			f.serialPolyPtr(ptTex);
 			_Tex = ptTex;
 		}
@@ -673,7 +673,7 @@ void CPSMaterial::forceModulateConstantColor(bool force, const NLMISC::CRGBA &co
 void CPSMaterial::forceTexturedMaterialStages(uint numStages)
 {
 	NL_PS_FUNC(CPSMaterial_forceTexturedMaterialStages)
-	ITexture *blankTex = nullptr;
+	ITexture *blankTex = NULL;
 	uint k;
 	for (k = 0; k < numStages; ++k)
 	{
@@ -768,7 +768,7 @@ void	CPSMultiTexturedParticle::serialMultiTex(NLMISC::IStream &f)
 		{
 			f.serial(_BumpFactor);
 		}
-		ITexture *tex = nullptr;
+		ITexture *tex = NULL;
 		if (f.isReading())
 		{
 			f.serialPolyPtr(tex);

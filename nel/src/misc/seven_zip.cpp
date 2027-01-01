@@ -157,7 +157,7 @@ bool unpack7Zip(const std::string &sevenZipFile, const std::string &destFileName
 	}
 
 	UInt32 blockIndex = 0xFFFFFFFF; /* it can have any value before first call (if outBuffer = 0) */
-	Byte *outBuffer = nullptr; /* it must be 0 before first call for each new archive. */
+	Byte *outBuffer = NULL; /* it must be 0 before first call for each new archive. */
 	size_t outBufferSize = 0; /* it can have any value before first call (if outBuffer = 0) */
 
 	size_t offset;

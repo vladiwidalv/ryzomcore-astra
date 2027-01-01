@@ -440,7 +440,7 @@ private:
 	/// build keeps the error material.
 	QMap<TMaterialId, NL3D::CMaterial> m_BuiltLightmap;
 	uint m_TextureSet = 0;
-	const CPanoplyView *m_Panoply = nullptr;
+	const CPanoplyView *m_Panoply = NULL;
 	int m_AssignCount = 0;
 	TTextureMode m_ShownTextures = TexturesShown;
 	/// The level of detail applied to the instances (applyLod), and the levels the selection shows.

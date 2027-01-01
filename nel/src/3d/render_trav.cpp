@@ -194,7 +194,7 @@ void		CRenderTrav::traverse(UScene::TRenderPart renderPart, bool newRender, bool
 		}
 
 		// fill the OTs.
-		CTransform			**itRdrModel = nullptr;
+		CTransform			**itRdrModel = NULL;
 		uint32				nNbModels = _CurrentNumVisibleModels;
 		if(nNbModels)
 			itRdrModel= &RenderList[0];
@@ -279,7 +279,7 @@ void		CRenderTrav::traverse(UScene::TRenderPart renderPart, bool newRender, bool
 				while(OrderOpaqueList.get() != nullptr)
 				{
 					CTransform *tr = OrderOpaqueList.get();
-					const CLightContribution *lc = nullptr;
+					const CLightContribution *lc = NULL;
 					if(tr->isLightable())
 					{
 						CSkeletonModel *ancestor = tr->getAncestorSkeletonModel();

@@ -2455,7 +2455,7 @@ struct CConvertFile
 
 float floatOf(const CNelMaterial *nel, const SScriptClassDef &def, const char *name)
 {
-	CParamBlock2 *pb2 = nullptr;
+	CParamBlock2 *pb2 = NULL;
 	uint16 id = 0;
 	std::string err;
 	float v = -1.0f;
@@ -2527,7 +2527,7 @@ TEST(PipelineMaxSceneEdits, AStandardMaterialIsPutUnderANewNelMaterialAndTakenOf
 	}
 	// its ten values are those of the Standard material
 	{
-		CParamBlock2 *pb2 = nullptr;
+		CParamBlock2 *pb2 = NULL;
 		uint16 id = 0;
 		bool on = false;
 		float c[3] = { 0, 0, 0 };

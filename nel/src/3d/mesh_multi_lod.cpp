@@ -654,7 +654,7 @@ void			CMeshMultiLod::changeMRMDistanceSetup(float distanceFinest, float distanc
 // ***************************************************************************
 IMeshGeom		*CMeshMultiLod::supportMeshBlockRendering (CTransformShape *trans, float &polygonCount ) const
 {
-	IMeshGeom	*ret = nullptr;
+	IMeshGeom	*ret = NULL;
 
 	// get the instance
 	CMeshMultiLodInstance *instance=safe_cast<CMeshMultiLodInstance*>(trans);

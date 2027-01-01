@@ -116,10 +116,10 @@ private:
 	QString m_Remark;
 	bool m_Open = true;
 	bool m_FillWidth = false;
-	QWidget *m_Content = nullptr;
-	CRolloutTitle *m_TitleBar = nullptr;
-	CRolloutBody *m_Body = nullptr;
-	QVBoxLayout *m_BodyLayout = nullptr;
+	QWidget *m_Content = NULL;
+	CRolloutTitle *m_TitleBar = NULL;
+	CRolloutBody *m_Body = NULL;
+	QVBoxLayout *m_BodyLayout = NULL;
 };
 
 /// A vertical scroll area with rollouts one under the other. The open or closed state of each is remembered per title
@@ -172,12 +172,12 @@ private slots:
 
 private:
 	QString m_Name;
-	IRolloutStateStore *m_Store = nullptr;
+	IRolloutStateStore *m_Store = NULL;
 	/// setOpenUnsaved runs: the store is left as it is
 	bool m_Unsaved = false;
 	bool m_FillWidth = false;
-	QWidget *m_Container = nullptr;
-	QVBoxLayout *m_Layout = nullptr;
+	QWidget *m_Container = NULL;
+	QVBoxLayout *m_Layout = NULL;
 	QList<CRollout *> m_Rollouts;
 };
 

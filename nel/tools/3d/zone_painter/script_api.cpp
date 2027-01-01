@@ -147,7 +147,7 @@ using namespace NLGUI;
 
 namespace ZPSCRIPT {
 
-static SScriptHost *s_Host = nullptr;
+static SScriptHost *s_Host = NULL;
 static bool s_Registered = false;
 static bool s_Executing = false;
 static bool s_Recording = false;

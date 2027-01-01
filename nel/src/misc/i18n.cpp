@@ -48,7 +48,7 @@ const ucstring				CI18N::_NotTranslatedValue16("<Not Translated>");
 const std::string			CI18N::_NotTranslatedValue("<Not Translated>");
 bool					CI18N::_LanguagesNamesLoaded = false;
 string					CI18N::_SelectedLanguageCode;
-CI18N::ILoadProxy		*CI18N::_LoadProxy = nullptr;
+CI18N::ILoadProxy		*CI18N::_LoadProxy = NULL;
 vector<string>			CI18N::_LanguageCodes;
 vector<std::string>		CI18N::_LanguageNames;
 std::string				CI18N::_SystemLanguageCode;

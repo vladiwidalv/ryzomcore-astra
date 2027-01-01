@@ -44,7 +44,7 @@ using namespace std;
 
 const string MirrorVersion = string("1.10-")+string(ListRowSizeString); // ADDED: Unidirectional Mode (don't wait for delta)
 
-CMirror *MirrorInstance = nullptr;
+CMirror *MirrorInstance = NULL;
 
 extern NLMISC::TTime TimeBeforeTickUpdate;
 
@@ -2708,7 +2708,7 @@ NLMISC_CATEGORISED_COMMAND(mirror, displayMirrorEntities, "Display all of part o
 	if (!hasMirrorInstance(log))
 		return true;
 
-	CMirroredDataSet *dataset = nullptr;
+	CMirroredDataSet *dataset = NULL;
 	bool sortByDataSetRow = false;
 	uint8 onlyEntityType = 0xFF;
 	uint8 onlyCreatorId = 0xFF;

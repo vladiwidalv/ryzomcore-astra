@@ -768,7 +768,7 @@ void		CActionPhraseFaber::startMpSelection(uint itemReqLine, uint mpSlot)
 	CInterfaceManager	*pIM= CInterfaceManager::getInstance();
 
 	// get the ctrlSlot
-	CDBCtrlSheet		*ctrlSlot = nullptr;
+	CDBCtrlSheet		*ctrlSlot = NULL;
 	CInterfaceGroup		*itemReqLineGroup= dynamic_cast<CInterfaceGroup*>(CWidgetManager::getInstance()->getElementFromId( toString(FaberPhraseItemReqLine.c_str(), itemReqLine) ));
 	if(itemReqLineGroup)
 	{
@@ -1229,7 +1229,7 @@ void			CActionPhraseFaber::deleteMpSlot(uint itemReqLine, uint mpSlot)
 // ***************************************************************************
 
 
-static	CActionPhraseFaber	*ActionPhraseFaber = nullptr;
+static	CActionPhraseFaber	*ActionPhraseFaber = NULL;
 
 
 // ***************************************************************************

@@ -31,7 +31,7 @@ CIDToStringArraySheet::CIDToStringArraySheet()
 // *******************************************************************************************
 void CIDToStringArraySheet::build(const NLGEORGES::UFormElm &item)
 {
-	const UFormElm *stringArray = nullptr;
+	const UFormElm *stringArray = NULL;
 	if (item.getNodeByName(&stringArray, "Array") && stringArray)
 	{
 		std::string str;
@@ -40,7 +40,7 @@ void CIDToStringArraySheet::build(const NLGEORGES::UFormElm &item)
 		Array.reserve(numStr);
 		for(uint k = 0; k < numStr; ++k)
 		{
-			const UFormElm *strNode = nullptr;
+			const UFormElm *strNode = NULL;
 			if (stringArray->getArrayNode(&strNode, k) && strNode)
 			{
 				Array.push_back(CIDToString());

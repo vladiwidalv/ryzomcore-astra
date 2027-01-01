@@ -587,9 +587,9 @@ bool CMaxDocument::loadImage(const std::string &path, const std::vector<uint8> &
 		return false;
 	}
 
-	CDllDirectory *dll = nullptr;
-	CClassDirectory3 *cd = nullptr;
-	CScene *scene = nullptr;
+	CDllDirectory *dll = NULL;
+	CClassDirectory3 *cd = NULL;
+	CScene *scene = NULL;
 	if (!parseScene(streams, m_Registry, dll, cd, scene, err))
 	{
 		err = "'" + path + "': " + err;
@@ -843,9 +843,9 @@ bool CMaxDocument::checkRebuilds(const std::vector<TStream> &written, std::strin
 	const std::vector<uint8> *loaded = stream("Scene");
 	// The Scene of the load: its rebuild was checked when it was loaded
 	if (scene && loaded && *scene == *loaded) return true;
-	CDllDirectory *dll = nullptr;
-	CClassDirectory3 *cd = nullptr;
-	CScene *parsed = nullptr;
+	CDllDirectory *dll = NULL;
+	CClassDirectory3 *cd = NULL;
+	CScene *parsed = NULL;
 	bool ok = parseScene(written, m_Registry, dll, cd, parsed, err);
 	if (ok)
 	{

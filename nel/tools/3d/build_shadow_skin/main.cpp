@@ -319,7 +319,7 @@ int		main(int argc, char *argv[])
 		NLMISC::fromString(argv[4], maxFace);
 
 	// **** Load the Mesh In.
-	IShape *pResult = nullptr;
+	IShape *pResult = NULL;
 	CMeshMRM	*pMesh;
 	CShapeStream	shapeStreamIn;
 	CIFile		shapeFileIn;

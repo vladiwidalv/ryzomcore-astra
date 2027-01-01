@@ -57,7 +57,7 @@ namespace NL3D {
 
 
 std::vector<CPSCollisionInfo> CPSLocated::_Collisions;
-CPSCollisionInfo *CPSLocated::_FirstCollision = nullptr;
+CPSCollisionInfo *CPSLocated::_FirstCollision = NULL;
 
 
 
@@ -2979,7 +2979,7 @@ void	CPSLocatedBindable::setExternID(uint32 id)
 {
 	NL_PS_FUNC(CPSLocatedBindable_setExternID)
 	if (id == _ExternID) return;
-	CParticleSystem *ps = nullptr;
+	CParticleSystem *ps = NULL;
 	if (_Owner && _Owner->getOwner())
 	{
 		ps = _Owner->getOwner();

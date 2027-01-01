@@ -63,7 +63,7 @@ namespace NL3D
 using NLMISC::lowbias32;
 
 uint32										CParticleSystem::NbParticlesDrawn = 0;
-UPSSoundServer *							CParticleSystem::_SoundServer = nullptr;
+UPSSoundServer *							CParticleSystem::_SoundServer = NULL;
 CParticleSystem::TGlobalValuesMap			CParticleSystem::_GlobalValuesMap;
 CParticleSystem::TGlobalVectorValuesMap		CParticleSystem::_GlobalVectorValuesMap;
 
@@ -95,7 +95,7 @@ static const float PS_MIN_TIMEOUT = 1.f; // the test that check if there are no 
 	bool CParticleSystem::_SerialIdentifiers = false;
 #endif
 bool CParticleSystem::_ForceDisplayBBox = false;
-CParticleSystemModel *CParticleSystem::OwnerModel = nullptr;
+CParticleSystemModel *CParticleSystem::OwnerModel = NULL;
 
 
 

@@ -251,7 +251,7 @@ std::vector<PMAXLOAD::SLoadedMax *> g_ExtraEditableScenes;
 std::vector<SEditableFileInfo> g_EditableFiles;
 // The first-opened file's scene (heap-owned like every other, registered in
 // g_ExtraEditableScenes); NULLed when that file closes. Legacy fallback reads only.
-PMAXLOAD::SLoadedMax *g_PrimaryLm = nullptr;
+PMAXLOAD::SLoadedMax *g_PrimaryLm = NULL;
 // When true, every non-forceFrozen zone is a paint target (open-everything mode).
 // Default false = exporter-faithful eligibility (one editable zone per normal .max).
 bool g_AllZones = false;
@@ -259,7 +259,7 @@ bool g_AllZones = false;
 float g_SessionCellSize = 160.f;
 float g_SessionSnap = 1.f;
 bool g_SessionLockBorders = false;
-NL3D::CTileBank *g_SessionBank = nullptr;
+NL3D::CTileBank *g_SessionBank = NULL;
 // Ecosystem self-instances: board-driven placements. Primary zones sit at the layout origin
 // (rot 0, no mirror); each --place adds a display-level duplicate sharing the same Node
 // pointers (paint_core carrier keying) with geometry transformed about the FOOTPRINT-block
@@ -659,7 +659,7 @@ printf(" PatchLiveUpdate %s\n", g_PatchLiveUpdate ? "per-frame" : "on release on
 
 // Bound-key test helpers (0 = unbound). g_ViewerAsync is the viewer's UDriver AsyncListener
 // (set for the duration of runViewer; headless modes never touch it).
-NLMISC::CEventListenerAsync *g_ViewerAsync = nullptr;
+NLMISC::CEventListenerAsync *g_ViewerAsync = NULL;
 // painterscript: --lua-script path; file-static so runViewer's pre-pass sees
 // it without widening the signature (mirrors scriptPath's flow).
 std::string g_LuaScriptPath;
@@ -1286,8 +1286,8 @@ args.addArg("", "instances", "NxM",
 	// Shared UDriver + EditorUI for the startup screens and (optionally) the viewer.
 	// Owned here when the startup path opens a window; runViewer receives them and must
 	// not release them. Legacy .max path still lets runViewer create its own driver.
-	NL3D::UDriver *sharedDriver = nullptr;
-	ZPUI::CEditorUI *sharedEditorUI = nullptr;
+	NL3D::UDriver *sharedDriver = NULL;
+	ZPUI::CEditorUI *sharedEditorUI = NULL;
 	bool ownsSharedHost = false;
 
 	// ---- Startup flow: discover + auto / interactive screens ----
@@ -1920,7 +1920,7 @@ args.addArg("", "instances", "NxM",
 			                "(10 files; zone-id space)\n");
 			return 1;
 		}
-		PMAXLOAD::SLoadedMax *sceneLm = nullptr;
+		PMAXLOAD::SLoadedMax *sceneLm = NULL;
 		if (ei == 0)
 		{
 			// Uniform ownership : the first file registers exactly like the others

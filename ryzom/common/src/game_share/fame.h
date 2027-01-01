@@ -73,7 +73,7 @@ public:
 	public:
 		bool getCultThresholdForCiv( PVP_CLAN::TPVPClan civ, sint32& kami, sint32& karavan, sint32& neutral) const
 		{
-			const CTribeCultThreshold * tc = nullptr;
+			const CTribeCultThreshold * tc = NULL;
 			switch( civ )
 			{
 			case PVP_CLAN::Matis:

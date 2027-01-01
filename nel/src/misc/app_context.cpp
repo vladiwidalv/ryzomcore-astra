@@ -32,11 +32,11 @@ namespace NLMISC
 {
 
 //INelContext *NelContext = NULL;
-INelContext *INelContext::_NelContext = nullptr;
+INelContext *INelContext::_NelContext = NULL;
 
 INelContext ** INelContext::_getInstance()
 {
-	static INelContext *nelContext = nullptr;
+	static INelContext *nelContext = NULL;
 
 	return &nelContext;
 }

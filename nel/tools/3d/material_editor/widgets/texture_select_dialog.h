@@ -219,27 +219,27 @@ private:
 	void applyFolderFilter();
 	int rowOf(const QTreeWidgetItem *item) const;
 
-	CThumbnailProvider *m_Provider = nullptr;
-	CTextureBrowser *m_Browser = nullptr;
-	QTreeWidget *m_FolderList = nullptr;
-	QLineEdit *m_FolderFilter = nullptr;
-	QToolButton *m_Refresh = nullptr;
-	QLabel *m_Notes = nullptr;
-	QPlainTextEdit *m_NoteDetails = nullptr;
-	QTreeView *m_Tree = nullptr;
-	QFileSystemModel *m_FsModel = nullptr;
-	QFileIconProvider *m_IconProvider = nullptr;
-	QSplitter *m_LeftSplitter = nullptr;
-	QLineEdit *m_Filter = nullptr;
-	QCheckBox *m_SplitChannels = nullptr;
-	QLabel *m_Status = nullptr;
-	QPushButton *m_SelectButton = nullptr;
-	QPushButton *m_CancelButton = nullptr;
+	CThumbnailProvider *m_Provider = NULL;
+	CTextureBrowser *m_Browser = NULL;
+	QTreeWidget *m_FolderList = NULL;
+	QLineEdit *m_FolderFilter = NULL;
+	QToolButton *m_Refresh = NULL;
+	QLabel *m_Notes = NULL;
+	QPlainTextEdit *m_NoteDetails = NULL;
+	QTreeView *m_Tree = NULL;
+	QFileSystemModel *m_FsModel = NULL;
+	QFileIconProvider *m_IconProvider = NULL;
+	QSplitter *m_LeftSplitter = NULL;
+	QLineEdit *m_Filter = NULL;
+	QCheckBox *m_SplitChannels = NULL;
+	QLabel *m_Status = NULL;
+	QPushButton *m_SelectButton = NULL;
+	QPushButton *m_CancelButton = NULL;
 
 	QList<STextureFolder> m_Folders;
 	QList<QTreeWidgetItem *> m_FolderItems;
 	QHash<QString, QTreeWidgetItem *> m_GroupItems;
-	QTreeWidgetItem *m_BrowseItem = nullptr;
+	QTreeWidgetItem *m_BrowseItem = NULL;
 	/// The groups that were open before the filter of the folders opened its own
 	QSet<QString> m_OpenBeforeFilter;
 	bool m_Filtering = false;
@@ -248,7 +248,7 @@ private:
 	QString m_BrowseBase;
 	QString m_BrowseText;
 	int m_BrowseRow = -1;
-	ITextureDialogSettings *m_Settings = nullptr;
+	ITextureDialogSettings *m_Settings = NULL;
 	QString m_CurrentFile;
 	/// The group a folder listed in several is shown in (the one of the settings)
 	QString m_PreferredGroup;

@@ -769,7 +769,7 @@ namespace NLGUI
 		if (trustedDomain && !trusted)
 			return;
 
-		struct curl_slist *cookies = nullptr;
+		struct curl_slist *cookies = NULL;
 		if (curl_easy_getinfo(curl, CURLINFO_COOKIELIST, &cookies) == CURLE_OK)
 		{
 			struct curl_slist *nc;

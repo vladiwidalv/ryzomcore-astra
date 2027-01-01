@@ -55,7 +55,7 @@ namespace R2 {
 
 namespace {
 
-CHeadlessHost *s_Host = nullptr;
+CHeadlessHost *s_Host = NULL;
 
 // registry keys, by address
 char s_ProjectionMetatableKey = 0;
@@ -1607,7 +1607,7 @@ R2H_FUNCTION(luaGetInstanceFromId)
 	// r2:getInstanceFromId(id)
 	if (lua_gettop(state) != 2 || lua_type(state, 2) != LUA_TSTRING)
 		return fail(state, std::string("getInstanceFromId: string expected, got ") + luaL_typename(state, 2));
-	CObject *found = nullptr;
+	CObject *found = NULL;
 	if (s_Host->m_Scenario->getHighLevel())
 		found = s_Host->m_Scenario->find(luaArgString(state, 2));
 	if (found && found->isTable())

@@ -42,10 +42,10 @@ const float		CNELU::DefLy=0.2f;
 const float		CNELU::DefLzNear=0.15f;
 const float		CNELU::DefLzFar=1000.0f;
 
-IDriver				*CNELU::Driver = nullptr;
-CScene				*CNELU::Scene = nullptr;
-CShapeBank			*CNELU::ShapeBank = nullptr;
-CVertexStreamManager*CNELU::MeshSkinManager = nullptr;
+IDriver				*CNELU::Driver = NULL;
+CScene				*CNELU::Scene = NULL;
+CShapeBank			*CNELU::ShapeBank = NULL;
+CVertexStreamManager*CNELU::MeshSkinManager = NULL;
 CRefPtr<CCamera>	CNELU::Camera;
 CEventServer		CNELU::EventServer;
 CEventListenerAsync	CNELU::AsyncListener;

@@ -135,8 +135,8 @@ public:
 class CUTMiscCommand : public testing::Test
 {
 protected:
-	TTest *t1 = nullptr;
-	TTest *t2 = nullptr;
+	TTest *t1 = NULL;
+	TTest *t2 = NULL;
 
 	void SetUp() override
 	{

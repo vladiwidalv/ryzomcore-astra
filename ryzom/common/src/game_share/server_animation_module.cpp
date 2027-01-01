@@ -646,7 +646,7 @@ public:
 	/// Returns whether the point has a z: the data comes from the client, and a coordinate it lacks is 0
 	bool setPrimPoint()
 	{
-		CObject* attr = nullptr;
+		CObject* attr = NULL;
 		CPrimPoint* point = dynamic_cast<CPrimPoint*>(_Primitive);
 
 		nlassert(point);
@@ -1480,7 +1480,7 @@ bool CServerAnimationModule::translateActToPrimitive(CInstanceMap& components, C
 
 
 	// Content Manager
-	IPrimitive *npcManager = nullptr;
+	IPrimitive *npcManager = NULL;
 
 	{
 		IPrimitive *npc_manager = dynamic_cast<IPrimitive *> (CClassRegistry::create ("CPrimZone"));
@@ -1498,7 +1498,7 @@ bool CServerAnimationModule::translateActToPrimitive(CInstanceMap& components, C
 		npcManager = npc_manager;
 	}
 
-	IPrimitive *zoneTriggerManager = nullptr;
+	IPrimitive *zoneTriggerManager = NULL;
 	// Trigger Manager
 	{
 		IPrimitive *npc_manager = dynamic_cast<IPrimitive *> (CClassRegistry::create ("CPrimZone"));
@@ -1522,7 +1522,7 @@ bool CServerAnimationModule::translateActToPrimitive(CInstanceMap& components, C
 
 		std::string aiMovement = aiState->toString("AiMovement");
 
-		IPrimitive *state = nullptr;
+		IPrimitive *state = NULL;
 
 		if (aiMovement == "follow_route")
 		{
@@ -1618,7 +1618,7 @@ bool CServerAnimationModule::translateActToPrimitive(CInstanceMap& components, C
 			npc_group->addPropertyByName("bot_vertical_pos", new CPropertyString("auto"));	// AJM
 			state->insertChild(npc_group);
 
-			IPrimitive *npc_group_parameters = nullptr;
+			IPrimitive *npc_group_parameters = NULL;
 			{
 
 				npc_group_parameters = dynamic_cast<IPrimitive *> (CClassRegistry::create ("CPrimNode"));
@@ -3278,7 +3278,7 @@ void CServerAnimationModule::onCharTargetReceived( NLNET::IModuleProxy *senderMo
 	uint32 SelectedNpcAct = 0;
 
 	CRtAct::TRtNpcs::const_iterator npcFound ( session->Acts[0]->RtNpcs.find(alias) );
-	CRtNpc * rtNpc = nullptr;
+	CRtNpc * rtNpc = NULL;
 	std::string name;
 	if (npcFound == session->Acts[0]->RtNpcs.end())
 	{
@@ -3301,7 +3301,7 @@ void CServerAnimationModule::onCharTargetReceived( NLNET::IModuleProxy *senderMo
 
 	CRtAct::TRtGrps & rtGrps = session->Acts[ SelectedNpcAct ]->RtGrps;
 	CRtAct::TRtGrps::const_iterator grpFound =	rtGrps.find(rtNpc->GrpAlias);
-	CRtGrp *rtGrp = nullptr;
+	CRtGrp *rtGrp = NULL;
 	if (grpFound != rtGrps.end())
 	{
 		rtGrp = grpFound->second.getPtr();
@@ -3623,7 +3623,7 @@ bool CServerAnimationModule::onProcessModuleMessage(IModuleProxy *senderModulePr
 				{
 					bool bFoundSession = false;
 					CAnimationSession *lastSession = _QueuedSessions.back();
-					CAnimationSession *animSession = nullptr;
+					CAnimationSession *animSession = NULL;
 					do
 					{
 						animSession = _QueuedSessions.front();
@@ -3886,7 +3886,7 @@ void CServerAnimationModule::scheduleStartSessionImpl(const CAnimationMessageAni
 IPrimitive* CServerAnimationModule::getEvent(CObject* event,CInstanceMap& components, const std::string& prefix,TSessionId scenarioId)
 {
 	//create the primitive event
-	IPrimitive* pEvent = nullptr;
+	IPrimitive* pEvent = NULL;
 	pEvent = dynamic_cast<IPrimitive *> (CClassRegistry::create ("CPrimNode"));
 	pEvent->addPropertyByName("class", new CPropertyString("npc_event_handler"));
 	pEvent->addPropertyByName("ai_type", new CPropertyString("NPC_EVENT"));	// AJM

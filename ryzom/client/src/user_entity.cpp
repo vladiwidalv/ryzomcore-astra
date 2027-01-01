@@ -120,7 +120,7 @@ extern void beastOrder (const std::string &orderStr, const std::string &beastInd
 // Out game received position
 NLMISC::CVectorD	UserEntityInitPos;
 NLMISC::CVector		UserEntityInitFront;
-CUserEntity			*UserEntity = nullptr;
+CUserEntity			*UserEntity = NULL;
 
 // Whether the user light is on, saved with the interface of the character
 static const char *const s_UserLightDb = "UI:SAVE:PLAYER_LIGHT";
@@ -1055,7 +1055,7 @@ void CUserEntity::applyMotion(CEntityCL *target)
 	// Remove Positions in stages
 	_Stages.removePosWithNoMode();
 	// Remove Positions in stages for the mount.
-	CCharacterCL *mount = nullptr;
+	CCharacterCL *mount = NULL;
 	if(parent() != CLFECOMMON::INVALID_SLOT)
 	{
 		mount = dynamic_cast<CCharacterCL *>(EntitiesMngr.entity(parent()));
@@ -2470,8 +2470,8 @@ void CUserEntity::updateSound(const TTime &time)
 	static TTime	previousTime = 0;
 	static TTime	stepTime = 0;
 	static bool		leftRight = false;
-	static NLSOUND::CSoundAnimMarker	*leftStep = nullptr;
-	static NLSOUND::CSoundAnimMarker	*rightStep = nullptr;
+	static NLSOUND::CSoundAnimMarker	*leftStep = NULL;
+	static NLSOUND::CSoundAnimMarker	*rightStep = NULL;
 
 	// TODO : Remove when bug corrected:
 	if (_Gender == GSGENDER::unknown)
@@ -2687,7 +2687,7 @@ void CUserEntity::selection(const CLFECOMMON::TCLEntityId &slot)	// virtual
 	// Get the new target UID, and set in Database
 	uint	tgtSlot= _Selection;
 	uint32	tgtEntityId= CLFECOMMON::INVALID_CLIENT_DATASET_INDEX;
-	CEntityCL *entity = nullptr;
+	CEntityCL *entity = NULL;
 	if (tgtSlot!=CLFECOMMON::INVALID_SLOT)
 	{
 		entity = EntitiesMngr.entity(tgtSlot);

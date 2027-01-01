@@ -658,8 +658,8 @@ bool applyPhysiqueSkinning(NL3D::CMesh::CMeshBuild &buildMesh,
 {
 	// Locate the skinning modifier + its mod-app slot: a Skin first, as the reference export does, then a
 	// Physique.
-	CSceneClass *physMod = nullptr;
-	CStorageContainer *physApp = nullptr;
+	CSceneClass *physMod = NULL;
+	CStorageContainer *physApp = NULL;
 	bool isSkin = false;
 	for (uint pass = 0; pass < 2 && !physMod; ++pass)
 	{
@@ -738,7 +738,7 @@ bool applyPhysiqueSkinning(NL3D::CMesh::CMeshBuild &buildMesh,
 	}
 
 	// Skeleton root from the first resolvable bone influence (same idea as getSkeletonRootBone).
-	INode *skelRoot = nullptr;
+	INode *skelRoot = NULL;
 	for (uint v = 0; v < vertWeights.size() && !skelRoot; ++v)
 	{
 		for (uint b = 0; b < vertWeights[v].size(); ++b)

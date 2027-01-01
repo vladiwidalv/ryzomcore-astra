@@ -39,7 +39,7 @@ using namespace std;
 #define new DEBUG_NEW
 #endif
 
-NLMISC::CMemDisplayer *TmpDebugDisplayer = nullptr;
+NLMISC::CMemDisplayer *TmpDebugDisplayer = NULL;
 //NLMISC::CLog		  *TmpDebugLogger = NULL;
 
 
@@ -1288,7 +1288,7 @@ void				CMirroredDataSet::accessNewPropTracker( bool self, TPropertyIndex propIn
 	else
 	{
 		// Search smid in the existing prop trackers for all property names (may already exist if another local service has group notification)
-		const CChangeTrackerClient *groupTracker = nullptr;
+		const CChangeTrackerClient *groupTracker = NULL;
 		TTrackersLists::const_iterator itl;
 		for ( itl=_PropTrackers.begin(); itl!=_PropTrackers.end(); ++itl )
 		{

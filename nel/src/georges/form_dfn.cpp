@@ -763,7 +763,7 @@ bool	CFormDfn::getEntryByName (const std::string &name, CFormDfn::CEntry **entry
 		}
 		entryIndex--;
 	}
-	*entry = nullptr;
+	*entry = NULL;
 	return	false;
 }
 
@@ -775,7 +775,7 @@ bool	CFormDfn::getEntryDfnByName (const std::string &name, UFormDfn **dfn)
 		*dfn=entry->getDfnPtr();
 		return	true;
 	}
-	*dfn = nullptr;
+	*dfn = NULL;
 	return	false;
 }
 

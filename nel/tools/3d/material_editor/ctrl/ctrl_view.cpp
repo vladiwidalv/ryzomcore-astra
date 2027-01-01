@@ -1097,7 +1097,7 @@ void methodPanoply(CEditorCtrl &ctrl, CCtrlCall &call)
 	{
 		for (const auto &member : colors.members())
 		{
-			const CPanoplyView::SSlot *slot = nullptr;
+			const CPanoplyView::SSlot *slot = NULL;
 			for (const CPanoplyView::SSlot &s : panoply->colorSlots())
 				if (s.Mask == member.first)
 					slot = &s;

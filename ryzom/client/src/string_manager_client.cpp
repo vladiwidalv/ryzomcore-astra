@@ -44,13 +44,13 @@ namespace STRING_MANAGER
 	map<string, CStringManagerClient::CItem> CStringManagerClient::_SpecItem_TempMap;
 	map<string, string> CStringManagerClient::_DynStrings;
 	bool CStringManagerClient::_SpecItem_MemoryCompressed = false;
-	char *CStringManagerClient::_SpecItem_Labels = nullptr;
-	char *CStringManagerClient::_SpecItem_NameDesc = nullptr;
+	char *CStringManagerClient::_SpecItem_Labels = NULL;
+	char *CStringManagerClient::_SpecItem_NameDesc = NULL;
 	vector<CStringManagerClient::CItemLight> CStringManagerClient::_SpecItems;
 	bool MustReleaseStaticArrays = true;
 
 
-	CStringManagerClient *CStringManagerClient::_Instance = nullptr;
+	CStringManagerClient *CStringManagerClient::_Instance = NULL;
 	string CStringManagerClient::_WaitString("???");
 
 

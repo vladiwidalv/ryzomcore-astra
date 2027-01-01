@@ -272,7 +272,7 @@ struct SWait
 	QString Target;
 	bool Job = false;
 	/// The job the call started (doc.export): its answer is about that one.
-	const CToolJob *Started = nullptr;
+	const CToolJob *Started = NULL;
 };
 
 void methodExportPlan(CEditorCtrl &ctrl, CCtrlCall &call)

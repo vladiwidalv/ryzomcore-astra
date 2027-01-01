@@ -72,7 +72,7 @@ void CNPCEditor::updateNPCView(uint slot)
 			nlwarning("<CNPCEditor::updateNPCView> can't retrieve character 3d view, or bad type");
 		}
 
-		CInterface3DCharacter *char3DI = nullptr;
+		CInterface3DCharacter *char3DI = NULL;
 		if (sceneI->getCharacter3DCount() != 0)
 		{
 			char3DI = sceneI->getCharacter3D(0);
@@ -83,7 +83,7 @@ void CNPCEditor::updateNPCView(uint slot)
 		}
 		else
 		{
-			CCharacter3D * char3D = nullptr;
+			CCharacter3D * char3D = NULL;
 			char3D = char3DI->getCharacter3D();
 			if (char3D == nullptr)
 			{

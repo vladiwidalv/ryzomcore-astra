@@ -191,7 +191,7 @@ int main(int argc, char **argv)
 		put(s_Log);
 #ifdef _WIN32
 		SetErrorMode(SEM_NOGPFAULTERRORBOX | SEM_FAILCRITICALERRORS);
-		volatile int *nowhere = nullptr;
+		volatile int *nowhere = NULL;
 		*nowhere = 1;
 #else
 		signal(SIGSEGV, SIG_DFL);

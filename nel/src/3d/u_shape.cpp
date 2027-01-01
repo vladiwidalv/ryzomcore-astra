@@ -41,7 +41,7 @@ bool		UShape::getMeshTriangles(std::vector<NLMISC::CVector> &vertices, std::vect
 	// **** try to get a CMeshGeom
 	CMesh				*mesh= dynamic_cast<CMesh*>(_Object);
 	CMeshMultiLod		*meshMulti= dynamic_cast<CMeshMultiLod*>(_Object);
-	const CMeshGeom		*meshGeom = nullptr;
+	const CMeshGeom		*meshGeom = NULL;
 	if(mesh)
 	{
 		meshGeom= &mesh->getMeshGeom();

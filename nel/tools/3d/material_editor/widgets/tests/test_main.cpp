@@ -108,8 +108,8 @@ private:
 	int m_Argc = 0;
 	char m_Name[32] = "nl_material_editor_widgets_test";
 	char *m_Argv[2] = { nullptr, nullptr };
-	QApplication *m_App = nullptr;
-	NLMISC::CApplicationContext *m_Context = nullptr;
+	QApplication *m_App = NULL;
+	NLMISC::CApplicationContext *m_Context = NULL;
 };
 
 // registered before main() runs

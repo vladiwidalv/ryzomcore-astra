@@ -270,7 +270,7 @@ int main(int argc, char **argv)
 		return 1;
 	}
 
-	IDriver *drv = nullptr;
+	IDriver *drv = NULL;
 	try
 	{
 		drv = CDRU::createGlEs3Driver();

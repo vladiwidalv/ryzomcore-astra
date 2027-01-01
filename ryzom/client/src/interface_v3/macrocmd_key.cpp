@@ -96,7 +96,7 @@ void addKeyLine (CGroupList *pParent, const string &keyName, const string &short
 	vector< pair<string, string> > vParams;
 	vParams.push_back(make_pair(string("id"), templateId));
 	vParams.push_back(make_pair(string("lineid"), toString(lineId)));
-	CInterfaceGroup *pKeysLine = nullptr;
+	CInterfaceGroup *pKeysLine = NULL;
 	pKeysLine = CWidgetManager::getInstance()->getParser()->createGroupInstance (TEMPLATE_KEYS_GROUP, pParent->getId(), vParams);
 	if (pKeysLine == nullptr) return;
 
@@ -544,8 +544,8 @@ void CModalContainerEditCmd::activateFrom (const std::string &cmdName, const std
 	// Get current action manager and interface category index from cmdName
 	uint i, j, k;
 	bool bFound = false;
-	const CBaseAction *pBA = nullptr;
-	CActionsManager *pAM = nullptr;
+	const CBaseAction *pBA = NULL;
+	CActionsManager *pAM = NULL;
 	uint catCBIndex = 0;
 	uint actCBIndex = 0;
 	for (i=0; i < pMCM->ActionManagers.size(); ++i)

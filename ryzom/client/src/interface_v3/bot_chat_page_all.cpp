@@ -33,7 +33,7 @@
 #include "../global.h"
 
 
-CBotChatPageAll *BotChatPageAll = nullptr;
+CBotChatPageAll *BotChatPageAll = NULL;
 
 // *******************************************************************
 CBotChatPageAll::CBotChatPageAll()

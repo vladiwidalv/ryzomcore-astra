@@ -245,7 +245,7 @@ void createOptionalCatUI()
 
 	// Update optional categories
 
-	CInterfaceGroup *pPrevLine = nullptr;
+	CInterfaceGroup *pPrevLine = NULL;
 	for(uint i = 0; i < InfoOnPatch.OptCat.size(); i++)
 	{
 		vector< pair < string, string > > params;
@@ -1261,7 +1261,7 @@ void initShardDisplay()
 		Shards.push_back(s);
 	}*/
 
-	CInterfaceGroup *pPrevLine = nullptr;
+	CInterfaceGroup *pPrevLine = NULL;
 	for(uint i = 0; i < Shards.size(); i++)
 	{
 		vector< pair < string, string > > params;
@@ -1479,7 +1479,7 @@ class CAHShardSelect : public IActionHandler
 
 		CInterfaceManager *pIM = CInterfaceManager::getInstance();
 
-		CCtrlButton *pCB = nullptr;
+		CCtrlButton *pCB = NULL;
 		// Unselect
 		if (ShardSelected != -1)
 		{
@@ -3261,7 +3261,7 @@ string selectShard(uint32 shardId, string &cookie, string &addr)
 
 		std::vector<std::string>	patchURIs;
 
-		CShard*	shard = nullptr;
+		CShard*	shard = NULL;
 		uint	i;
 		for (i=0; i<Shards.size(); ++i)
 		{

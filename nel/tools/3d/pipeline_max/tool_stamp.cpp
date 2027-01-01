@@ -501,9 +501,9 @@ bool stampSummaryNames(std::vector<uint8> &summary, uint &lines, std::string &er
 bool stampToolSave(std::vector<std::pair<std::string, std::vector<uint8> > > &streams, SToolStampReport &report, std::string &err)
 {
 	report = SToolStampReport();
-	std::vector<uint8> *config = nullptr;
-	std::vector<uint8> *summary = nullptr;
-	const std::vector<uint8> *scene = nullptr;
+	std::vector<uint8> *config = NULL;
+	std::vector<uint8> *summary = NULL;
+	const std::vector<uint8> *scene = NULL;
 	for (size_t i = 0; i < streams.size(); ++i)
 	{
 		if (streams[i].first == "Config") config = &streams[i].second;

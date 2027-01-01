@@ -87,7 +87,7 @@ CMovePrimitive::~CMovePrimitive ()
 void CMovePrimitive::removeCollisionOTInfo (CCollisionOTInfo *toRemove)
 {
 	// Should be ok
-	CCollisionOTInfo	*previousElement = nullptr;
+	CCollisionOTInfo	*previousElement = NULL;
 	CCollisionOTInfo	*element=_RootOTInfo;
 	nlassert (element);
 

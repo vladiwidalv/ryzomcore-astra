@@ -216,7 +216,7 @@ CAudioMixerUser::~CAudioMixerUser()
 
 void CAudioMixerUser::initClusteredSound(NL3D::UScene *uscene, float minGain, float maxDistance, float portalInterpolate)
 {
-	NL3D::CScene *scene = nullptr;
+	NL3D::CScene *scene = NULL;
 	if (uscene) scene = &(static_cast<NL3D::CSceneUser*>(uscene)->getScene());
 
 	initClusteredSound(scene, minGain, maxDistance, portalInterpolate);
@@ -750,7 +750,7 @@ void CAudioMixerUser::initDevice(const std::string &deviceName, const CInitInfo 
 
 	// try to load default configuration from george sheet
 
-	NLGEORGES::UFormLoader *formLoader = nullptr;
+	NLGEORGES::UFormLoader *formLoader = NULL;
 
 	try
 	{
@@ -1280,7 +1280,7 @@ void CAudioMixerUser::initUserVar()
 /// Build the sound bank packed sheets file from georges sound sheet files with .sound extension in the search path, and return the path to the written file.
 std::string UAudioMixer::buildSoundBank(const std::string &packedSheetDir)
 {
-	CGroupControllerRoot *tempRoot = nullptr;
+	CGroupControllerRoot *tempRoot = NULL;
 	if (!CGroupControllerRoot::isInitialized())
 		tempRoot = new CGroupControllerRoot();
 	std::string dir = CPath::standardizePath(packedSheetDir, true);
@@ -2103,7 +2103,7 @@ USource				*CAudioMixerUser::createSource( TSoundId id, bool spawn, TSpawnEndCal
 		return nullptr;
 	}
 
-	USource *ret = nullptr;
+	USource *ret = NULL;
 
 	if (_AutoLoadSample)
 	{

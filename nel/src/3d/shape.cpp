@@ -127,7 +127,7 @@ void CShapeStream::serial(NLMISC::IStream &f)
 		f.serialOwnedPolyPtr(_Shape);
 		return;
 	}
-	IStreamable *read = nullptr;
+	IStreamable *read = NULL;
 	f.serialOwnedPolyPtr(read);
 	_Shape = dynamic_cast<IShape *>(read);
 	if (read && !_Shape)

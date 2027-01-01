@@ -706,7 +706,7 @@ bool zpSaveTo(const std::string &target)
 	// board-session saves stamp neighbor-hints appdata (legacy --save does not)
 	writeNeighborHintsIfBoardSession();
 	// Pick the (only) dirty file's scene when multi; else primary
-	const SEditableFileInfo *srcFile = nullptr;
+	const SEditableFileInfo *srcFile = NULL;
 	if (!g_EditableFiles.empty())
 	{
 		for (size_t i = 0; i < g_EditableFiles.size(); ++i)

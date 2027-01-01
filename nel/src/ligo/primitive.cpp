@@ -39,7 +39,7 @@ const uint32 NLLIGO_PRIMITIVE_VERSION = 1;
 namespace NLLIGO
 {
 
-CPrimitiveContext	*CPrimitiveContext::_Instance = nullptr;
+CPrimitiveContext	*CPrimitiveContext::_Instance = NULL;
 
 
 // ***************************************************************************
@@ -1252,7 +1252,7 @@ const	IPrimitive	*IPrimitive::getPrimitive	(const	std::string	&absoluteOrRelativ
 			path.erase(0, indexStr);
 		}
 		childName=toUpperAscii(childName);
-		const	IPrimitive*child = nullptr;
+		const	IPrimitive*child = NULL;
 		uint	childIndex;
 		for	(childIndex=0;childIndex<cursor->getNumChildren();childIndex++)
 		{
@@ -1694,7 +1694,7 @@ bool IPrimitive::read (xmlNodePtr xmlNode, const std::string &filename, uint ver
 				if (GetPropertyString (type, filename, propNode, "TYPE"))
 				{
 					// The property
-					IProperty *property = nullptr;
+					IProperty *property = NULL;
 
 					// Check the type
 					if (type == "string")
@@ -1884,8 +1884,8 @@ void IPrimitive::initDefaultValues (CLigoConfig &config)
 		{
 			const CPrimitiveClass::CParameter &parameter = primitiveClass->Parameters[i];
 
-			CPropertyString *pString = nullptr;
-			CPropertyStringArray *pStringArray = nullptr;
+			CPropertyString *pString = NULL;
+			CPropertyStringArray *pStringArray = NULL;
 
 			IProperty *result;
 			nlverify (getPropertyByName (parameter.Name.c_str(), result));
@@ -2595,7 +2595,7 @@ void CPrimitives::serial(NLMISC::IStream &f)
 void CPrimitives::convertAddPrimitive (IPrimitive *child, const IPrimitive *prim, bool hidden)
 {
 	// The primitve
-	IPrimitive *primitive = nullptr;
+	IPrimitive *primitive = NULL;
 
 	// What kind of primitive ?
 	const CPrimPoint *oldPoint = dynamic_cast<const CPrimPoint *>(prim);

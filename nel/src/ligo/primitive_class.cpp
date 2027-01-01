@@ -619,7 +619,7 @@ void	CPrimitiveClass::CParameter::CConstStringValue::appendPrimPath(std::vector<
 		const	uint	nbChilds=(*it)->getNumChildren();
 		for (uint childIndex=0;childIndex<nbChilds;childIndex++)
 		{
-			const	IPrimitive*child = nullptr;
+			const	IPrimitive*child = NULL;
 			if	(	!(*it)->getChild(child,childIndex)
 				||	!child	)
 				continue;

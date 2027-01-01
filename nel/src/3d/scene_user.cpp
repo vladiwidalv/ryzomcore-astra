@@ -656,7 +656,7 @@ UInstanceGroup	*CSceneUser::findCameraClusterSystemFromRay(UInstanceGroup *start
 	NL3D_HAUTO_UI_SCENE;
 
 	CInstanceGroupUser	*uig= dynamic_cast<CInstanceGroupUser*>(startClusterSystem);
-	CInstanceGroup		*pIg = nullptr;
+	CInstanceGroup		*pIg = NULL;
 	if(uig)
 		pIg= &uig->_InstanceGroup;
 
@@ -1200,7 +1200,7 @@ void CSceneUser::fillWaterReflectionInfo(const CWaterReflectionManager::CActiveR
 {
 	// Maintain a U-level wrapper per render target texture (the same pass
 	// index maps to a different texture per view, so match by texture)
-	CTextureUser *wrapper = nullptr;
+	CTextureUser *wrapper = NULL;
 	for (uint i = 0; i < _WaterReflectionTextures.size(); ++i)
 	{
 		if (_WaterReflectionTextures[i]->getITexture() == refl.Texture)

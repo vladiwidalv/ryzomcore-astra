@@ -169,7 +169,7 @@ bool viewFromName(const std::string &name, SCubeView &view)
 		if (end == std::string::npos)
 			end = name.size();
 		const std::string part = name.substr(start, end - start);
-		const SFaceName *found = nullptr;
+		const SFaceName *found = NULL;
 		for (const SFaceName &face : s_FaceNames)
 		{
 			if (part == face.Name)

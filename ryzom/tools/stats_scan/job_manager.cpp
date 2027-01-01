@@ -41,7 +41,7 @@ private:
 
 CJobManager* CJobManager::getInstance()
 {
-	static CJobManager* mgr = nullptr;
+	static CJobManager* mgr = NULL;
 	if (mgr == nullptr)
 	{
 		mgr=new CJobManager;

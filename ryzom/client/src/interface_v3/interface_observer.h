@@ -117,7 +117,7 @@ public:
 		}
 
 
-		IInterfaceObserver* obs = nullptr;
+		IInterfaceObserver* obs = NULL;
 
 		char * end = ptr.getDatas() + strlen( ptr.getDatas() );
 		char * dataTok = strtok( ptr.getDatas()," ,");

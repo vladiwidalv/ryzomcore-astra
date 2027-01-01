@@ -94,7 +94,7 @@ public:
 	void reserve(uint capacity)
 	{
 		if (capacity < _Capacity) return;
-		uint8 *newStart = nullptr;
+		uint8 *newStart = NULL;
 		try
 		{
 			newStart = new uint8[sizeof(T) * capacity + (1 << snapPower)];

@@ -847,7 +847,7 @@ void CConfigFile::setCallback (const string &VarName, void (*cb)(CConfigFile::CV
 // ***************************************************************************
 
 
-vector<CConfigFile *> *CConfigFile::_ConfigFiles = nullptr;
+vector<CConfigFile *> *CConfigFile::_ConfigFiles = NULL;
 
 uint32	CConfigFile::_Timeout = 1000;
 

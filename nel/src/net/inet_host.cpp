@@ -178,7 +178,7 @@ void CInetHost::set(const std::string &hostname, uint16 port)
 	ADDRINFOW *res = NULL;
 	ADDRINFOW hints;
 #else
-	struct addrinfo *res = nullptr;
+	struct addrinfo *res = NULL;
 	struct addrinfo hints;
 #endif
 	memset(&hints, 0, sizeof(hints));
@@ -332,7 +332,7 @@ CInetHost CInetHost::localAddresses(uint16 port, bool sort, bool loopback)
 	std::vector<CInetAddress> skipLoopback;
 	host.m_Addresses.clear();
 
-	addrinfo *result = nullptr;
+	addrinfo *result = NULL;
 	addrinfo hints;
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_socktype = SOCK_STREAM;

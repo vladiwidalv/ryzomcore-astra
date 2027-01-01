@@ -70,8 +70,8 @@ H_AUTO_DECL ( RZ_Client_Entity_Animation_Mngr )
 ////////////////////
 // STATIC MEMBERS //
 ////////////////////
-CEntityAnimationManager	*CEntityAnimationManager::_Instance			= nullptr;
-NL3D::UPlayListManager	*CEntityAnimationManager::_PlayListManager	= nullptr;
+CEntityAnimationManager	*CEntityAnimationManager::_Instance			= NULL;
+NL3D::UPlayListManager	*CEntityAnimationManager::_PlayListManager	= NULL;
 
 
 ////////////////////

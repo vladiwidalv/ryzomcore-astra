@@ -934,7 +934,7 @@ void CInterfaceDDX::CPresetObs::update(ICDBNode* node)
 // ***************************************************************************
 
 // ***************************************************************************
-CDDXManager* CDDXManager::_Instance = nullptr;
+CDDXManager* CDDXManager::_Instance = NULL;
 
 // ***************************************************************************
 CDDXManager::CDDXManager()
@@ -1090,7 +1090,7 @@ public:
 		// Search for a ddx in the parents
 		CInterfaceGroup *pIG = pCB->getParent();
 		bool found = false;
-		CInterfaceDDX *pDDX = nullptr;
+		CInterfaceDDX *pDDX = NULL;
 		while (!found)
 		{
 			pDDX = pDM->getFromParent(pIG->getId());
@@ -1118,7 +1118,7 @@ public:
 		// Search for a ddx in the parents
 		CInterfaceGroup *pIG = pCaller->getParent();
 		bool found = false;
-		CInterfaceDDX *pDDX = nullptr;
+		CInterfaceDDX *pDDX = NULL;
 		while (!found)
 		{
 			pDDX = pDM->getFromParent(pIG->getId());

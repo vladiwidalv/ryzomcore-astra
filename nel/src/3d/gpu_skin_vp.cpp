@@ -110,7 +110,7 @@ static const char *s_GPUSkinInsertGLSL =
 	"}\n";
 // clang-format on
 
-static CVertexProgram *s_GPUSkinInsertVP = nullptr;
+static CVertexProgram *s_GPUSkinInsertVP = NULL;
 
 CVertexProgram *getGPUSkinInsertVP()
 {
@@ -176,7 +176,7 @@ static const char *s_GPUSkinSimpleInsertGLSL =
 	"    tangent = vec4(normalize(skinnedTan), tangent.w);\n"
 	"}\n";
 
-static CVertexProgram *s_GPUSkinSimpleInsertVP = nullptr;
+static CVertexProgram *s_GPUSkinSimpleInsertVP = NULL;
 
 CVertexProgram *getGPUSkinSimpleInsertVP()
 {

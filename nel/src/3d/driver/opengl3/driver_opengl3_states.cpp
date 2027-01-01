@@ -359,7 +359,7 @@ void CDriverGLStates3::checkBindings()
 				    (sint)size, (uint)type, (sint)(normalized != 0), (sint)stride);
 			}
 
-			GLvoid *pointer = nullptr;
+			GLvoid *pointer = NULL;
 			nglGetVertexAttribPointerv(i, GL_VERTEX_ATTRIB_ARRAY_POINTER, &pointer);
 			if (pointer != cached.Pointer && warnBinding(BindingCheckAttribPointer))
 				nlwarning("3D: state cache: attribute %u starts at offset %p in the cache and at offset %p in GL", i, cached.Pointer, pointer);

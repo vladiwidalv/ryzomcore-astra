@@ -103,7 +103,7 @@ public:
 	}
 
 private:
-	NLMISC::CApplicationContext *m_Context = nullptr;
+	NLMISC::CApplicationContext *m_Context = NULL;
 };
 
 ::testing::Environment *const s_NelEnvironment = ::testing::AddGlobalTestEnvironment(new CNelEnvironment());

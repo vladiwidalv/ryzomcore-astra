@@ -294,7 +294,7 @@ std::string CToolCreateEntity::cloneEntityIntoScenario(CEntityCL *clonee,
 			props->set("Sex", (double)vA.PropertySubData.Sex);
 
 			CVisualSlotManager * vsManager = CVisualSlotManager::getInstance();
-			NLMISC::CSheetId * sheetId = nullptr;
+			NLMISC::CSheetId * sheetId = NULL;
 
 			if(vA.PropertySubData.HatModel == 0)
 			{

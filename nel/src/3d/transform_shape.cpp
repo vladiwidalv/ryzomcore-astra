@@ -213,7 +213,7 @@ void	CTransformShape::traverseRender()
 
 		// shape must be rendered in a CMeshBlockManager ??
 		float polygonCount = 0.f;
-		IMeshGeom	*meshGeom = nullptr;
+		IMeshGeom	*meshGeom = NULL;
 		// true only if in pass opaque
 		if( currentPassOpaque )
 			meshGeom= Shape->supportMeshBlockRendering(this, polygonCount);

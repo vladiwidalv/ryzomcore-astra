@@ -136,8 +136,8 @@ namespace R2
 extern bool SetMousePosFirstTime;
 
 extern EGSPD::CSeason::TSeason	ManualSeasonValue;
-UTextureFile			*LoadingBitmap = nullptr;
-UTextureFile			*LoadingBitmapFull = nullptr;
+UTextureFile			*LoadingBitmap = NULL;
+UTextureFile			*LoadingBitmapFull = NULL;
 UMaterial				LoadingMaterial;
 UMaterial				LoadingMaterialFull = nullptr;
 std::string				LoadingBitmapFilename;

@@ -52,8 +52,8 @@ namespace NLGUI
 	//
 	CInterfaceLink *CInterfaceLink::_FirstTriggeredLink[2] = { nullptr, nullptr };
 	CInterfaceLink *CInterfaceLink::_LastTriggeredLink[2] = { nullptr, nullptr };
-	CInterfaceLink *CInterfaceLink::_CurrUpdatedLink = nullptr;
-	CInterfaceLink *CInterfaceLink::_NextUpdatedLink = nullptr;
+	CInterfaceLink *CInterfaceLink::_CurrUpdatedLink = NULL;
+	CInterfaceLink *CInterfaceLink::_NextUpdatedLink = NULL;
 	uint CInterfaceLink::_CurrentTriggeredLinkList = 0;
 
 	bool CInterfaceLink::_UpdateAllLinks = false;
@@ -516,7 +516,7 @@ namespace NLGUI
 		}
 		std::string elmPath;
 		std::string elmProp;
-		CInterfaceElement *elm = nullptr;
+		CInterfaceElement *elm = NULL;
 		if (parentGroup)
 		{
 			if (lastPos == std::string::npos)

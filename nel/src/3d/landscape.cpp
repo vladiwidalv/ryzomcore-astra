@@ -1071,7 +1071,7 @@ void			CLandscape::render(const CVector &refineCenter, const CVector &frontVecto
 
 	// values in Stencil Buffer which match with landscape are replace by 128
 	// rest of Stencil is replace by 0.
-	CScene *scene = nullptr;
+	CScene *scene = NULL;
 	if (OwnerModel)
 	{
 		scene = OwnerModel->getOwnerScene();
@@ -2295,8 +2295,8 @@ uint		CLandscape::getTileLightMap(CRGBA  map[NL_TILE_LIGHTMAP_SIZE*NL_TILE_LIGHT
 
 	// 1. Search the first texture which has a free tile.
 	//==================================================
-	CTextureNear	*nearText = nullptr;
-	CPatchRdrPass	*nearRdrPass = nullptr;
+	CTextureNear	*nearText = NULL;
+	CPatchRdrPass	*nearRdrPass = NULL;
 	for(textNum=0;textNum<(sint)_TextureNears.size();textNum++)
 	{
 		nearRdrPass= _TextureNears[textNum];

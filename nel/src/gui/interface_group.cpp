@@ -1459,7 +1459,7 @@ namespace NLGUI
 		_MaxWReal = _MaxW;
 		_MaxHReal = _MaxH;
 
-		CInterfaceElement *el = nullptr;
+		CInterfaceElement *el = NULL;
 
 		if (_ParentSizeMax != nullptr)
 		{
@@ -2513,7 +2513,7 @@ namespace NLGUI
 	// ------------------------------------------------------------------------------------------------
 	CInterfaceElement* CInterfaceGroup::findFromShortId(const std::string &id)
 	{
-		CInterfaceElement* element = nullptr;
+		CInterfaceElement* element = NULL;
 		element = getView(id);
 		if (!element) element = getCtrl(id);
 		if (!element) element = getGroup(id);

@@ -481,7 +481,7 @@ void CAutomatonListSheet::build(const NLGEORGES::UFormElm &rootList)
 {
 	NLGEORGES::UFormLoader *formLoader = UFormLoader::createLoader();
 
-	const UFormElm *list = nullptr;
+	const UFormElm *list = NULL;
 	rootList.getNodeByName(&list, "list");
 	if(list)
 	{

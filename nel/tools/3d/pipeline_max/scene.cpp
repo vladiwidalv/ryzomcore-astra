@@ -582,7 +582,7 @@ bool CSceneClassContainer::findStorageIndex(const CSceneClass *storageObject, ui
 IStorageObject *CSceneClassContainer::createChunkById(uint16 id, bool container)
 {
 	// nldebug("Scene class id %x (%i)", (uint32)id, (uint32)id);
-	CSceneClass *sceneClass = nullptr;
+	CSceneClass *sceneClass = NULL;
 	switch (id)
 	{
 		// Special identifiers NOT resolved through ClassDirectory3 — the derived-object wrappers

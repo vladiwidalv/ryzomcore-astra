@@ -507,7 +507,7 @@ bool flagsOf(const CSceneClass *material, uint32 &flags)
 	const CStorageContainer::TStorageObjectContainer &orphans = material->orphanedChunks();
 	for (CStorageContainer::TStorageObjectConstIt it = orphans.begin(); it != orphans.end(); ++it)
 	{
-		const CStorageRaw *raw = nullptr;
+		const CStorageRaw *raw = NULL;
 		if (it->first == 0x4003) raw = dynamic_cast<const CStorageRaw *>(it->second);
 		else if (it->first == 0x4000)
 		{
@@ -525,7 +525,7 @@ bool mapForSlot(const CStdMat2 *standard, uint mapSlot, bool onlyEnabled, const 
 {
 	index = -1;
 	bool enabled = false;
-	CSceneClass *texmap = nullptr;
+	CSceneClass *texmap = NULL;
 	if (!CStdMat2::mapOf(standard, mapSlot, enabled, texmap) || !texmap) return true;
 	if (onlyEnabled && !enabled) return true;
 	uint32 at = 0;
@@ -899,7 +899,7 @@ bool CNelMaterial::makeOver(CScene *scene, CClassDirectory3 *classDirectory, CCo
 	for (size_t v = 0; failed.empty() && v < sizeof(s_BasicValues) / sizeof(s_BasicValues[0]); ++v)
 	{
 		const SBasicValue &basic = s_BasicValues[v];
-		CParamBlock2 *to = nullptr;
+		CParamBlock2 *to = NULL;
 		uint16 toId = 0;
 		if (!made.Material->findParam(def, basic.Name, to, toId, failed)) break;
 		uint16 fromId = 0;

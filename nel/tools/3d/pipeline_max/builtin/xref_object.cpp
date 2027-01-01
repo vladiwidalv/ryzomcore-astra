@@ -155,8 +155,8 @@ void CXRefObject::decodeLayout()
 	m_SourceHandle = 0;
 	m_ProxyFileName.clear();
 	m_ProxyObjectName.clear();
-	const CStorageContainer *source = nullptr;
-	const CStorageContainer *proxy = nullptr;
+	const CStorageContainer *source = NULL;
+	const CStorageContainer *proxy = NULL;
 	const TStorageObjectContainer &orphans = orphanedChunks();
 	for (TStorageObjectConstIt it = orphans.begin(); it != orphans.end(); ++it)
 	{

@@ -46,7 +46,7 @@ class CAHActiveMenu : public IActionHandler
 		CInterfaceManager *im = CInterfaceManager::getInstance();
 
 		// get the parent container
-		CGroupContainer *gc = nullptr;
+		CGroupContainer *gc = NULL;
 		CCtrlBase *cb = pCaller;
 		while (cb)
 		{

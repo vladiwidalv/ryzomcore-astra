@@ -39,7 +39,7 @@ namespace NL3D
 // ***************************************************************************
 void	CMaterialBase::CAnimatedTexture::serial(NLMISC::IStream &f)
 {
-	ITexture	*text = nullptr;
+	ITexture	*text = NULL;
 	if(f.isReading())
 	{
 		f.serialPolyPtr(text);

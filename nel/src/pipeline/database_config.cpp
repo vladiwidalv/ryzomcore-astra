@@ -32,7 +32,7 @@ using namespace NLMISC;
 namespace NLPIPELINE {
 
 TPathString CDatabaseConfig::s_RootPath;
-NLMISC::CConfigFile *CDatabaseConfig::s_ConfigFile = nullptr;
+NLMISC::CConfigFile *CDatabaseConfig::s_ConfigFile = NULL;
 CDatabaseConfig CDatabaseConfig::s_Instance;
 uint32 CDatabaseConfig::s_ConfigFileModification;
 

@@ -60,7 +60,7 @@ using namespace NLMISC;
 #define new DEBUG_NEW
 #endif
 
-CInterfaceItemEdition *CInterfaceItemEdition::_Instance = nullptr;
+CInterfaceItemEdition *CInterfaceItemEdition::_Instance = NULL;
 
 // ********************************************************************************************
 CInterfaceItemEdition *CInterfaceItemEdition::getInstance()
@@ -454,8 +454,8 @@ enum	TStackMode {StackModeSwap= 0, StackModeExchange};
 
 
 // Globals.
-static	CDBCtrlSheet	*CurrentStackSrc = nullptr;
-static	CDBCtrlSheet	*CurrentStackDst = nullptr;
+static	CDBCtrlSheet	*CurrentStackSrc = NULL;
+static	CDBCtrlSheet	*CurrentStackDst = NULL;
 static	TStackMode		CurrentStackMode;
 
 

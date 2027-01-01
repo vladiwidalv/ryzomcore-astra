@@ -599,7 +599,7 @@ bool CControlKeyFramerBase::keysValueInRange(sint32 ticks, float *out, std::stri
 	}
 	const float eased = layout->Interpolation == SKeyLayout::TCB ? KEYINTERPOLATION::ease(u, floatAt(k0, layout->OutExtent), floatAt(k1, layout->InExtent)) : u;
 	std::vector<KEYINTERPOLATION::SBezierKey> keys;
-	const CStorageContainer *autoIn = nullptr, *autoOut = nullptr;
+	const CStorageContainer *autoIn = nullptr, *autoOut = NULL;
 	double ticksPerFrame = 0.0;
 	if (layout->Interpolation == SKeyLayout::Bezier)
 	{

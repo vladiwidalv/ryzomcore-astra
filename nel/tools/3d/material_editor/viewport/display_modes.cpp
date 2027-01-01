@@ -493,7 +493,7 @@ void CTextureModes::apply(NL3D::CMaterial &material, TTextureMode mode)
 		const SSource *found = placeholder ? nullptr : &source(texture, alpha, unshared);
 		const bool read = found && found->Read;
 		const std::string key = texture->supportSharing() ? texture->getShareName() : std::string();
-		NL3D::ITexture *shown = nullptr;
+		NL3D::ITexture *shown = NULL;
 		if (mode == TexturesOff)
 		{
 			shown = read && alpha ? new CWhiteTexture(found->Width, found->Height, found->Alpha, key) : new CWhiteTexture();

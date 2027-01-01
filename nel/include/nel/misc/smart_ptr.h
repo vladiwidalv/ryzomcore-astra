@@ -239,7 +239,7 @@ public:
 	// serial using serialPtr
 	void serialPtr(NLMISC::IStream &f)
 	{
-		T*	obj = nullptr;
+		T*	obj = NULL;
 		if(f.isReading())
 		{
 			f.serialPtr(obj);
@@ -255,7 +255,7 @@ public:
 	// serial using serialPloyPtr
 	void serialPolyPtr(NLMISC::IStream &f)
 	{
-		T*	obj = nullptr;
+		T*	obj = NULL;
 		if(f.isReading())
 		{
 			f.serialPolyPtr(obj);
@@ -358,7 +358,7 @@ public:
 	// serial using serialPloyPtr
 	void serialPolyPtr(NLMISC::IStream &f)
 	{
-		T*	obj = nullptr;
+		T*	obj = NULL;
 		if(f.isReading())
 		{
 			f.serialPolyPtr(obj);

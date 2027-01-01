@@ -1249,7 +1249,7 @@ bool CPSConstraintMesh::update(std::vector<sint> *numVertsVect /*= NULL*/)
 
 	CScene *scene = _Owner->getScene();
 	_ModelBank = scene->getShapeBank();
-	IShape *is = nullptr;
+	IShape *is = NULL;
 
 
 	uint32 vFormat = 0;

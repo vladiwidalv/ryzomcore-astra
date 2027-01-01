@@ -359,9 +359,9 @@ QStringList itemsOf(const NLMTL::CParamInfo &info)
 /// One control made from an entry of a description.
 struct SBuilt
 {
-	const SEntry *Entry = nullptr;
-	QWidget *Widget = nullptr;
-	const NLMTL::CParamInfo *Param = nullptr;
+	const SEntry *Entry = NULL;
+	QWidget *Widget = NULL;
+	const NLMTL::CParamInfo *Param = NULL;
 	double Factor = 1.0;
 	bool IntegerFloat = false;
 };
@@ -533,7 +533,7 @@ CMaterialRollouts::~CMaterialRollouts()
 
 QWidget *CMaterialRollouts::buildPanel(NLMTL::TRollout rollout, double scale, CRolloutLayout **layout)
 {
-	CRolloutLayout *l = nullptr;
+	CRolloutLayout *l = NULL;
 	QWidget *panel = newPanel(scale, &l);
 	const CDescription description = descriptionOf(rollout);
 	buildDescription(description, rollout, l, [](uint slot) {

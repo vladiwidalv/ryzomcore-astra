@@ -40,7 +40,7 @@ using namespace std::rel_ops;
 
 extern NL3D::UScene *Scene;
 
-CAttackListManager *CAttackListManager::_Instance = nullptr;
+CAttackListManager *CAttackListManager::_Instance = NULL;
 
 
 // get a .animation_fx sheet from its name (NULL if not found)

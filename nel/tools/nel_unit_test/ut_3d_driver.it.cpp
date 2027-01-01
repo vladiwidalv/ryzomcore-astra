@@ -128,7 +128,7 @@ public:
 	}
 
 private:
-	CApplicationContext *m_Context = nullptr;
+	CApplicationContext *m_Context = NULL;
 };
 
 testing::Environment *const s_Environment = testing::AddGlobalTestEnvironment(new CDriverTestEnvironment());
@@ -299,7 +299,7 @@ public:
 };
 
 template <TTestDriver D>
-CTestDriver *CDriverIT<D>::s_Driver = nullptr;
+CTestDriver *CDriverIT<D>::s_Driver = NULL;
 template <TTestDriver D>
 bool CDriverIT<D>::s_Open = false;
 template <TTestDriver D>
@@ -3887,7 +3887,7 @@ template <TTestDriver D>
 void testStateAfterLightTable(CDriverIT<D> &)
 {
 	IDriver *drv = CDriverIT<D>::s_Driver->driver();
-	const CMaterialCase *lit = nullptr, *table = nullptr;
+	const CMaterialCase *lit = nullptr, *table = NULL;
 	for (uint c = 0; c < s_NumMaterialCases; ++c)
 	{
 		if (strcmp(s_MaterialCases[c].Name, "lit_all_specular") == 0)
@@ -4869,7 +4869,7 @@ void testWindTree(CDriverIT<D> &)
 	log.attach();
 	CHiddenWindow window((int)s_Size, (int)s_Size);
 	ASSERT_TRUE(window.isValid()) << window.error();
-	UDriver *drv = nullptr;
+	UDriver *drv = NULL;
 	try
 	{
 		drv = UDriver::createDriver(0, userDriverType(D));
@@ -5086,8 +5086,8 @@ std::string flareLevels(const std::vector<uint> &levels)
 /// A driver of the user interface and its scene, released with the test whichever way it ends
 struct CUserDriverScope
 {
-	UDriver *Driver = nullptr;
-	UScene *Scene = nullptr;
+	UDriver *Driver = NULL;
+	UScene *Scene = NULL;
 	~CUserDriverScope()
 	{
 		if (!Driver)
@@ -6339,7 +6339,7 @@ void testLesserContexts(CDriverIT<D> &)
 		EXPECT_GT(countDiffering(picture, floor, 8), 300u) << "the sphere is not drawn";
 		for (uint k = 0; reference && k < 3; ++k)
 		{
-			const CMaterialCase *mc = nullptr;
+			const CMaterialCase *mc = NULL;
 			for (uint m = 0; m < s_NumMaterialCases; ++m)
 				if (std::string(s_MaterialCases[m].Name) == compared[k])
 					mc = &s_MaterialCases[m];
@@ -6715,7 +6715,7 @@ void testNoPixelShaders(CDriverIT<D> &)
 		std::stringstream report;
 		for (uint k = 0; k < comparedCount; ++k)
 		{
-			const CMaterialCase *mc = nullptr;
+			const CMaterialCase *mc = NULL;
 			for (uint m = 0; m < s_NumMaterialCases; ++m)
 				if (std::string(s_MaterialCases[m].Name) == compared[k])
 					mc = &s_MaterialCases[m];
@@ -7904,7 +7904,7 @@ CMeshMultiLod *lodShapeWithoutMesh(const SLodLevel *levels, uint count, uint slo
 		error = "the bytes to replace are not the mesh of the level";
 		return nullptr;
 	}
-	IMeshGeom *none = nullptr;
+	IMeshGeom *none = NULL;
 	CMemStream nothing(false);
 	nothing.serialPolyPtr(none);
 	std::vector<uint8> damaged(bytes, bytes + at);
@@ -8562,7 +8562,7 @@ struct CSceneDisplay
 {
 	CHiddenWindow Window;
 	CUserDriverScope Scope;
-	IDriver *Internal = nullptr;
+	IDriver *Internal = NULL;
 	std::string Skip, Error;
 
 	CSceneDisplay()

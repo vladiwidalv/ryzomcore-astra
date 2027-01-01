@@ -48,7 +48,7 @@ namespace NL3D
 
 // ***************************************************************************
 CBezierPatch	CPatch::CachePatch;
-const CPatch	*CPatch::LastPatch = nullptr;
+const CPatch	*CPatch::LastPatch = NULL;
 uint32			CPatch::_Version=7;
 
 

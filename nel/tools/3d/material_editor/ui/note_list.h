@@ -106,8 +106,8 @@ private:
 	struct SLine
 	{
 		TProblemLevel Level = ProblemInformation;
-		QLabel *Mark = nullptr;
-		NLMTLUI::CElidedLabel *Text = nullptr;
+		QLabel *Mark = NULL;
+		NLMTLUI::CElidedLabel *Text = NULL;
 	};
 
 	void rebuild();

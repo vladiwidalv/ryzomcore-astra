@@ -249,7 +249,7 @@ private:
 	QString m_Staging;
 	QStringList m_Leftovers;
 	SToolJobResult m_Result;
-	QProcess *m_Process = nullptr;
+	QProcess *m_Process = NULL;
 	int m_Current = -1;
 	bool m_Running = false;
 	bool m_Cancelling = false;

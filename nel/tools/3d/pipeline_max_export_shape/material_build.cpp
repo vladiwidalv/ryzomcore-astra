@@ -593,7 +593,7 @@ static void markMapHolder(NLMTL::CTextureSlot &slot, CSceneClass *texmap, CScene
 	for (uint i = 0; i < count; ++i)
 	{
 		bool enabled = false;
-		CSceneClass *held = nullptr;
+		CSceneClass *held = NULL;
 		if (!CStdMat2::mapOf(holder, i, enabled, held) || !held)
 			continue;
 		if (held == texmap || (placement && placementOfMap(held) == placement))
@@ -913,7 +913,7 @@ static void buildAStdMaterial(CMaterial &material, SMaterialInfo &materialInfo, 
 
 	// Enabled texmaps in the diffuse/opacity/specular slots: the texmaps the reference exporter gets from the material
 	// (the program's sub-texmaps, those of its Texmaps object), whatever the maps elements hold
-	CSceneClass *pDifTexmap = nullptr, *pOpaTexmap = nullptr, *pSpeTexmap = nullptr;
+	CSceneClass *pDifTexmap = nullptr, *pOpaTexmap = nullptr, *pSpeTexmap = NULL;
 	for (uint slot = 0; slot < CStdMat2::mapCountOf(mrm); ++slot)
 	{
 		bool enabled;
@@ -1111,7 +1111,7 @@ static void buildDefaultMaterial(CMaterial &material, SMaterialInfo &materialInf
 	materialInfo.MaterialName = name;
 }
 
-static const IMaterialParamsSource *s_ParamsSource = nullptr;
+static const IMaterialParamsSource *s_ParamsSource = NULL;
 
 void setMaterialParamsSource(const IMaterialParamsSource *source)
 {

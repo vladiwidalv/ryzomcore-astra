@@ -393,7 +393,7 @@ void resolveFinest(const CMrmView &view, CFinestLevel &level, bool morph, uint l
 			const uint size = NL3D::CVertexBuffer::SizeType[type];
 			const bool isFloat = type == NL3D::CVertexBuffer::Float1 || type == NL3D::CVertexBuffer::Float2
 			    || type == NL3D::CVertexBuffer::Float3 || type == NL3D::CVertexBuffer::Float4;
-			std::vector<float> *floats = nullptr;
+			std::vector<float> *floats = NULL;
 			if (value == NL3D::CVertexBuffer::Position && type == NL3D::CVertexBuffer::Float3)
 				memcpy(&vertex.Pos, data, sizeof(NLMISC::CVector));
 			else if (isFloat && (value == NL3D::CVertexBuffer::Normal || value == NL3D::CVertexBuffer::Tangent))

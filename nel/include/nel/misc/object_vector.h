@@ -347,7 +347,7 @@ private:
 		T	*newPtr= (T*)realloc(_Ptr, s*sizeof(T));
 #else // NL_OV_USE_NEW_ALLOCATOR
 		uint allocSize= s*sizeof(T);
-		T	*newPtr = nullptr;
+		T	*newPtr = NULL;
 		if (!_Ptr || (allocSize > _Size*sizeof(T)))
 		{
 			// Reallocate

@@ -1605,7 +1605,7 @@ public:
 			for(uint i=0;i<MAX_INVENTORY_ANIMAL;i++)
 			{
 				// Get the entity if it is in vision
-				CEntityCL* selectedAnimalInVision = nullptr;
+				CEntityCL* selectedAnimalInVision = NULL;
 				CCDBNodeLeaf *uidProp = NLGUI::CDBManager::getInstance()->getDbProp(toString("SERVER:PACK_ANIMAL:BEAST%d:UID", i), false);
 				if ( uidProp )
 				{
@@ -1621,7 +1621,7 @@ public:
 		else if(selected>=1 && selected<=MAX_INVENTORY_ANIMAL)
 		{
 			// Get the entity if it is in vision
-			CEntityCL* selectedAnimalInVision = nullptr;
+			CEntityCL* selectedAnimalInVision = NULL;
 			CCDBNodeLeaf *uidProp = NLGUI::CDBManager::getInstance()->getDbProp(toString("SERVER:PACK_ANIMAL:BEAST%d:UID", selected-1), false);
 			if ( uidProp )
 			{
@@ -2134,7 +2134,7 @@ class CActionHandlerSetTargetForceRegionLevel: public IActionHandler
 		CCtrlBase *pTooltip = dynamic_cast<CCtrlBase*>(CWidgetManager::getInstance()->getElementFromId("ui:interface:target:header_opened:force"));
 
 		// Access target entity
-		CEntityCL *pE = nullptr;
+		CEntityCL *pE = NULL;
 		if ( (nSlot == -1) || ((pE = EntitiesMngr.entity(nSlot)) == nullptr) )
 		{
 			// If untargetted, clear
@@ -2478,7 +2478,7 @@ class CAHTarget : public IActionHandler
 		// late check because only possible if doing 'starts-with' search
 		bool preferCompleteMatch = (completeMatch != "0");
 
-		CEntityCL *entity = nullptr;
+		CEntityCL *entity = NULL;
 		if (preferCompleteMatch)
 		{
 			// Try to get the entity with complete match first

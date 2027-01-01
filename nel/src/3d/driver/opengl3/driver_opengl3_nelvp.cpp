@@ -306,7 +306,7 @@ static void writeBroadcastAssign(std::stringstream &ss, const CVPOperand &dest,
 IProgram::CSource *CDriverGL3::convertNelvpToGLSL(const CVertexProgram *program, bool linked, bool clip)
 {
 	// Find the nelvp source
-	IProgram::CSource *nelvpSrc = nullptr;
+	IProgram::CSource *nelvpSrc = NULL;
 	for (int i = 0; i < program->getSourceNb(); i++)
 	{
 		IProgram::CSource *s = program->getSource(i);

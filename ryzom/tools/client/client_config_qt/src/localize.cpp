@@ -45,7 +45,7 @@ bool hasNoDesktop(QWidget *parent)
 }
 
 /// The translation of Qt that is installed, and its language
-QTranslator *s_QtTranslator = nullptr;
+QTranslator *s_QtTranslator = NULL;
 QString s_QtLanguage;
 
 void applyTo(QWidget *widget)

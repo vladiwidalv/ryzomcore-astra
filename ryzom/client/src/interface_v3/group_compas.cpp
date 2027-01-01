@@ -47,7 +47,7 @@
 extern NL3D::UCamera MainCam;
 extern CEntityManager EntitiesMngr;
 extern CContinentManager ContinentMngr;
-CCompassDialogsManager * CCompassDialogsManager::_Instance = nullptr;
+CCompassDialogsManager * CCompassDialogsManager::_Instance = NULL;
 
 using namespace std;
 using namespace NLMISC;
@@ -682,11 +682,11 @@ void CGroupCompasMenu::setActive (bool state)
 		Targets.clear();
 
 		// Get the 3 sub menus now (since not so many lines)
-		CGroupSubMenu	*missionSubMenu = nullptr;
-		CGroupSubMenu	*landMarkSubMenu = nullptr;
-		CGroupSubMenu	*teamSubMenu = nullptr;
-		CGroupSubMenu	*animalSubMenu = nullptr;
-		CGroupSubMenu	*dialogsSubMenu = nullptr;
+		CGroupSubMenu	*missionSubMenu = NULL;
+		CGroupSubMenu	*landMarkSubMenu = NULL;
+		CGroupSubMenu	*teamSubMenu = NULL;
+		CGroupSubMenu	*animalSubMenu = NULL;
+		CGroupSubMenu	*dialogsSubMenu = NULL;
 		sint			missionLineIndex= 0;
 		sint			landMarkLineIndex= 0;
 		sint			teamLineIndex= 0;

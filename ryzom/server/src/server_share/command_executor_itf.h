@@ -118,7 +118,7 @@ namespace CMDEXE
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CCommandExecutorSkel::TInterceptor *interceptor = nullptr;
+				CCommandExecutorSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

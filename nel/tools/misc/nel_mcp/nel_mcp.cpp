@@ -1000,8 +1000,8 @@ bool startCall(const CJsonValue &rpcId, const std::string &instanceName, const s
 	std::vector<CInstance> instances;
 	if (!scanInstances(instances, error))
 		return false;
-	const CInstance *instance = nullptr;
-	const CInstance *invalid = nullptr;
+	const CInstance *instance = NULL;
+	const CInstance *invalid = NULL;
 	std::string names;
 	uint alive = 0;
 	for (uint i = 0; i < instances.size(); ++i)
@@ -1319,7 +1319,7 @@ uint32 startProcess(const std::string &program, const std::vector<std::string> &
 	*processHandle = pi.hProcess;
 	return (uint32)pi.dwProcessId;
 #else
-	*processHandle = nullptr;
+	*processHandle = NULL;
 	// everything the child needs is built before the fork: this process has threads, and the child of one may
 	// only call what is safe after a fork until it runs the program (no allocation)
 	std::vector<std::string> envStrings;
@@ -1731,7 +1731,7 @@ void startLaunch(const CJsonValue &rpcId, const CJsonValue &args)
 	op.RpcId = rpcId;
 	op.Launch = true;
 	op.LaunchName = name;
-	void *handle = nullptr;
+	void *handle = NULL;
 	op.LaunchPid = startProcess(programPath, argv, cwd, env, &handle, error);
 	if (op.LaunchPid == 0)
 	{
@@ -2197,7 +2197,7 @@ void killInstance(const CJsonValue &rpcId, const std::string &name)
 	}
 	// the instance whose endpoint runs under the name, or else the one process of the name still ending after its
 	// endpoint closed; never a process whose endpoint failed under the name, which belongs to another
-	const CInstance *target = nullptr;
+	const CInstance *target = NULL;
 	std::vector<const CInstance *> ending;
 	for (uint i = 0; i < instances.size(); ++i)
 	{

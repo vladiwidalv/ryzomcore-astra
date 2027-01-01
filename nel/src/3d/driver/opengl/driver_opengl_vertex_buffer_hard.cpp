@@ -261,7 +261,7 @@ IVertexBufferHardGL		*CVertexArrayRangeNVidia::createVBHardGL(uint size, CVertex
 	CVertexBufferHardGLNVidia	*newVbHard= new CVertexBufferHardGLNVidia(_Driver, vb);
 
 	// try to allocate
-	void	*vertexPtr = nullptr;
+	void	*vertexPtr = NULL;
 	if( allocated() )
 	{
 		 vertexPtr= allocateVB(size);
@@ -575,7 +575,7 @@ IVertexBufferHardGL		*CVertexArrayRangeATI::createVBHardGL(uint size, CVertexBuf
 	CVertexBufferHardGLATI	*newVbHard= new CVertexBufferHardGLATI(_Driver, vb);
 
 	// try to allocate
-	void	*vertexPtr = nullptr;
+	void	*vertexPtr = NULL;
 	if( _Allocated )
 	{
 		 vertexPtr= allocateVB(size);

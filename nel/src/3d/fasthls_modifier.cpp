@@ -34,7 +34,7 @@ namespace NL3D
 {
 
 // ***************************************************************************
-CFastHLSModifier	*CFastHLSModifier::_Instance = nullptr;
+CFastHLSModifier	*CFastHLSModifier::_Instance = NULL;
 
 // ***************************************************************************
 void CFastHLSModifier::releaseInstance()

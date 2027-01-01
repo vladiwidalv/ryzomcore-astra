@@ -366,7 +366,7 @@ std::string CIGCallback::CIGInstance::transformName(uint instanceIndex, const st
 	}
 	// We cache the last id
 	static std::string lastName;
-	static CEntitySheet *lastSheet = nullptr;
+	static CEntitySheet *lastSheet = NULL;
 	CEntitySheet *sh;
 	if (instanceName == lastName)
 	{

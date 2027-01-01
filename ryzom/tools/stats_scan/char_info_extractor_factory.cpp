@@ -36,7 +36,7 @@ using namespace NLMISC;
 
 CCharInfoExtractorFactory* CCharInfoExtractorFactory::getInstance()
 {
-	static CCharInfoExtractorFactory* ptr = nullptr;
+	static CCharInfoExtractorFactory* ptr = NULL;
 	if (ptr == nullptr)
 		ptr=new CCharInfoExtractorFactory;
 	return ptr;

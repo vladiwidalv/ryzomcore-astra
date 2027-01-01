@@ -554,7 +554,7 @@ void CComplexSource::onUpdate()
 			_Source2 = nullptr;
 			_Source2Started = false;
 			// if there is a next sound available, program an event for the next xfade.
-			CSound	*sound2 = nullptr;
+			CSound	*sound2 = NULL;
 //			_SoundSeqIndex++;
 			const vector<uint32>	&soundSeq = _PatternSound->getSoundSeq();
 			if (_SoundSeqIndex < soundSeq.size())

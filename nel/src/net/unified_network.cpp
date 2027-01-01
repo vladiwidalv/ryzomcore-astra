@@ -455,8 +455,8 @@ public:
 
 };
 
-CAliveCheck*	CAliveCheck::Thread = nullptr;
-IThread*		AliveThread = nullptr;
+CAliveCheck*	CAliveCheck::Thread = NULL;
+IThread*		AliveThread = NULL;
 
 
 void	CAliveCheck::run()
@@ -2423,7 +2423,7 @@ NLMISC_CATEGORISED_COMMAND(nel, msgout, "Send a message to a specified service (
 		return false;
 
 	TSockId host = InvalidSockId;
-	CCallbackNetBase *cnb = nullptr;
+	CCallbackNetBase *cnb = NULL;
 
 	if (serviceId.get() != 0)
 		cnb = CUnifiedNetwork::getInstance()->getNetBase (serviceId, host);

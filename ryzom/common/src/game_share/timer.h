@@ -413,7 +413,7 @@ inline void CTimerEvent::set(CTimer* owner,NLMISC::TGameCycle time,uint32 variat
 	_Owner	= owner;
 
 	CTimerManager* mgr=CTimerManager::getInstance();
-	CTimerManager::TEventVector *best = nullptr;
+	CTimerManager::TEventVector *best = NULL;
 	uint32 bestLength=~0u;
 
 	for (uint32 i=0;i<variation;++i)
@@ -477,7 +477,7 @@ inline CTimerManager::CTimerManager()
 
 inline CTimerManager* CTimerManager::getInstance()
 {
-	static CTimerManager* instance = nullptr;
+	static CTimerManager* instance = NULL;
 	if (instance == nullptr)
 	{
 		instance=new CTimerManager;

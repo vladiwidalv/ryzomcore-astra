@@ -294,7 +294,7 @@ namespace NLGUI
 		// the children
 		while (cur)
 		{
-			CViewTextMenu *pV = nullptr;
+			CViewTextMenu *pV = NULL;
 
 			CXMLAutoPtr id((const char*) xmlGetProp (cur,  (xmlChar*)"id"));
 
@@ -904,7 +904,7 @@ namespace NLGUI
 			pIG->setW(sw);*/
 
 			// Look for the next line of the menu that contains a separator
-			CInterfaceGroup *sep = nullptr;
+			CInterfaceGroup *sep = NULL;
 			do
 			{
 				nlassert (SepLineNb < (sint32)_Lines.size());
@@ -1322,7 +1322,7 @@ namespace NLGUI
 
 		_GroupList->addChild (pV);
 
-		CViewBitmap *checkBox = nullptr;
+		CViewBitmap *checkBox = NULL;
 
 		if (checkable)
 		{
@@ -1331,7 +1331,7 @@ namespace NLGUI
 			pV->setCheckBox(checkBox);
 		}
 
-		CViewBitmap *icon = nullptr;
+		CViewBitmap *icon = NULL;
 		if (!texture.empty())
 		{	
 			if (_GroupList->getNumChildren() == 1)
@@ -1412,7 +1412,7 @@ namespace NLGUI
 
 		_GroupList->addChildAtIndex(pV,  index);
 
-		CViewBitmap *checkBox = nullptr;
+		CViewBitmap *checkBox = NULL;
 		if (checkable)
 		{
 			checkBox = createCheckBox(checked);
@@ -1680,7 +1680,7 @@ namespace NLGUI
 				{
 					texture = _Lines[k].ViewText->getCheckBox()->getTexture();
 				}
-				CViewTextMenu *pV = nullptr;
+				CViewTextMenu *pV = NULL;
 				pV = copyMenu->addLine (_Lines[k].ViewText->getText(),  _Lines[k].AHName,  _Lines[k].AHParams,  _Lines[k].Id,  _Lines[k].Cond,
 						 texture, _Lines[k].ViewText->getCheckable(),  _Lines[k].ViewText->getChecked(), _Lines[k].ViewText->getFormatted ());
 				copyMenu->_Lines[k + startSize].Selectable = _Lines[k].Selectable;
@@ -2413,7 +2413,7 @@ namespace NLGUI
 
 		// see if this menu extends another menu
 		prop= (char*) xmlGetProp( in,  (xmlChar*)"extends" );
-		CGroupSubMenu *gmExtended = nullptr;
+		CGroupSubMenu *gmExtended = NULL;
 		if (prop)
 		{
 			if( editorMode )

@@ -304,7 +304,7 @@ std::string	CTemplatizer::eval()
 ITemplatizerBloc*	ITemplatizerBloc::parseBloc(CTemplatizerParser& ptr)
 {
 	std::string			blocType;
-	ITemplatizerBloc*	bloc = nullptr;
+	ITemplatizerBloc*	bloc = NULL;
 
 	if (popToken(ptr, Identifier, true, &blocType) || popToken(ptr, ListIdentifier, true, &blocType))
 	{
@@ -461,7 +461,7 @@ CTemplatizerParser	ITemplatizerBloc::parseHeader(CTemplatizerParser ptr)
  */
 CTemplatizerParser	ITemplatizerBloc::parseInternal(CTemplatizerParser ptr)
 {
-	ITemplatizerBloc*	bloc = nullptr;
+	ITemplatizerBloc*	bloc = NULL;
 	do
 	{
 		bloc = parseBloc(ptr);

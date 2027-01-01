@@ -67,8 +67,8 @@ extern NLMISC::CLog g_log;
 // Context help
 extern void contextHelp (const std::string &help);
 
-CTempInvManager		*CTempInvManager::_Instance = nullptr;
-CInventoryManager	*CInventoryManager::_Instance = nullptr;
+CTempInvManager		*CTempInvManager::_Instance = NULL;
+CInventoryManager	*CInventoryManager::_Instance = NULL;
 
 NLMISC_REGISTER_OBJECT(CViewBase, CDBGroupListSheetBag, std::string, "list_sheet_bag");
 NLMISC_REGISTER_OBJECT(CViewBase, CDBGroupIconListBag, std::string, "list_icon_bag");
@@ -1399,7 +1399,7 @@ bool CInventoryManager::autoEquip(sint bagEntryIndex, bool allowReplace)
 
 	CInterfaceManager *pIM = CInterfaceManager::getInstance();
 	IListSheetBase *pList = dynamic_cast<IListSheetBase*>(CWidgetManager::getInstance()->getElementFromId(LIST_BAG_TEXT));
-	CDBCtrlSheet *pCSSrc = nullptr;
+	CDBCtrlSheet *pCSSrc = NULL;
 
 	if (pList == nullptr) return false;
 
@@ -1664,7 +1664,7 @@ double CInventoryManager::getMaxBagBulk(uint32 inventoryIndex)
 {
 	nlctassert(MAX_INVENTORY_ANIMAL==4);
 	CInterfaceManager *pIM = CInterfaceManager::getInstance();
-	CCDBNodeLeaf *pNL = nullptr;
+	CCDBNodeLeaf *pNL = NULL;
 	if (inventoryIndex == 0)
 		pNL = NLGUI::CDBManager::getInstance()->getDbProp("SERVER:STATIC_DATA:BAG_BULK_MAX");
 	else if (inventoryIndex == 1)

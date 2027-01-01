@@ -201,7 +201,7 @@ namespace ENTITYLOC
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CEntityLocatorSkel::TInterceptor *interceptor = nullptr;
+				CEntityLocatorSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -425,7 +425,7 @@ namespace ENTITYLOC
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CEntityLocatorClientSkel::TInterceptor *interceptor = nullptr;
+				CEntityLocatorClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

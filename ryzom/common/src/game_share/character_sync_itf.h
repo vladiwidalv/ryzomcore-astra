@@ -863,7 +863,7 @@ namespace CHARSYNC
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CCharacterSyncSkel::TInterceptor *interceptor = nullptr;
+				CCharacterSyncSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -1346,7 +1346,7 @@ namespace CHARSYNC
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CNameUnifierSkel::TInterceptor *interceptor = nullptr;
+				CNameUnifierSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -1791,7 +1791,7 @@ namespace CHARSYNC
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CNameUnifierClientSkel::TInterceptor *interceptor = nullptr;
+				CNameUnifierClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

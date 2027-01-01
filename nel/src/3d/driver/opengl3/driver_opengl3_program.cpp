@@ -413,7 +413,7 @@ bool CDriverGL3::compileProgram(IProgram *program, GLenum shaderType,
 	if (program->m_CompileFailed)
 		return false;
 
-	IProgram::CSource *src = nullptr;
+	IProgram::CSource *src = NULL;
 	if (generated)
 	{
 		// the source the driver made from one of the program's, taken where a source of the program of its profile would be
@@ -713,7 +713,7 @@ bool CDriverGL3::compileInsertVertexProgram(CVertexProgram *program)
 		return false;
 
 	// Find the glsl3vi source
-	IProgram::CSource *insertSrc = nullptr;
+	IProgram::CSource *insertSrc = NULL;
 	for (int i = 0; i < program->getSourceNb(); i++)
 	{
 		IProgram::CSource *s = program->getSource(i);
@@ -896,7 +896,7 @@ bool CDriverGL3::compileVertexProgram(CVertexProgram *program, bool driver)
 			// through the shared GL binding point.
 			if (!m_PPClipPlanes)
 			{
-				IProgram::CSource *nelvpSrc = nullptr;
+				IProgram::CSource *nelvpSrc = NULL;
 				for (int i = 0; i < program->getSourceNb(); i++)
 				{
 					IProgram::CSource *s = program->getSource(i);
@@ -1721,7 +1721,7 @@ bool CDriverGL3::setupBuiltinPrograms()
 		// The separable route, when both programs have a separable form: a program of a linked profile is not
 		// a stage of the pipeline, and the draw would take the stage that the draw before left there
 		unlinked = true;
-		const char *notSeparable = nullptr;
+		const char *notSeparable = NULL;
 		// a program of a linked profile is drawn with the program of its separable sources, where it has them
 		IProgram *stageVP = effectiveVP;
 		IProgram *stagePP = effectivePP;
@@ -3192,7 +3192,7 @@ bool CDriverGL3::setupUserLinkedPrograms(CVertexProgram *vpProg, CPixelProgram *
 			vpStage = vpDi->NelvpClipVP;
 	}
 
-	CShaderProgram *sp = nullptr;
+	CShaderProgram *sp = NULL;
 
 	if (vpIsInsert && !ppProg)
 	{
@@ -3597,7 +3597,7 @@ bool CDriverGL3::initMegaLinkedPrograms()
 						// IDriver::DiagnosticFailLinkedProgram: the first pair this context selects does not link,
 						// as if its linker refused it
 						const bool madeToFail = used && (m_Diagnostics & DiagnosticFailLinkedProgram) != 0;
-						CShaderProgram *sp = nullptr;
+						CShaderProgram *sp = NULL;
 						if (madeToFail)
 							m_LastProgramError = "made to fail by the diagnostics of the driver (IDriver::DiagnosticFailLinkedProgram)";
 						else

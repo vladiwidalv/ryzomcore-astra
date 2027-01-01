@@ -158,7 +158,7 @@ struct EPatchNotWritable : public Exception
 	virtual ~EPatchNotWritable() throw() NL_OVERRIDE { }
 };
 
-CPatchManager *CPatchManager::_Instance = nullptr;
+CPatchManager *CPatchManager::_Instance = NULL;
 
 static std::string ClientRootPath;
 
@@ -1940,7 +1940,7 @@ void CPatchManager::downloadFileWithCurl (const string &source, const string &de
 
 			// The kept bytes are used for the same source and file only, and only when the file still has
 			// exactly that many bytes
-			FILE *fp = nullptr;
+			FILE *fp = NULL;
 			if (m_PartialDownload.Size > 0 && m_PartialDownload.Source == source && m_PartialDownload.Dest == dest)
 			{
 				fp = nlfopen(dest, "ab");
@@ -2018,7 +2018,7 @@ void CPatchManager::downloadFileWithCurl (const string &source, const string &de
 			curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, 1024L);
 			curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, 30L);
 
-			struct curl_slist *headers = nullptr;
+			struct curl_slist *headers = NULL;
 			if (resumed)
 			{
 				// Ask for the rest, on the condition that the server still has the content the kept bytes

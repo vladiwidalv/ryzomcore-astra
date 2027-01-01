@@ -1585,7 +1585,7 @@ bool CPeopleInterraction::createNewPartyChat(const string &title)
 	chatDesc.Localize = false;
 
 	// CChatWindow *newPartyChat = getChatWndMgr().createChatWindow(chatDesc);
-	CChatWindow *newPartyChat = nullptr;
+	CChatWindow *newPartyChat = NULL;
 
 	//if (newPartyChat)
 	{
@@ -2873,7 +2873,7 @@ class CHandlerSelectChatSource : public IActionHandler
 
 
 		// *** get the main_chat or user_chat menu
-		CGroupMenu *menu = nullptr;
+		CGroupMenu *menu = NULL;
 		bool	addUserChatEntries= false;
 		// If the current window is the chat group
 		if (cw == pi.ChatGroup.Window)

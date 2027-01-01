@@ -218,7 +218,7 @@ private:
 	// implementation of a singleton variable
 	static IAiWrapper*& _instance()
 	{
-		static IAiWrapper* inst = nullptr;
+		static IAiWrapper* inst = NULL;
 		if (inst == nullptr)
 			inst= new IAiWrapper;
 		return inst;

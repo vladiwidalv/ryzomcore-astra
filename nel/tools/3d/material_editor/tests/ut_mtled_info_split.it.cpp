@@ -243,7 +243,7 @@ private:
 
 public:
 	CMainWindow Window;
-	CMemoryDocument *Document = nullptr;
+	CMemoryDocument *Document = NULL;
 };
 
 /// Moves the handle of a split as the user does.
@@ -506,7 +506,7 @@ TEST(CUTMtledInfoSplit, theNodePageHasItsRowsUnderTheNameToo)
 	for (QWidget *widget : QList<QWidget *>() << page->exportLabel() << page->kindLabel() << page->noteList())
 		EXPECT_TRUE(split->info()->isAncestorOf(widget)) << widget->objectName().toStdString();
 	EXPECT_LE(split->y() - (page->nameEdit()->y() + page->nameEdit()->height()), 6);
-	NLMTLUI::CRollout *lod = nullptr;
+	NLMTLUI::CRollout *lod = NULL;
 	for (int i = 0; i < page->rolloutStack()->count(); ++i)
 		lod = page->rolloutStack()->rolloutAt(i)->title() == "LOD & MRM" ? page->rolloutStack()->rolloutAt(i) : lod;
 	ASSERT_TRUE(lod);

@@ -45,7 +45,7 @@ CTemplatizer			Templatizer;
 CHashKey				HashKey;
 
 string					CurrentEnum;
-CEnumNode				*CurrentEnumNode = nullptr;
+CEnumNode				*CurrentEnumNode = NULL;
 
 string					DbDescriptionVersion("0.0");
 
@@ -1467,8 +1467,8 @@ void	CClassNode::fillAttributes()
 		}
 		else if (decl->ArrayFlag)
 		{
-			CClassNode	*classNd = nullptr;
-			CTypeNode	*typeNd = nullptr;
+			CClassNode	*classNd = NULL;
+			CTypeNode	*typeNd = NULL;
 
 			if ( (classNd = decl->getClassNode(decl->Type, false)) )
 			{
@@ -1512,8 +1512,8 @@ void	CClassNode::fillAttributes()
 		}
 		else
 		{
-			CClassNode	*classNd = nullptr;
-			CTypeNode	*typeNd = nullptr;
+			CClassNode	*classNd = NULL;
+			CTypeNode	*typeNd = NULL;
 
 			if ( (classNd = decl->getClassNode(decl->Type, false)) )
 			{
@@ -4822,8 +4822,8 @@ void	CLogMsgNode::generateContent()
 				if (it == params.end())
 					error("'"+param+"' ot found in prototype, at line \""+Logs[j]+"\"");
 
-				CTypeNode	*tnd = nullptr;
-				CExtLogTypeNode*	extnd = nullptr;
+				CTypeNode	*tnd = NULL;
+				CExtLogTypeNode*	extnd = NULL;
 
 				if (var.empty())
 				{

@@ -46,7 +46,7 @@ void CAttackListSheetEntry::serial(NLMISC::IStream &f)
 // *******************************************************************************************
 void CAttackListSheet::build(const NLGEORGES::UFormElm &item)
 {
-	const UFormElm *attacks = nullptr;
+	const UFormElm *attacks = NULL;
 	if (item.getNodeByName(&attacks, "Attacks") && attacks)
 	{
 		uint numAttacks;
@@ -54,7 +54,7 @@ void CAttackListSheet::build(const NLGEORGES::UFormElm &item)
 		Attacks.reserve(numAttacks);
 		for(uint k = 0; k < numAttacks; ++k)
 		{
-			const UFormElm *attackNode = nullptr;
+			const UFormElm *attackNode = NULL;
 			if (attacks->getArrayNode(&attackNode, k) && attackNode)
 			{
 				Attacks.push_back(CAttackListSheetEntry());

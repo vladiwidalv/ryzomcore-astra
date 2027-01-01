@@ -573,7 +573,7 @@ TEST(PipelineMaxWrite, OnOffControllerAtATime)
 	std::string err;
 	ASSERT_TRUE(doc.load(PIPELINE_MAX_TEST_SCENE, err, false)) << err;
 	CScene *scene = doc.scene();
-	COnOffController *c = nullptr;
+	COnOffController *c = NULL;
 	for (uint32 i = 0; i < scene->container()->storageObjectCount() && !c; ++i)
 	{
 		c = dynamic_cast<COnOffController *>(scene->container()->getByStorageIndex(i));
@@ -2052,7 +2052,7 @@ TEST_F(CSampleFile, AFileWhoseSceneDoesNotRebuildIsNotWritable)
 	// The pairs of the first 0x2035 reference chunk swapped: the same references once parsed, other
 	// bytes once rebuilt (the rebuild writes the pairs in slot order)
 	SStreams s = m_Orig;
-	TBytes *scene = nullptr;
+	TBytes *scene = NULL;
 	for (size_t i = 0; i < s.S.size(); ++i)
 		if (s.S[i].first == "Scene") scene = &s.S[i].second;
 	ASSERT_TRUE(scene);
@@ -2541,7 +2541,7 @@ TEST_F(CSampleFile, AClassEntryAndADefinitionAddedAreSavedAndTakenOutGiveTheFile
 	ASSERT_EQ(saved.S.size(), m_Orig.S.size());
 	for (size_t i = 0; i < saved.S.size(); ++i)
 	{
-		const TBytes *before = nullptr;
+		const TBytes *before = NULL;
 		for (size_t k = 0; k < m_Orig.S.size(); ++k)
 			if (m_Orig.S[k].first == saved.S[i].first) before = &m_Orig.S[k].second;
 		ASSERT_TRUE(before) << saved.S[i].first;
@@ -2768,7 +2768,7 @@ TEST(PipelineMaxWrite, KeysThatAreNotEvaluatedSayWhy)
 {
 	std::vector<SKeyValues> controllers;
 	readKeyValues(controllers);
-	const SKeyValues *bezier = nullptr, *rotation = nullptr;
+	const SKeyValues *bezier = nullptr, *rotation = NULL;
 	for (size_t i = 0; i < controllers.size(); ++i)
 	{
 		if (controllers[i].Label.find("fp_custom_custom") != std::string::npos) bezier = &controllers[i];

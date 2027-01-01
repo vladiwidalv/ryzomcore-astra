@@ -953,7 +953,7 @@ void CAssimpBackend::bindMaterial(const CMeshUtilsMaterial &info, NL3D::CMateria
 	const SSidecarEntry *own = info.FileIndex >= 0 ? inFileEntry((uint)info.FileIndex) : nullptr;
 	const bool ownData = own && (own->HasScript || own->HasBuilt);
 	const TMeshUtilsMaterialSource source = meshUtilsMaterialSource(sidecar != nullptr, ownData, false);
-	const SSidecarEntry *entry = nullptr;
+	const SSidecarEntry *entry = NULL;
 	if (source == MeshUtilsSourceModelSidecar)
 		entry = sidecar;
 	else if (source == MeshUtilsSourceModelFile)
@@ -1995,7 +1995,7 @@ void CAssimpBackend::describeNode(const CMeshUtilsScene &scene, size_t i, const 
 				if (c.Levels[l] != (uint)n.FileNode || c.Levels[l] == c.Node)
 					continue;
 				// (the node with the list, and the place of this node in it: the build takes the levels in the order of the list)
-				const CMeshUtilsNode *lister = nullptr;
+				const CMeshUtilsNode *lister = NULL;
 				size_t listerIndex = 0;
 				for (size_t k = 0; k < nodes.size() && !lister; ++k)
 					if (nodes[k].FileNode == (sint)c.Node)

@@ -964,8 +964,8 @@ void		CTessFace::splitRectangular(bool propagateSplit)
 	// Create splitted vertices.
 	CParamCoord		pctop(f1->PVBase, f1->PVLeft);
 	CParamCoord		pcbot(f0->PVBase, f0->PVLeft);
-	CTessVertex		*vtop = nullptr;
-	CTessVertex		*vbot = nullptr;
+	CTessVertex		*vtop = NULL;
+	CTessVertex		*vbot = NULL;
 	// Compute top.
 	if(f1->FLeft == nullptr || f1->FLeft->isLeaf())
 	{
@@ -2652,8 +2652,8 @@ bool		CTessFace::updateBindEdge(CTessFace	*&edgeFace, bool &splitWanted)
 void		CTessFace::updateBindAndSplit()
 {
 	bool	splitWanted= false;
-	CTessFace	*f0 = nullptr;
-	CTessFace	*f1 = nullptr;
+	CTessFace	*f0 = NULL;
+	CTessFace	*f1 = NULL;
 	/*
 		Look at the callers, and you'll see that "this" is always a leaf.
 		Therefore, FBase, FLeft and FRight are good pointers, and *FLeft and *FRight should be Ok too.
@@ -2679,9 +2679,9 @@ void		CTessFace::updateBindAndSplit()
 
 
 
-	CTessFace	*fmult = nullptr;
-	CTessFace	*fmult0 = nullptr;
-	CTessFace	*fmult1 = nullptr;
+	CTessFace	*fmult = NULL;
+	CTessFace	*fmult0 = NULL;
+	CTessFace	*fmult1 = NULL;
 	// If multipatch face case.
 	//=========================
 	if(!isRectangular())
@@ -2951,7 +2951,7 @@ CTessFace		*CTessFace::linkTessFaceWithEdge(const CVector2f &uv0, const CVector2
 
 
 	// If not found here, recurs to children
-	CTessFace	*ret = nullptr;
+	CTessFace	*ret = NULL;
 	if( !isLeaf() )
 	{
 		ret= SonLeft->linkTessFaceWithEdge(uv0, uv1, linkTo);

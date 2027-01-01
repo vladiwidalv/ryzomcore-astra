@@ -773,7 +773,7 @@ void			CAsyncTextureManager::updateTextureLodSystem(IDriver *pDriver)
 
 
 	// if the loadedSize is inferior to the wanted size, we can load a new LOD
-	CTextureLodToSort	*textLod = nullptr;
+	CTextureLodToSort	*textLod = NULL;
 	bool			unload;
 	if(currentLoadedSize<currentWantedSize)
 	{

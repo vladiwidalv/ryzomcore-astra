@@ -1522,7 +1522,7 @@ void setTarget(CCtrlBase *ctrl, const string &targetName, std::string &value)
 	std::vector<CInterfaceLink::CTargetInfo> targets;
 	// find first enclosing group
 	CCtrlBase *currCtrl = ctrl;
-	CInterfaceGroup *ig = nullptr;
+	CInterfaceGroup *ig = NULL;
 	while (currCtrl)
 	{
 		ig = dynamic_cast<CInterfaceGroup *>(currCtrl);
@@ -1548,7 +1548,7 @@ void setTarget(CCtrlBase *ctrl, const string &targetName, uint32 value)
 	std::vector<CInterfaceLink::CTargetInfo> targets;
 	// find first enclosing group
 	CCtrlBase *currCtrl = ctrl;
-	CInterfaceGroup *ig = nullptr;
+	CInterfaceGroup *ig = NULL;
 	while (currCtrl)
 	{
 		ig = dynamic_cast<CInterfaceGroup *>(currCtrl);
@@ -2397,7 +2397,7 @@ public:
 			return;
 		}
 
-		CInterfaceGroup *pPrevLine = nullptr;
+		CInterfaceGroup *pPrevLine = NULL;
 		for(uint i = 0; i < Mainlands.size(); i++)
 		{
 			vector< pair < string, string > > params;
@@ -2484,7 +2484,7 @@ class CAHMainlandSelect : public IActionHandler
 
 		CInterfaceManager *pIM = CInterfaceManager::getInstance();
 
-		CCtrlButton *pCB = nullptr;
+		CCtrlButton *pCB = NULL;
 		// Unselect
 		if (MainlandSelected.asInt() != 0)
 		{
@@ -3253,7 +3253,7 @@ class CAHLoadScenario : public IActionHandler
 		CInterfaceGroup* scenarioWnd = dynamic_cast<CInterfaceGroup*>(CWidgetManager::getInstance()->getElementFromId("ui:interface:r2ed_scenario_control"));
 		if(!scenarioWnd) return;
 
-		CInterfaceElement *result = nullptr;
+		CInterfaceElement *result = NULL;
 
 		// load scenario
 		if(!R2::getEditor().isInitialized())
@@ -3772,7 +3772,7 @@ class CAHInitImportCharacter : public IActionHandler
 		CPath::getPathContent("save/", false, false, true, savedCharacters);
 
 		CInterfaceGroup *newLine;
-		CInterfaceGroup *prevLine = nullptr;
+		CInterfaceGroup *prevLine = NULL;
 
 		for (uint i = 0; i < savedCharacters.size(); ++i)
 		{

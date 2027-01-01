@@ -47,7 +47,7 @@ CTaskBarManager::CTaskBarManager()
 
 
 // ***************************************************************************
-CTaskBarManager	*CTaskBarManager::_Instance = nullptr;
+CTaskBarManager	*CTaskBarManager::_Instance = NULL;
 CTaskBarManager *CTaskBarManager::getInstance()
 {
 	if(!_Instance)

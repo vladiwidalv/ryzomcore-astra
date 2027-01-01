@@ -778,7 +778,7 @@ TEST_F(CUTMeshUtilsGlb, TheBuildInMemoryTakesAShapeHeldAsItsBytesWhenTheyHoldItA
 		ASSERT_TRUE(patch.apply(patched, error)) << error;
 		build.Bytes = &patched;
 		ASSERT_TRUE(buildNelGltfShapes(build, shapes, lines, error)) << error;
-		const SNelGltfShape *built = nullptr;
+		const SNelGltfShape *built = NULL;
 		for (const SNelGltfShape &shape : shapes)
 			if (shape.Node == node)
 				built = &shape;

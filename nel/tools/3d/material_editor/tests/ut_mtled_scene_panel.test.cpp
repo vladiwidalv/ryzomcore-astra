@@ -152,7 +152,7 @@ public:
 	CMemorySession Session;
 	CMainWindow Window;
 	QString Path;
-	CMemoryDocument *Doc = nullptr;
+	CMemoryDocument *Doc = NULL;
 	bool Opened = false;
 	quint32 StoneBall = 0, BuildingBall = 0, Rig = 0, Bip = 0, Spine = 0, Props = 0, Lamp = 0, Unbuilt = 0, Unplaced = 0;
 	TMaterialId Spare = 0;

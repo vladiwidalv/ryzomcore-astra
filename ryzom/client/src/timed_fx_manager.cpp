@@ -946,8 +946,8 @@ void CTimedFXManager::updateInstanciatedFXList()
 	// algo : we take at most '_MaxNumberOfFXInstances' from the start of the updated list of candidate fxs (they are roughly sorted by distance)
 	// these fx are inserted in new list of instanciated fxs. All fx that haven't been inserted (they remains in the previous list)
 	// are discarded. At the end the new list replaces the previous one
-	CManagedFX *toInstanciateListHead = nullptr;
-	CManagedFX *alreadyInstanciatedListHead = nullptr;
+	CManagedFX *toInstanciateListHead = NULL;
+	CManagedFX *alreadyInstanciatedListHead = NULL;
 	uint numInstances = 0;
 	uint numDistanceRanges = (uint)_CandidateFXListSortedByDist.size();
 	sint maxNumPossibleInstance = (sint) (_MaxNumberOfFXInstances - _FXManager.getNumFXtoRemove());
@@ -993,7 +993,7 @@ void CTimedFXManager::updateInstanciatedFXList()
 		tmp->_NextInstanciatedFX = nullptr;
 	}
 	// create new instances
-	CManagedFX *prevFXToInstanciate = nullptr;
+	CManagedFX *prevFXToInstanciate = NULL;
 	CManagedFX *currFXToInstanciate = toInstanciateListHead;
 	if (maxNumPossibleInstance > 0)
 	{

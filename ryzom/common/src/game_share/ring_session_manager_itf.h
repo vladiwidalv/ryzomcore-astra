@@ -2120,7 +2120,7 @@ namespace RSMGR
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CRingSessionManagerSkel::TInterceptor *interceptor = nullptr;
+				CRingSessionManagerSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 
@@ -2297,7 +2297,7 @@ namespace RSMGR
 			{
 				_LocalModule = proxy->getLocalModule();
 				nlassert(_LocalModule != NULL);
-				CRingSessionManagerClientSkel::TInterceptor *interceptor = nullptr;
+				CRingSessionManagerClientSkel::TInterceptor *interceptor = NULL;
 				interceptor = static_cast < NLNET::CModuleBase* >(_LocalModule.getPtr())->getInterceptor(interceptor);
 				nlassert(interceptor != NULL);
 

@@ -221,7 +221,7 @@ bool CDriverGL::setupPixelProgram(CPixelProgram *program, GLuint id/*, bool &spe
 	CPixelProgamDrvInfosGL *drvInfo = static_cast<CPixelProgamDrvInfosGL *>((IProgramDrvInfos *)program->m_DrvInfo);
 
 	// Find a supported pixel program profile
-	IProgram::CSource *source = nullptr;
+	IProgram::CSource *source = NULL;
 	for (uint i = 0; i < program->getSourceNb(); ++i)
 	{
 		if (supportPixelProgram(program->getSource(i)->Profile))

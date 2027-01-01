@@ -82,7 +82,7 @@ namespace NLMISC
 	};
 
 	template <class T>
-	T* CSingleton<T>::Instance = nullptr;
+	T* CSingleton<T>::Instance = NULL;
 
 
 
@@ -123,7 +123,7 @@ namespace NLMISC
 	{
 		static T *&_instance()
 		{
-			static T *instance = nullptr;
+			static T *instance = NULL;
 
 			return instance;
 		}

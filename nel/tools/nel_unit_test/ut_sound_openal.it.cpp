@@ -16,7 +16,7 @@ using namespace NLSOUND;
 class CSoundOpenALIT : public testing::Test
 {
 protected:
-	UAudioMixer	*AudioMixer = nullptr;
+	UAudioMixer	*AudioMixer = NULL;
 
 	void SetUp() override
 	{

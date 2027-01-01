@@ -189,7 +189,7 @@ namespace NLMISC
 	bool CSString::isValidText()
 	{
 		// setup a handy static lookup table for differentiating valid and invalid text characters
-		static bool* tbl = nullptr;
+		static bool* tbl = NULL;
 		if (tbl == nullptr)
 		{
 			tbl= new bool[256];

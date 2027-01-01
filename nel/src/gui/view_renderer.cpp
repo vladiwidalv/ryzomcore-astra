@@ -40,10 +40,10 @@ using namespace NL3D;
 namespace NLGUI
 {
 
-	CViewRenderer* CViewRenderer::instance            = nullptr;
-	NL3D::UDriver* CViewRenderer::driver              = nullptr;
-	NL3D::UTextContext* CViewRenderer::textcontext    = nullptr;
-	std::set< std::string >* CViewRenderer::hwCursors = nullptr;
+	CViewRenderer* CViewRenderer::instance            = NULL;
+	NL3D::UDriver* CViewRenderer::driver              = NULL;
+	NL3D::UTextContext* CViewRenderer::textcontext    = NULL;
+	std::set< std::string >* CViewRenderer::hwCursors = NULL;
 	float CViewRenderer::hwCursorScale                = 1.0f;
 	CViewRenderer::TFontsList CViewRenderer::fonts;
 

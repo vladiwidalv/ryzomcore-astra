@@ -325,7 +325,7 @@ IShape *buildReceiverShape(const CLightmapReceiver &recv, const CMeshLightmapper
 
 	// Finish the shape build from the recipe (the reference flow continues into the
 	// ordinary build whether or not the lightmap computation produced lightmaps).
-	CMeshBase *meshBase = nullptr;
+	CMeshBase *meshBase = NULL;
 	std::vector<sint> materialRemap;
 	try
 	{
