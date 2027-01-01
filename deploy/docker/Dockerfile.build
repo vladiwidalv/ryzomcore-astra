@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       liblzma-dev libmysqlclient-dev libsquish-dev libgsf-1-dev libcpptest-dev \
       libassimp-dev libxslt1-dev xsltproc \
       libavcodec-dev libavformat-dev libavdevice-dev libswscale-dev libpostproc-dev \
-      qtbase5-dev qttools5-dev qttools5-dev-tools \
+      qtbase5-dev qttools5-dev qttools5-dev-tools libqt5opengl5-dev \
       mariadb-server mariadb-client nginx \
       php-cgi php-cli php-mysql php-curl php-gd php-mbstring php-xml php-zip php-bcmath php-intl \
       procps iproute2 less vim-tiny tmux rrdtool \
